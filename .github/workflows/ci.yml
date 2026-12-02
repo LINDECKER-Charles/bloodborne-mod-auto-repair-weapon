@@ -137,3 +137,5 @@ jobs:
     uses: ./.github/workflows/nexus.yml
     with:
       version: ${{ needs.build.outputs.version }}
+    # Without it, the called job does not see the secrets of its environment (nexus-mods): the repository has no other.
+    secrets: inherit
