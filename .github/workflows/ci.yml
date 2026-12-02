@@ -1,8 +1,9 @@
 name: CI
 
 # Every push and pull request builds, tests and packages. On main, a <Version> of Directory.Build.props that has no tag
-# yet is published as a GitHub release, with the archive this run tested. Nexus Mods takes no executable: its file is
-# the mod already built, which needs the game, so the maintainer builds and sends it (docs/nexus/README.md).
+# yet is published as a GitHub release, with the tool's archive this run tested. The release's other archive, the mod
+# already built for patch 1.09, needs the game: the maintainer builds it from that release and adds it
+# (release/ready.ps1 -Upload), then sends it to Nexus Mods, which takes no executable (docs/nexus/README.md).
 on:
   push:
     branches: [main]
