@@ -5,7 +5,7 @@
 <h1 align="center">Repair Tool</h1>
 
 <p align="center">
-  <i>A Bloodborne mod for <b>bbport</b> — by <a href="https://bloodborne-legendary-run.com">Bloodborne Legendary Run</a></i>
+  <i>A Bloodborne mod for <b>bbport</b> and <b>shadPS4</b> — by <a href="https://bloodborne-legendary-run.com">Bloodborne Legendary Run</a></i>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
@@ -14,7 +14,7 @@
   <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/actions/workflows/ci.yml"><img src="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/github/v/release/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon?color=c9a25e&labelColor=131718" alt="Release"></a>
   <img src="https://img.shields.io/badge/Bloodborne-PS4%201.09-8a0303?labelColor=131718" alt="Bloodborne PS4 1.09">
-  <img src="https://img.shields.io/badge/runs%20on-bbport-9c7c4a?labelColor=131718" alt="Runs on bbport">
+  <img src="https://img.shields.io/badge/runs%20on-bbport%20%C2%B7%20shadPS4-9c7c4a?labelColor=131718" alt="Runs on bbport and shadPS4">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dbd9d5?labelColor=131718" alt="License: MIT"></a>
 </p>
 
@@ -37,7 +37,8 @@
 **Repair Powder** (**Poudre de réparation** in the French game) goes on sale at the Bath Messengers in the Hunter's
 Dream, for 3000 Blood Echoes, in all five of their lineups: it is always available. Equip it as a hunter tool and use
 it like a paper: a 2-second halo shows on your weapon, and **both right-hand weapons are repaired** — the game's own
-repair effect. Confirmed in game (bbport): purchase, repair and icon. Didn't work for you?
+repair effect. Confirmed in game on bbport: purchase, repair and icon. **shadPS4 uses the same game files but has not been tested in
+game yet.** Didn't work for you?
 [Open an issue](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/issues/new?template=bug_report.yml).
 
 - **Cost**: each use consumes **4 to 6 Quicksilver Bullets**, 6 by default. Set it in
@@ -48,27 +49,36 @@ repair effect. Confirmed in game (bbport): purchase, repair and icon. Didn't wor
 
 ## Install
 
-<p align="center"><img src="docs/images/install.png" alt="Install: extract the tool, double-click install-bbport.cmd, then restart the game" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Install for bbport or shadPS4: extract the tool, double-click install-bbport.cmd or install-shadps4.cmd, then restart the game" width="100%"></p>
 
-Requires **bbport** (Windows) and **your own dump** of Bloodborne (CUSA03173, patch 1.09). **Launch the game once
-under bbport first**: the tool builds on what bbport loaded at its last start.
+Requires **bbport** or **shadPS4** (Windows) and **your own dump** of Bloodborne (CUSA03173, patch 1.09). Pick **one
+target per game**: bbport also loads shadPS4's `<game>-mods` folder, so installing for both would add the tool twice.
+Under bbport, **launch the game once first**: the tool builds on what bbport loaded at its last start.
 
 1. **Extract** `bb-repair-tool-<version>-win-x64.zip` from the
    [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) anywhere —
    **not** into bbport's `mods` folder.
 2. *(Optional)* Edit `config\repair-tool.json`: the bullet cost, and your own icon.
-3. **Double-click** `install-bbport.cmd`. The tool finds bbport next to the game its launcher plays and shows the
-   folder it uses. Not found, or more than one? Drop your bbport folder (the one holding `Bloodborne.exe`) onto the
-   script instead.
-4. **Restart the game.** bbport enables the new `RepairTool` folder by itself. In its "Mods & patches" page, put
-   **RepairTool last** if you use other mods.
+3. **Double-click** the script for your target; it shows the folder it uses before installing. Not found, or more than
+   one? Drop the folder onto the script instead.
+   - **bbport**: `install-bbport.cmd`. It finds bbport next to the game its launcher plays. Drop your bbport folder
+     (the one holding `Bloodborne.exe`).
+   - **shadPS4**: `install-shadps4.cmd`. It finds Bloodborne among shadPS4's game folders. Drop the game folder
+     shadPS4 runs (the one holding `eboot.bin`).
+4. **Restart the game.** bbport enables the new `RepairTool` folder by itself; put **RepairTool last** in its "Mods &
+   patches" page if you use other mods. shadPS4 reads the mod from `<game>-mods` as is.
 
-`plan.cmd` shows what the tool would build, without installing anything. After adding or changing another mod, run
-`install-bbport.cmd` again.
+`plan-bbport.cmd` and `plan-shadps4.cmd` show what the tool would build, without installing anything. After adding or
+changing another mod, run the install again.
 
 A **ready-to-use file** (patch 1.09, default settings: 6 bullets, default icon) will also be published on Nexus Mods:
-extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`. It replaces whole game files, so
-it does not stack with another mod that replaces the same ones: take the tool in that case.
+
+- **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`;
+- **shadPS4**: copy the content of its `RepairTool\dvdroot_ps4` folder into `<game>-mods\dvdroot_ps4`, the folder next
+  to the game folder (for `D:\Games\CUSA03173`: `D:\Games\CUSA03173-mods`).
+
+It replaces whole game files, so it does not stack with another mod that replaces the same ones: take the tool in that
+case. Under shadPS4, delete those files from `<game>-mods` to remove it.
 
 > Windows may warn about an unknown publisher: the executable is not code-signed. It is built from this repository by
 > GitHub Actions and never connects to the internet. Other systems:
@@ -78,11 +88,17 @@ it does not stack with another mod that replaces the same ones: take the tool in
 
 1. **Sell or throw away every Repair Powder** you carry and keep in storage: without the mod, the game no longer
    knows the item.
-2. **Double-click** `uninstall-bbport.cmd`, in the folder you extracted (or drop the same folder as for the install):
-   it deletes `mods\RepairTool`, and only if that folder holds the tool's manifest.
+2. **Double-click** the script for your target, in the folder you extracted (or drop the same folder as for the
+   install):
+   - **bbport** — `uninstall-bbport.cmd`: it deletes `mods\RepairTool`, and only if that folder holds the tool's
+     manifest;
+   - **shadPS4** — `uninstall-shadps4.cmd`: it removes the tool's files from `<game>-mods`, puts back the files of
+     other mods it was built on, and removes the folders it leaves empty.
 3. **Restart the game.**
 
-Your saves are untouched by the tool.
+The tool removes only what it wrote, and stops without changing anything if a file is not its own (replaced by another
+mod since, for instance). Your saves are untouched. If shadPS4 and bbport share one game folder, a mod installed for
+shadPS4 is active in bbport too: only `uninstall-shadps4.cmd` removes it.
 
 ## Good to know
 
@@ -92,12 +108,12 @@ Your saves are untouched by the tool.
     mod from your own game files. The ready-to-use file on Nexus Mods carries the modified ones, built the same way
     from patch 1.09.</td>
     <td width="50%" valign="top"><b>Online</b><br>Only local game files change, nothing is sent to the server. No
-    executable patch.</td>
+    executable patch; under bbport, online play is kept.</td>
   </tr>
   <tr>
-    <td valign="top"><b>Other mods</b><br>The tool builds on top of what bbport loaded, so it
-    <a href="docs/TECHNICAL.md#compatibility">stacks</a> with mods that change the same files, as long as RepairTool
-    loads last.</td>
+    <td valign="top"><b>Other mods</b><br>The tool builds on top of what the game loads (bbport's layers, or shadPS4's
+    update and <code>-mods</code> folder), so it <a href="docs/TECHNICAL.md#compatibility">stacks</a> with mods that
+    change the same files. Under bbport, RepairTool must load last.</td>
     <td valign="top"><b>Where it is sold</b><br>Bath Messengers, in the Hunter's Dream: 3000 Blood Echoes, always
     available.</td>
   </tr>

@@ -1,1 +1,1 @@
-The mod already built for Bloodborne PS4 patch 1.09: 6 bullets per use, default icon. bbport: extract into its mods folder. Replaces whole game files: with another mod that replaces them too, or for your own settings, use the bb-repair-tool.
+Mod already built for Bloodborne PS4 patch 1.09: 6 bullets, default icon. bbport: extract into mods. shadPS4 (untested in game): copy RepairTool\dvdroot_ps4 into <game>-mods\dvdroot_ps4. Replaces whole game files: for other mods or settings, use the tool.

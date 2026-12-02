@@ -27,7 +27,8 @@ destiné aux joueurs est prêt dans ce dossier.
    `bb-repair-tool-1.0.0-win-x64.zip` et son `.sha256` sous le tag `v1.0.0`. Le fichier envoyé sur Nexus est **ce zip,
    tel quel**.
 3. Vérifier le zip : il ne contient que l'exécutable, `config/`, `local.settings.example.json`, `LICENSE`, `README.txt`
-   et les trois `.cmd` (`install-bbport.cmd`, `uninstall-bbport.cmd`, `plan.cmd`). Jamais de `.dcx` : le mod déjà
+   et les six `.cmd` (`install-bbport.cmd`, `uninstall-bbport.cmd`, `plan-bbport.cmd`, `install-shadps4.cmd`,
+   `uninstall-shadps4.cmd`, `plan-shadps4.cmd`). Jamais de `.dcx` : le mod déjà
    construit est un fichier à part, le [fichier prêt à l'emploi](#fichier-prêt-à-lemploi).
 
 ## Créer la page
@@ -94,8 +95,9 @@ Ordre conseillé ; `cover.png` en image principale (vignette des listes, recadr�
 
 Emplacements à compléter avec **tes propres captures en jeu** (rien n'est simulé ici) : la liste des Messagers du bain
 avec la Poudre de réparation, l'objet dans l'inventaire (icône), une arme avant/après usage, la page « Mods & patches »
-de bbport avec `RepairTool` en dernier, la fenêtre de `install-bbport.cmd` après installation (masquer les chemins
-personnels).
+de bbport avec `RepairTool` en dernier, la fenêtre de `install-bbport.cmd` (ou `install-shadps4.cmd`) après
+installation (masquer les chemins personnels). Aucune capture sous shadPS4 n'existe encore : le mod n'y a pas été testé
+en jeu, ne pas en simuler.
 
 Les captures du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas versionnées : liste et provenance dans
 `../images/CREDITS.md`. Nexus exige le crédit des images tierces : il figure dans `description.bbcode` (section
@@ -103,7 +105,8 @@ Les captures du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas
 
 ## Requirements, permissions, tags
 
-- **Off-site requirements** : bbport (lien de la page du port que tu utilises). Pas shadPS4.
+- **Off-site requirements** : bbport (lien de la page du port que tu utilises) ou shadPS4 (lien de son dépôt). Le
+  mod n'a été testé en jeu que sous bbport : la description le dit.
 - **Permissions & credits** (le code est sous MIT) :
   - upload ailleurs, modification, conversion, réutilisation du code : autorisés avec crédit ; les images du jeu
     présentes sur les planches ne sont pas à nous (© FromSoftware / SIE) ;
@@ -203,8 +206,8 @@ Le script télécharge l'outil de la release, vérifie son attestation et le con
 
 | Contenu | Rôle |
 |---|---|
-| `RepairTool/dvdroot_ps4/...` | Le mod, chargé tel quel par bbport (`mods\`) |
-| `RepairTool/repair-tool.json` | Le manifeste de l'outil : `install` et `uninstall` reconnaissent ce mod et peuvent le remplacer ou le retirer |
+| `RepairTool/dvdroot_ps4/...` | Le mod, chargé tel quel par bbport (`mods\`) ; sous shadPS4, son contenu se copie dans `<jeu>-mods\dvdroot_ps4` |
+| `RepairTool/repair-tool.json` | Le manifeste de l'outil : `install bbport` et `uninstall bbport` reconnaissent ce mod et peuvent le remplacer ou le retirer (inutilisé sous shadPS4) |
 | `RepairTool/README.txt` | Installation, désinstallation, compatibilité (anglais et français) : `release/ready/README.txt` |
 
 Cette archive n'a pas d'attestation propre : seul l'outil qui la construit en a une.

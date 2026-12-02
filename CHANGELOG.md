@@ -19,12 +19,25 @@ First public release.
 - Optional custom icon: `icon` in `config/repair-tool.json` names a PNG image, not provided with the tool. Without it,
   the tool warns and keeps the Empty Phantasm Shell's icon. With one, it replaces `menu/menu_knowledge_00184.tpf.dcx`
   and draws cell 184 of the `menu/common.tpf.dcx` atlas (inventory and shop lists).
-- `bb-repair-tool` command-line tool: `plan`, `install`, `uninstall` and `build`. It builds the mod on top of what
-  bbport loaded at its last start (the game, its generated layers, `<game>-mods`, then the enabled mods), so it stacks
-  with other mods that change the same files, and warns when a mod loaded after RepairTool would override it.
-  Uninstall removes only a `mods\RepairTool` folder that holds the tool's manifest.
-- Folders found by themselves: bbport next to the game its launcher plays, and the game from the launcher; or named by
-  `--bbport` and `--game`, or by `local.settings.json`. None found, or several: the tool stops and asks for the
-  folder.
-- Self-contained Windows release with double-click scripts (`install-bbport.cmd`, `uninstall-bbport.cmd`, `plan.cmd`).
-- Ready-to-use file for patch 1.09 (default settings), to be published on Nexus Mods.
+- `bb-repair-tool` command-line tool: `plan`, `install` and `uninstall`, each for `bbport` or `shadps4`, and `build`.
+  Under bbport it builds the mod on top of what bbport loaded at its last start (the game, its generated layers,
+  `<game>-mods`, then the enabled mods), so it stacks with other mods that change the same files, and warns when a mod
+  loaded after RepairTool would override it. Uninstall removes only a `mods\RepairTool` folder that holds the tool's
+  manifest.
+- shadPS4 support, untested in game on shadPS4 (confirmed on bbport only; it uses the same game files). The tool
+  installs into `<game>-mods\dvdroot_ps4`, the overlay shadPS4 reads before the update and the game, and builds on what
+  shadPS4 loads (the game, its update, other mods' files already in `-mods`): a file of another mod is built on, kept
+  in `<game>-mods\.repair-tool\base` and put back on uninstall. The tool's files are recorded in
+  `<game>-mods\.repair-tool\repair-tool.json`; if one was replaced since, install and uninstall refuse and change
+  nothing. Uninstall removes only the tool's files and the folders left empty.
+- bbport and shadPS4 on one game: bbport loads `<game>-mods` too, so a shadPS4 install is active in bbport as well (the
+  tool warns, and only `uninstall shadps4` removes it), and `install bbport` and `plan bbport` refuse while it is
+  there.
+- Folders found by themselves: bbport next to the game its launcher plays, and the game from the launcher; Bloodborne
+  among shadPS4's game folders (`General.install_dirs` of its `config.json`); or named by `--bbport` and `--game`, or by
+  `local.settings.json` (`bbportDir`, `gameDir`, `shadps4GameDir`). None found, or several: the tool stops and asks
+  for the folder.
+- Self-contained Windows release with double-click scripts for each target (`install-bbport.cmd`,
+  `uninstall-bbport.cmd`, `plan-bbport.cmd`, `install-shadps4.cmd`, `uninstall-shadps4.cmd`, `plan-shadps4.cmd`).
+- Ready-to-use file for patch 1.09 (default settings), to be published on Nexus Mods: extracted into bbport's `mods`
+  folder, or its `dvdroot_ps4` content copied into `<game>-mods` for shadPS4.

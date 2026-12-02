@@ -7,11 +7,22 @@ body:
       value: |
         Never attach game files or the files the tool generates (`*.dcx`): they contain FromSoftware data.
   - type: dropdown
+    id: target
+    attributes:
+      label: Where do you play?
+      description: The mod is confirmed in game on bbport only; shadPS4 is untested, so reports from it are welcome.
+      options:
+        - bbport
+        - shadPS4
+        - Both (bbport and shadPS4 on the same game)
+    validations:
+      required: true
+  - type: dropdown
     id: install
     attributes:
       label: How did you install the mod?
       options:
-        - With the tool (install-bbport.cmd or bb-repair-tool install)
+        - With the tool (install-bbport.cmd, install-shadps4.cmd or bb-repair-tool install)
         - Ready-to-use archive (game 1.09)
     validations:
       required: true
@@ -19,8 +30,8 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Tool version (`bb-repair-tool --version`), game patch, bbport version.
-      placeholder: bb-repair-tool 1.0.0, Bloodborne 1.09, bbport …
+      description: Tool version (`bb-repair-tool --version`), game patch, bbport or shadPS4 version.
+      placeholder: bb-repair-tool 1.0.0, Bloodborne 1.09, bbport … / shadPS4 …
     validations:
       required: true
   - type: textarea
@@ -34,7 +45,7 @@ body:
     id: output
     attributes:
       label: Console output
-      description: The full output of the command or `.cmd` file you ran (`plan.cmd` shows the layers the mod builds on). Replace personal folder names if you wish.
+      description: The full output of the command or `.cmd` file you ran (`plan-bbport.cmd` or `plan-shadps4.cmd` shows the layers the mod builds on). Replace personal folder names if you wish.
       render: text
   - type: input
     id: other-mods

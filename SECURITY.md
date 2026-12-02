@@ -18,13 +18,15 @@ days after that answer, whichever comes first. You will be credited in the advis
 In scope:
 
 - `bb-repair-tool` and the libraries it is built from (`src/`): for instance a file written outside the
-  `mods\RepairTool` folder it manages, a folder removed that the tool did not create (no manifest), or a crash, hang or
-  runaway allocation on a crafted game file, bbport log, settings file or PNG icon.
+  `mods\RepairTool` folder it manages (bbport) or outside the files it records in `<game>-mods` (shadPS4), a folder
+  removed that the tool did not create (no manifest), a file removed or replaced in `<game>-mods` that the tool did not
+  write, or a crash, hang or runaway allocation on a crafted game file, bbport log, shadPS4 settings file, settings
+  file or PNG icon.
 - The release archive and the pipeline that builds it (`.github/workflows/`, `release/`): anything that could ship
   a tampered executable.
 
-Out of scope: the game itself, bbport and other mods (report to their authors), and the absence of code signing (see
-below).
+Out of scope: the game itself, bbport, shadPS4 and other mods (report to their authors), and the absence of code
+signing (see below).
 
 ## Supported versions
 
