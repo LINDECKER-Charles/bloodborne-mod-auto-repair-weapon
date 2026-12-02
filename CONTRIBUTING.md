@@ -6,10 +6,10 @@ where it is sold).
 ## Ground rules
 
 - **No game files, ever.** Do not commit, attach or paste `.dcx`, `.bnd`, `.param`, `.fmg`, `.emevd`, `.tpf` files or
-  the tool's output (`out/`). The repository and its GitHub releases contain code and one icon image (Dark Souls III's
+  the tool's output (`out/`). The repository and the tool's archive contain code and one icon image (Dark Souls III's
   Repair Powder, `assets/repair-powder.png`); the mod is built on each player's machine from their own files. The one
-  exception is the ready-to-use file on Nexus Mods (the only file of its page, no executable), built by the maintainer
-  outside the repository (`release/ready.ps1`).
+  exception is the ready-to-use file (no executable), built by the maintainer outside the repository
+  (`release/ready.ps1`) and published on the GitHub release and on Nexus Mods (the only file of its page).
 - Tests that need the game read it from `BB_GAME_DIR` and are skipped without it, so CI never needs game files.
 - **Security issues are reported privately**, never in a public issue: see [SECURITY.md](SECURITY.md).
 
@@ -57,7 +57,8 @@ Declaring a version publishes it: no tag to push by hand.
 CI never publishes to Nexus Mods (it has no game files, and the tool is distributed on GitHub only); it still runs
 `python -m release.nexus check --version <version>` offline on every build. The maintainer then, on their PC:
 
-3. builds the mod ready to use for patch 1.09 from that release with `release/ready.ps1`
-   ([build](docs/nexus/README.md#construire));
-4. sends it to Nexus Mods: by hand the first time, then `python -m release.nexus publish` for the next versions
-   ([upload](docs/nexus/README.md#versions-suivantes)).
+3. builds the mod ready to use for patch 1.09 from that release, and adds it to it, with
+   `release/ready.ps1 -Upload` ([build](docs/nexus/README.md#construire)): the release then has both archives, the
+   tool and the ready-to-use file, and its notes say which is which;
+4. sends the same file to Nexus Mods: by hand the first time, then `python -m release.nexus publish` for the next
+   versions ([upload](docs/nexus/README.md#versions-suivantes)).

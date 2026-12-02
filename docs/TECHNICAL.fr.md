@@ -13,8 +13,8 @@
 | **Coût** | 4 à 6 Balles de vif-argent par usage, 6 par défaut (`bulletCost`) |
 | **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône (par défaut), aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` : 26 fichiers, 24 avec `icon: null` |
 | **Outil** | `bb-repair-tool`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
-| **Téléchargements** | l'outil (releases GitHub uniquement), et un fichier prêt à l'emploi pour la version 1.09 (Nexus Mods, seul fichier de sa page ; page bientôt publiée) |
-| **Fichiers du jeu distribués** | aucun sur GitHub ; seul le fichier prêt à l'emploi de Nexus Mods porte des fichiers modifiés, et aucun exécutable |
+| **Téléchargements** | chaque release GitHub : l'outil et un fichier prêt à l'emploi pour la version 1.09 ; Nexus Mods : le fichier prêt à l'emploi seul (page bientôt publiée) |
+| **Fichiers du jeu distribués** | aucun dans le dépôt ni dans l'archive de l'outil (qui livre une image d'icône de Dark Souls III, `config/repair-powder.png`) ; seul le fichier prêt à l'emploi (releases GitHub, Nexus Mods) porte des fichiers modifiés, et aucun exécutable |
 
 **Sommaire** — [Principe](#principe) · [Prérequis](#prérequis) · [Installation](#installation) ·
 [Ligne de commande](#ligne-de-commande) · [Configuration](#configuration) · [Compatibilité](#compatibilité) ·
@@ -135,8 +135,9 @@ est **un overlay commun à tous les mods** : l'outil y écrit fichier par fichie
 
 ### Prêt à l'emploi
 
-Le fichier `bb-repair-tool-<version>-ready-1.09.zip` est le seul fichier de la page Nexus Mods : l'analyse antivirus de
-Nexus a mis en quarantaine l'exécutable de l'outil pour un autre mod du même auteur, donc l'outil n'est que sur GitHub.
+Le fichier `bb-repair-tool-<version>-ready-1.09.zip` est dans chaque release GitHub, à côté de l'outil, et c'est le
+seul fichier de la page Nexus Mods : l'analyse antivirus de Nexus a mis en quarantaine l'exécutable de l'outil pour un
+autre mod du même auteur, donc l'outil n'est que sur GitHub.
 L'archive contient un dossier, `RepairTool`, et aucun exécutable : `dvdroot_ps4/...` (26 fichiers du jeu :
 `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour 22 langues, et
 les 2 fichiers de menu `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx`),
@@ -291,13 +292,14 @@ Pour lancer les tests sur ton dump : `BB_GAME_DIR=<dossier du jeu> dotnet test B
 | `src/RepairTool` | L'outil (`bb-repair-tool`) : patch, couches bbport et shadPS4, déploiement, ligne de commande. |
 | `tests/RepairTool.Tests` | Tests unitaires. |
 | `config/` | Le fichier de réglages livré avec l'outil. |
-| `release/` | Assemblage de la release, fichiers livrés à côté de l'exécutable, mod prêt à l'emploi pour Nexus Mods (`ready.ps1`, `ready/`) et publication sur Nexus Mods (`nexus/`, `nexus.json`). |
+| `release/` | Assemblage de la release, fichiers livrés à côté de l'exécutable, mod prêt à l'emploi (`ready.ps1`, `ready/`) et publication sur Nexus Mods (`nexus/`, `nexus.json`). |
 | `docs/` | Cette fiche, illustrations, page Nexus Mods. |
 
 Une nouvelle `<Version>` de `Directory.Build.props` arrivée sur `main` est publiée par la CI en release GitHub (l'outil,
 son SHA-256 et son attestation) ; la CI n'envoie rien sur Nexus Mods. Le mainteneur construit ensuite, sur son poste
-(la CI n'a pas les fichiers du jeu), le fichier prêt à l'emploi pour la version 1.09 avec `release/ready.ps1`, et
-l'envoie sur Nexus Mods. Voir [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+(la CI n'a pas les fichiers du jeu), le fichier prêt à l'emploi pour la version 1.09 avec
+`release/ready.ps1 -Upload`, qui l'ajoute à cette release, et envoie le même fichier sur Nexus Mods. Voir
+[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Remerciements
 
@@ -310,11 +312,12 @@ Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Ba
 ## Mentions légales
 
 Projet de fan non officiel, sans lien avec FromSoftware ni Sony Interactive Entertainment, ni approuvé par eux.
-Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et ses releases GitHub ne contiennent **aucun
-fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu ; ils contiennent en revanche une image d'un autre
-jeu de FromSoftware, l'icône de la Poudre de réparation (voir Remerciements). Seule la page Nexus Mods propose
-le mod déjà construit pour la version 1.09. Les fichiers générés (`out/`, `*.dcx`) contiennent des données de
-FromSoftware : ne pas les redistribuer.
+Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et l'archive de l'outil ne contiennent **aucun
+fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu ; ils contiennent en revanche une
+image d'un autre jeu de FromSoftware, l'icône de la Poudre de réparation (voir Remerciements). Le fichier prêt à
+l'emploi, dans les releases GitHub et sur Nexus Mods, est le mod déjà construit pour la version 1.09 : des fichiers de
+FromSoftware modifiés. Les fichiers que tu génères (`out/`, `*.dcx`) contiennent des données de FromSoftware : ne pas
+les redistribuer.
 
 Code sous [licence MIT](../LICENSE). Les illustrations de `docs/images` montrent des images du jeu © FromSoftware / Sony
 Interactive Entertainment, via bloodborne-wiki.com, et le logo Bloodborne Legendary Run appartient à son projet : ni

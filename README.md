@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/badge/Tool%20(GitHub)-Windows%20x64-9c7c4a?style=for-the-badge&labelColor=131718" alt="The tool, for Windows x64, on GitHub"></a>
+  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/badge/Download%20(GitHub)-ready%20to%20use%20%C2%B7%20tool-9c7c4a?style=for-the-badge&labelColor=131718" alt="Download from GitHub: the mod ready to use, or the tool"></a>
   &nbsp;
   <a href="docs/TECHNICAL.md"><img src="https://img.shields.io/badge/Technical%20sheet-%E2%86%92-c9a25e?style=for-the-badge&labelColor=131718" alt="Technical sheet"></a>
 </p>
@@ -52,15 +52,17 @@ game yet.** Didn't work for you?
 
 ## Install
 
-<p align="center"><img src="docs/images/install.png" alt="Two ways to install: ready to use from Nexus Mods, or with the tool from GitHub" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Two ways to install: ready to use from GitHub or Nexus Mods, or with the tool from GitHub" width="100%"></p>
 
 Requires **bbport** or **shadPS4** and Bloodborne PS4 (CUSA03173, patch 1.09). Pick **one target per game**: bbport
 also loads shadPS4's `<game>-mods` folder, so installing for both would add the mod twice. Two ways:
 
-### 1. Ready to use, from Nexus Mods
+### 1. Ready to use, from GitHub or Nexus Mods
 
-The mod already built for patch 1.09, with the default settings (6 bullets, the Repair Powder icon), on Nexus
-Mods (page coming soon). It is a plain archive, no executable.
+The mod already built for patch 1.09, with the default settings (6 bullets, the Repair Powder icon):
+`bb-repair-tool-<version>-ready-1.09.zip` from the
+[latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), or the same
+file on Nexus Mods (page coming soon). It is a plain archive, no executable.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`, then restart the
   game: bbport enables the new folder by itself.
@@ -123,9 +125,9 @@ shadPS4 is active in bbport too: only `uninstall-shadps4.cmd` removes it.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Game files</b><br>None in this repository nor its releases (only an icon image from Dark Souls III): the tool builds the
-    mod from your own game files. The ready-to-use file on Nexus Mods carries the modified ones, built the same way
-    from patch 1.09, and no executable.</td>
+    <td width="50%" valign="top"><b>Game files</b><br>None in this repository nor in the tool (only an icon image from Dark Souls III): the tool builds the
+    mod from your own game files. The ready-to-use file (GitHub releases, Nexus Mods) carries the modified ones, built
+    the same way from patch 1.09, and no executable.</td>
     <td width="50%" valign="top"><b>Online</b><br>Only local game files change, nothing is sent to the server. No
     executable patch; under bbport, online play is kept.</td>
   </tr>
