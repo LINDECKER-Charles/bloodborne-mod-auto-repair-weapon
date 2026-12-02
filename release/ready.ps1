@@ -12,11 +12,11 @@
     patch, or a file already modded, is refused. The build uses the release's own settings, as shipped: the default
     bullet cost and the Repair Powder icon beside them.
 
-    The archive carries modified FromSoftware files, never in git. It goes, byte for byte the same, to the GitHub
-    release v<version> beside the tool (-Upload), and to the Nexus Mods page, whose only file it is: "ready" in
-    release/nexus.json (python -m release.nexus publish), since Nexus Mods takes no executable. It is not attested
-    itself: its SHA-256 goes with it. It holds the mod folder as bbport loads it, its manifest (so that the tool can
-    later replace or remove it) and an English and French README.
+    The archive carries modified FromSoftware files, never in git. It goes to the GitHub release v<version> beside the
+    tool (-Upload), and from there, byte for byte the same, to the Nexus Mods page, whose only file it is ("ready" in
+    release/nexus.json), since Nexus Mods takes no executable: -Upload starts the workflow nexus.yml, which sends it.
+    It is not attested itself: its SHA-256 goes with it. It holds the mod folder as bbport loads it, its manifest (so
+    that the tool can later replace or remove it) and an English and French README.
 
 .PARAMETER Version
     A version already published on GitHub (tag v<version>).
@@ -25,8 +25,9 @@
     The dumped game folder, holding dvdroot_ps4: CUSA03173 at patch 1.09.
 
 .PARAMETER Upload
-    Adds the archive and its SHA-256 to the GitHub release v<version>. A published asset is never replaced: when the
-    release already carries the archive, the script stops before building anything.
+    Adds the archive and its SHA-256 to the GitHub release v<version>, then starts the workflow nexus.yml on main, which
+    sends them to Nexus Mods. A published asset is never replaced: when the release already carries the archive, the
+    script stops before building anything.
 #>
 [CmdletBinding()]
 param(
@@ -123,8 +124,11 @@ if ($Upload) {
     & gh release upload "v$Version" $archive "$archive.sha256" --repo $repo
     if ($LASTEXITCODE -ne 0) { throw "Envoi de $readyArchive sur la release v$Version refusé (code $LASTEXITCODE)." }
     Write-Output "Release GitHub v$Version : $readyArchive et son SHA-256 ajoutés."
+    & gh workflow run nexus.yml --repo $repo --ref main -f "version=$Version"
+    if ($LASTEXITCODE -ne 0) { throw "Envoi sur Nexus Mods non lancé : gh workflow run nexus.yml --ref main -f version=$Version." }
+    Write-Output "Nexus Mods : envoi lancé (gh run list --repo $repo --workflow nexus.yml)."
 }
 else {
     Write-Output "Release GitHub : gh release upload v$Version `"$archive`" `"$archive.sha256`" --repo $repo"
+    Write-Output "Nexus Mods : une fois l'archive sur la release, gh workflow run nexus.yml --repo $repo --ref main -f version=$Version"
 }
-Write-Output "Nexus Mods : python -m release.nexus publish --version $Version --archive `"$archive`" (NEXUS_API_KEY dans l'environnement ; tant que le fichier ready n'a pas de fileId, le premier envoi se fait à la main : docs/nexus/README.md)."

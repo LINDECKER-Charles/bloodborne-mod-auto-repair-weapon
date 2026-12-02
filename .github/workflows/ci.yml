@@ -3,7 +3,7 @@ name: CI
 # Every push and pull request builds, tests and packages. On main, a <Version> of Directory.Build.props that has no tag
 # yet is published as a GitHub release, with the tool's archive this run tested. The release's other archive, the mod
 # already built for patch 1.09, needs the game: the maintainer builds it from that release and adds it
-# (release/ready.ps1 -Upload), then sends it to Nexus Mods, which takes no executable (docs/nexus/README.md).
+# (release/ready.ps1 -Upload), and nexus.yml sends it to Nexus Mods, which takes no executable (docs/nexus/README.md).
 on:
   push:
     branches: [main]
@@ -126,3 +126,14 @@ jobs:
         run: >-
           gh release create "$TAG" dist/*.zip dist/*.zip.sha256
           --target "$GITHUB_SHA" --title "$TAG" --notes-file dist/release-notes.md
+
+  # Sends the release's ready-to-use archive to Nexus Mods once the maintainer has added it; until then, a notice. Every
+  # push to main retries a version that did not make it.
+  nexus:
+    needs: [build, release]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/nexus.yml
+    with:
+      version: ${{ needs.build.outputs.version }}

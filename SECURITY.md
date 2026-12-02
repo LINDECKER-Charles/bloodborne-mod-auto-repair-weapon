@@ -54,10 +54,12 @@ the attested tool of the same release and uploads it with its SHA-256; it contai
 - **Dependencies**: Dependabot alerts and security updates, and weekly version updates for NuGet packages and GitHub
   Actions (`.github/dependabot.yml`). The build fails on any NuGet package with a known vulnerability, direct or
   transitive (NuGet audit, warnings as errors). Packages come from nuget.org only (`nuget.config`).
-- **Code**: CodeQL analyses the C# code, the Nexus Mods publisher (Python: CI only tests it and runs its offline check)
-  and the workflows on every push and pull request, and weekly.
+- **Code**: CodeQL analyses the C# code, the Nexus Mods publisher (Python) and the workflows on every push and pull
+  request, and weekly.
 - **Pipeline**: actions pinned by commit SHA, read-only tokens by default, no credentials left in the checkout. The
   release is built with a read-only token; only the publishing job, which runs none of the repository's code, can
-  write and sign. CI sends nothing to Nexus Mods.
-- **Secrets**: the tool needs none and the repository holds none: the Nexus Mods API key stays on the maintainer's
-  machine. Secret scanning with push protection is on.
+  write and sign. The `Nexus Mods` workflow sends the ready-to-use file of the GitHub release, checked against its
+  published SHA-256, with a read-only token and the Python standard library only.
+- **Secrets**: the tool needs none and the repository holds none. The Nexus Mods API key is a secret of the
+  `nexus-mods` environment, which only `main` can deploy to: pull requests never see it. Secret scanning with push
+  protection is on.

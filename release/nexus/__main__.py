@@ -2,8 +2,9 @@
 
 `check` reads the declaration (`release/nexus.json`) and the changes of a version, offline: CI runs it on every build,
 so a version that Nexus would refuse fails on its pull request. `publish` adds an archive to the declared file named by
-`--file`, by default `ready`: the mod built by `release/ready.ps1` on the maintainer's machine, which has the game. The
-API key only comes from the environment (`NEXUS_API_KEY`): never as an argument, never written, never printed."""
+`--file`, by default `ready`: the mod built by `release/ready.ps1` on the maintainer's machine, which has the game, and
+added to the GitHub release; the workflow `nexus.yml` sends that release asset. The API key only comes from the
+environment (`NEXUS_API_KEY`): never as an argument, never written, never printed."""
 
 import argparse
 import os

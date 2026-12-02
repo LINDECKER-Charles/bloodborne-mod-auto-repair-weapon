@@ -1,8 +1,8 @@
 # Publication sur Nexus Mods
 
-Page du jeu : <https://www.nexusmods.com/bloodborne>. **La page de ce mod n'existe pas encore** : ce fichier dit quoi
-mettre dans chaque champ du formulaire pour la créer, puis comment publier les versions suivantes. Tout le texte
-destiné aux joueurs est prêt dans ce dossier.
+Page du mod : <https://www.nexusmods.com/bloodborne/mods/858>, publiée le 2026-12-02 avec la 1.0.1, envoyée à la main.
+Ce fichier garde ce qui a été mis dans chaque champ du formulaire, et dit comment les versions suivantes partent
+d'elles-mêmes. Tout le texte destiné aux joueurs est dans ce dossier.
 
 **Un seul fichier sur Nexus : le mod déjà construit pour la 1.09.** Nexus n'accueille aucun exécutable : l'analyse
 antivirus de Nexus a mis en quarantaine l'archive de l'outil (un `.exe`) d'un autre mod du même auteur (Auto-refill
@@ -11,8 +11,8 @@ cette quarantaine, et cette page n'offre plus que son mod construit. L'outil (`b
 n'est distribué que sur les
 [releases GitHub](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), avec son
 SHA-256 et son attestation de provenance (`gh attestation verify`). Chaque release GitHub porte aussi le fichier
-prêt à l'emploi, identique à l'octet à celui de Nexus. **La CI ne publie rien sur Nexus** : le fichier se construit
-depuis le poste du mainteneur, qui a le jeu, puis s'ajoute à la release GitHub et s'envoie sur Nexus.
+prêt à l'emploi, identique à l'octet à celui de Nexus : il se construit sur le poste du mainteneur, qui a le jeu,
+s'ajoute à la release GitHub, et le workflow `Nexus Mods` (`.github/workflows/nexus.yml`) l'envoie de là sur Nexus.
 
 > Les noms de champs, catégories et tags du formulaire « Add a mod » sont indicatifs : reprendre ceux que propose le
 > formulaire, et prévisualiser la description dans l'éditeur Nexus avant de publier (balises BBCode `[line]`,
@@ -62,10 +62,9 @@ Formulaire « Add a mod » sur la page du jeu :
 | Author | ton pseudo Nexus |
 | Description | contenu de `description.bbcode` (passer l'éditeur en BBCode avant de coller) |
 
-Une fois la page créée et le fichier envoyé à la main ([Fichiers](#fichiers)), reporter dans `release/nexus.json` :
-`page` (l'URL de la page), `modId` et le `fileId` du fichier `ready`. Ils valent `null` tant que la page n'existe pas :
-`python -m release.nexus check` (lancé aussi par la CI, hors ligne) vérifie alors le reste (déclaration, noms,
-changelog) et `publish` refuse de partir.
+Une fois la page créée et le fichier envoyé à la main ([Fichiers](#fichiers)), `release/nexus.json` porte `page`
+(l'URL de la page), `modId` et le `fileId` du fichier `ready`. Sans eux (`null`), `python -m release.nexus check`
+(lancé aussi par la CI, hors ligne) vérifie le reste (déclaration, noms, changelog) et `publish` refuse de partir.
 
 ## Fichiers
 
@@ -89,8 +88,9 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 | Set as primary file for download | coché : le bouton *Manual* de la page donne ce fichier |
 | Mod manager download | **désactivé** : l'installation se fait à la main (extraction pour bbport, copie pour shadPS4) |
 
-Puis reporter `page`, `modId` et `fileId` dans `release/nexus.json` : `modId` et `fileId` sont les identifiants de
-l'onglet *Advanced* du fichier (Manage → Files → ⋮ → Advanced) ; `modId` n'est pas le numéro de l'URL. Vérifier avec
+Puis reporter `page`, `modId` et `fileId` dans `release/nexus.json` : `modId` (*Unique Mod ID*) et `fileId` (*File
+ID*) sont les identifiants de l'onglet *Advanced* du fichier (Manage → Files → ⋮ → Advanced) ; `modId` n'est pas le
+numéro de l'URL. Pour ce mod : page 858, `modId` `11630771438426`, `fileId` `8509605`. Vérifier avec
 `python -m release.nexus check --version <version>`.
 
 ## Images
@@ -130,28 +130,32 @@ Les captures du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas
     SIE via bloodborne-wiki.com et icônes du menu du jeu ; lien vers le dépôt GitHub
     (<https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon>) : Nexus exige les crédits et le lien
     vers les sources dans la description, c'est déjà le cas.
-- **Tags** : *Gameplay*, *Items*, *Quality of Life* — selon ceux que Nexus propose pour le jeu.
+- **Tags** : *Gameplay*, *Quality of Life* (Bloodborne n'a ni *Items* ni *Weapons*).
 
-## Après publication
+## Configuration GitHub
 
-- Les README et `docs/TECHNICAL*.md` disent « sur Nexus Mods (page bientôt publiée) » sans lien : une fois la page
-  créée, y mettre le lien vers la page, dans les sections *Install* / *Installation*.
-- Reporter `page`, `modId` et `fileId` dans `release/nexus.json` (voir [Fichiers](#fichiers)).
+Le workflow `Nexus Mods` ne part que de `main` et seulement si :
+
+- l'environnement `nexus-mods` existe, ouvert à la seule branche `main` (sans relecteur requis : une approbation en
+  attente bloquerait l'envoi) ;
+- il porte le secret `NEXUS_API_KEY`, la clé d'API Nexus, tirée du coffre du mainteneur
+  (`Bloodborne-Legendary-Run/.env.nexus`) : `gh secret set -f <fichier> --env nexus-mods`, jamais en clair dans une
+  commande ;
+- la variable de dépôt `NEXUS_PUBLISH` vaut `true` : la passer à autre chose coupe l'envoi sans toucher au code.
 
 ## Versions suivantes
 
 1. Nouvelle version dans `Directory.Build.props` et `CHANGELOG.md`, poussée sur `main` : la CI vérifie hors ligne la
    déclaration et le changelog (`python -m release.nexus check`), construit, teste et publie la release GitHub
-   (l'outil, son SHA-256, son attestation). Elle n'envoie **rien** à Nexus : pas d'environnement GitHub, pas de secret
-   ni de variable de dépôt, le dépôt ne porte aucun secret.
+   (l'outil, son SHA-256, son attestation), puis appelle le workflow `Nexus Mods`, qui constate que la release ne
+   porte pas encore le fichier prêt à l'emploi et n'envoie rien.
 2. Une fois la release GitHub `v<version>` publiée, construire le fichier prêt à l'emploi et l'ajouter à la
    release ([Construire](#construire)) : elle porte alors les deux archives, l'outil et le fichier prêt à l'emploi.
-3. Publier ce même fichier sur Nexus, avec la clé d'API Nexus dans `NEXUS_API_KEY` **le temps de la commande
-   seulement** (elle vit dans le coffre du mainteneur, jamais dans le dépôt) :
-
-   ```sh
-   python -m release.nexus publish --version <version> --archive artifacts/bb-repair-tool-<version>-ready-1.09.zip
-   ```
+3. `ready.ps1 -Upload` lance alors le workflow `Nexus Mods` sur `main`. Il télécharge l'archive de la release, la
+   vérifie contre le SHA-256 publié à côté, puis la publie :
+   `python -m release.nexus publish --version <version> --archive <archive>`, avec la clé de l'environnement
+   `nexus-mods`. À la main, si besoin : `gh workflow run nexus.yml --ref main -f version=<version>`. Chaque push sur
+   `main` le relance aussi, pour une version qui n'aurait pas abouti.
 
    `--file` vaut `ready` par défaut. Le publieur envoie l'archive en plusieurs parties (adresses présignées, la clé
    d'API n'y part jamais), attend qu'elle soit disponible, passe la version précédente aux archives, met à jour la

@@ -13,7 +13,7 @@
 | **Cost** | 4 to 6 Quicksilver Bullets per use, 6 by default (`bulletCost`) |
 | **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with an icon (the default), also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`: 26 files, 24 with `icon: null` |
 | **Tool** | `bb-repair-tool`, self-contained Windows x64 executable, offline, built with .NET 10 |
-| **Downloads** | each GitHub release: the tool and a ready-to-use file for patch 1.09; Nexus Mods: the ready-to-use file only (page coming soon) |
+| **Downloads** | each GitHub release: the tool and a ready-to-use file for patch 1.09; [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858): the ready-to-use file only |
 | **Shipped game files** | none in the repository nor in the tool's archive (which ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use file (GitHub releases, Nexus Mods) carries modified game files, and no executable |
 
 **Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
@@ -281,9 +281,9 @@ To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test B
 | `docs/` | This sheet, illustrations, Nexus Mods page. |
 
 A new `<Version>` in `Directory.Build.props` reaching `main` is published by CI as a GitHub release (the tool, its
-SHA-256 and its attestation); CI sends nothing to Nexus Mods. The maintainer then builds, on their PC (CI has no game
-files), the ready-to-use file for patch 1.09 with `release/ready.ps1 -Upload`, which adds it to that release, and sends
-the same file to Nexus Mods. See [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+SHA-256 and its attestation). The maintainer then builds, on their PC (CI has no game files), the ready-to-use file for
+patch 1.09 with `release/ready.ps1 -Upload`, which adds it to that release and starts the `Nexus Mods` workflow: it
+sends that same file to Nexus Mods. See [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Credits
 
