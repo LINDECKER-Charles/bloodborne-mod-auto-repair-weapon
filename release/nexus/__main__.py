@@ -2,9 +2,8 @@
 
 `check` reads the declaration (`release/nexus.json`) and the changes of a version, offline: CI runs it on every build,
 so a version that Nexus would refuse fails on its pull request. `publish` adds an archive to the declared file named by
-`--file`: `tool` (default), the asset of the GitHub release, from CI; `ready`, the mod built by `release/ready.ps1`,
-from the maintainer's machine. The API key only comes from the environment (`NEXUS_API_KEY`): never as an argument,
-never written, never printed."""
+`--file`, by default `ready`: the mod built by `release/ready.ps1` on the maintainer's machine, which has the game. The
+API key only comes from the environment (`NEXUS_API_KEY`): never as an argument, never written, never printed."""
 
 import argparse
 import os
@@ -14,7 +13,7 @@ from pathlib import Path
 
 from .api import NexusApi
 from .changelog import changes_of, read_changelog
-from .declaration import TOOL, read_declaration
+from .declaration import MAIN, read_declaration
 from .publisher import NexusPlan, publish
 from .transport import Session, Storage
 from .versions import release_version
@@ -30,7 +29,7 @@ def parse_arguments(argv):
     send = commands.add_parser("publish", help="ajoute l'archive d'une version à un fichier Nexus Mods")
     for command in (check, send):
         command.add_argument("--version", required=True, help="version de Directory.Build.props")
-        command.add_argument("--file", default=TOOL, help="fichier de release/nexus.json (défaut : tool)")
+        command.add_argument("--file", default=MAIN, help=f"fichier de release/nexus.json (défaut : {MAIN})")
     send.add_argument("--archive", required=True, type=Path, help="archive de cette version pour ce fichier")
     return parser.parse_args(argv)
 

@@ -2,10 +2,11 @@
 
 `modId` and each `fileId` are the numeric identifiers the file's *Advanced* tab shows: `modId` is not the number in the
 page address. Until the mod page is created, `page` and `modId` are both `null`, and so is every `fileId`: everything
-else is checked, nothing is published. `tool` is the file CI publishes; any other file is published from the maintainer's machine. A file whose
-first version has not been uploaded by hand yet has no `fileId` (`null`): it is checked, never published. The templates
-only know `{version}`. Each `description` names, relative to the repository, the text of the file's manual upload, so
-that both never drift apart."""
+else is checked, nothing is published. `ready` is the page's main file: the mod already built for the game's last
+patch, the only form Nexus takes (it refuses the tool's executable). It is built and published from the maintainer's
+machine, which has the game; CI has no game files. A file whose first version has not been uploaded by hand yet has no
+`fileId` (`null`): it is checked, never published. The templates only know `{version}`. Each `description` names,
+relative to the repository, the text of the file's manual upload, so that both never drift apart."""
 
 import json
 import re
@@ -14,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DECLARATION = ROOT / "release/nexus.json"
-TOOL = "tool"
+MAIN = "ready"
 FIELDS = frozenset({"page", "modId", "files"})
 FILE_FIELDS = frozenset({"fileId", "displayName", "archiveName", "description"})
 FILE_KEY = re.compile(r"[a-z][a-z0-9-]*")
@@ -58,7 +59,7 @@ def bounded(text, limit, label):
     return text
 
 
-def read_declaration(file=TOOL, path=DECLARATION, root=ROOT):
+def read_declaration(file=MAIN, path=DECLARATION, root=ROOT):
     """The declaration of `file`, once every declared file is valid: a broken one fails whichever is asked."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict) or set(data) != FIELDS:
@@ -68,8 +69,8 @@ def read_declaration(file=TOOL, path=DECLARATION, root=ROOT):
     if not (named or (page is None and mod_id is None)) or not isinstance(files, dict):
         raise ValueError("La fiche Nexus porte une page et un modId (tous deux null avant la création de la page), et "
                          "ses fichiers.")
-    if TOOL not in files or not all(FILE_KEY.fullmatch(key) for key in files):
-        raise ValueError(f"La fiche Nexus déclare le fichier « {TOOL} », et des clés en minuscules.")
+    if MAIN not in files or not all(FILE_KEY.fullmatch(key) for key in files):
+        raise ValueError(f"La fiche Nexus déclare le fichier « {MAIN} », et des clés en minuscules.")
     declarations = {key: file_declaration(page, mod_id, key, entry, Path(root))
                     for key, entry in files.items()}
     distinct(declarations)

@@ -22,8 +22,8 @@ UPLOAD = "0b8f2c4e-1d2a-4c3b-9e8f-7a6b5c4d3e2f"
 STORAGE = "https://storage.example.test/part"
 SECRET = "nexus-key-123"
 DECLARATION = NexusDeclaration("https://www.nexusmods.com/bloodborne/mods/1", "11", "22",
-                               "bb-repair-tool {version} (Windows)", "bb-repair-tool-{version}-win-x64.zip",
-                               "Windows x64, self-contained.")
+                               "Repair Tool {version} (game 1.09)", "bb-repair-tool-{version}-ready-1.09.zip",
+                               "Mod already built for Bloodborne PS4 patch 1.09.")
 CHANGES = parse_changelog("## [1.2.0]\n\n- runes\n- items\n\n## [1.1.0]\n\n- panel\n\n## [1.0.0]\n\n- first\n")
 
 
@@ -83,7 +83,7 @@ class PublishTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.archive = Path(temporary.name) / "bb-repair-tool-1.2.0-win-x64.zip"
+        self.archive = Path(temporary.name) / "bb-repair-tool-1.2.0-ready-1.09.zip"
         self.archive.write_bytes(b"0123456789")
         self.reports, self.waits = [], []
 
@@ -99,8 +99,9 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(api.parts, [b"0123", b"4567", b"89"])
         self.assertEqual(self.waits, [5])
         self.assertEqual(api.request, {
-            "upload_id": UPLOAD, "name": "bb-repair-tool 1.2.0 (Windows)",
-            "description": "Windows x64, self-contained.", "version": "1.2.0", "file_category": "main",
+            "upload_id": UPLOAD, "name": "Repair Tool 1.2.0 (game 1.09)",
+            "description": "Mod already built for Bloodborne PS4 patch 1.09.", "version": "1.2.0",
+            "file_category": "main",
             "archive_existing_file": True, "update_mod_version": True, "allow_mod_manager_download": True})
         self.assertEqual(api.changelog, "runes\nitems")
         self.assertTrue(self.reports[-1].startswith("::warning::"))
@@ -207,7 +208,7 @@ class TransportTests(unittest.TestCase):
 class CommandTests(unittest.TestCase):
     """The shipped declaration and CHANGELOG.md, with the version 1.0.0 they always describe."""
 
-    def run_main(self, command, version="1.0.0", environ=None, archive_name=None, file="tool"):
+    def run_main(self, command, version="1.0.0", environ=None, archive_name=None, file="ready"):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         archive = Path(temporary.name) / (archive_name or read_declaration(file).archive_name_of(version))
@@ -224,10 +225,11 @@ class CommandTests(unittest.TestCase):
     def test_check_describes_the_version_without_any_key_nor_network(self):
         status, output, _, connected = self.run_main("check")
         self.assertEqual(status, 0)
-        self.assertIn("bb-repair-tool-1.0.0-win-x64.zip", output)
+        self.assertIn("bb-repair-tool-1.0.0-ready-1.09.zip", output)
+        self.assertIn("Repair Tool 1.0.0 (game 1.09)", output)
         self.assertEqual(connected, [])
 
-    def published(self, file="tool"):
+    def published(self, file="ready"):
         """The shipped declaration of `file`, once the page exists and the file is uploaded."""
         shipped = read_declaration(file)
         return mock.patch("release.nexus.__main__.read_declaration", return_value=dataclasses.replace(
@@ -254,15 +256,15 @@ class CommandTests(unittest.TestCase):
     def test_publish_refuses_an_archive_of_another_name_before_any_call(self):
         with self.published():
             status, _, errors, _ = self.run_main("publish", environ={"NEXUS_API_KEY": SECRET},
-                                                 archive_name="bb-repair-tool-0.9.0-win-x64.zip")
+                                                 archive_name="bb-repair-tool-1.0.0-win-x64.zip")
         self.assertEqual(status, 1)
-        self.assertIn("bb-repair-tool-1.0.0-win-x64.zip", errors)
+        self.assertIn("bb-repair-tool-1.0.0-ready-1.09.zip", errors)
         self.assertNotIn(SECRET, errors)
 
-    def test_check_describes_the_ready_made_file(self):
-        status, output, _, _ = self.run_main("check", file="ready")
-        self.assertEqual(status, 0)
-        self.assertIn("bb-repair-tool-1.0.0-ready-1.09.zip", output)
+    def test_the_tool_is_not_a_nexus_file(self):
+        status, _, errors, _ = self.run_main("check", file="tool", archive_name="bb-repair-tool-1.0.0-win-x64.zip")
+        self.assertEqual(status, 1)
+        self.assertIn("tool", errors)
 
     def test_a_file_not_uploaded_yet_is_checked_but_never_published(self):
         shipped = read_declaration()
