@@ -6,13 +6,15 @@ using RepairTool.Imaging;
 using RepairTool.Layering;
 using RepairTool.Patching;
 
+var targetArgument = new Argument<InstallTarget>("cible") { Description = "bbport ou shadps4." };
 var bbportOption = new Option<string?>("--bbport")
 {
-    Description = "Dossier de bbport (contient Bloodborne.exe). Défaut : bbportDir de local.settings.json, sinon cherché près du jeu de son launcher, puis au-dessus de l'outil.",
+    Description = "bbport : son dossier (contient Bloodborne.exe). Défaut : bbportDir de local.settings.json, sinon cherché près du jeu de son launcher, puis au-dessus de l'outil.",
 };
 var gameOption = new Option<string?>("--game")
 {
-    Description = "Dossier du jeu dumpé (contient dvdroot_ps4). Défaut : gameDir de local.settings.json, sinon celui du launcher bbport, sinon <bbport>\\rom.",
+    Description = "bbport : le jeu dumpé à lire (défaut : gameDir de local.settings.json, sinon celui du launcher, sinon <bbport>\\rom). " +
+                  "shadPS4 : le jeu qu'il lance, contient eboot.bin (défaut : shadps4GameDir, sinon cherché dans ses dossiers de jeux).",
 };
 var configOption = new Option<string>("--config")
 {
@@ -20,11 +22,17 @@ var configOption = new Option<string>("--config")
     DefaultValueFactory = _ => ToolConfig.DefaultPath,
 };
 
-var install = new Command("install", "Construit le mod sur les mods chargés au dernier lancement de bbport, puis l'installe.") { bbportOption, gameOption, configOption };
+var install = new Command("install", "Construit le mod sur ce que le jeu charge (autres mods compris), puis l'installe pour bbport ou shadPS4.")
+{
+    targetArgument, bbportOption, gameOption, configOption,
+};
 install.SetAction(result => Run(() =>
 {
     var config = ToolConfig.Load(result.GetValue(configOption)!);
-    var installed = BbportInstaller.Install(OpenBbport(result), config, LoadIcon(config));
+    var icon = LoadIcon(config);
+    var installed = Target(result) is { } bbport
+        ? BbportInstaller.Install(bbport, config, icon)
+        : InstallShadps4(Shadps4Game(result), config, icon);
     Console.WriteLine($"Installé : {installed.Folder} ({installed.FileCount} fichiers, {config.BulletCost} balles par usage)");
     foreach (var warning in installed.Warnings)
     {
@@ -34,12 +42,18 @@ install.SetAction(result => Run(() =>
     Console.WriteLine("Relance le jeu pour charger le mod.");
 }));
 
-var uninstall = new Command("uninstall", "Retire le mod (seulement un dossier créé par cet outil).") { bbportOption, gameOption };
-uninstall.SetAction(result => Run(() => Console.WriteLine($"Retiré : {BbportInstaller.Uninstall(OpenBbport(result))}")));
-
-var plan = new Command("plan", "Montre les réglages, les couches du dernier lancement et la base de chaque fichier que le mod construirait.")
+var uninstall = new Command("uninstall", "Retire le mod (seulement ce que cet outil a posé).") { targetArgument, bbportOption, gameOption };
+uninstall.SetAction(result => Run(() =>
 {
-    bbportOption, gameOption, configOption,
+    var removed = Target(result) is { } bbport
+        ? BbportInstaller.Uninstall(bbport)
+        : Shadps4Installer.Uninstall(Shadps4Game(result).ModsRoot);
+    Console.WriteLine($"Retiré de : {removed}");
+}));
+
+var plan = new Command("plan", "Montre les réglages, les dossiers trouvés et la base de chaque fichier que le mod construirait, sans rien écrire.")
+{
+    targetArgument, bbportOption, gameOption, configOption,
 };
 plan.SetAction(result => Run(() =>
 {
@@ -47,14 +61,24 @@ plan.SetAction(result => Run(() =>
     Console.WriteLine($"Coût : {config.BulletCost} balles de vif-argent par usage");
     var icon = LoadIcon(config);
     Console.WriteLine(icon is null ? "Icône : celle de la Carapace" : $"Icône : {config.IconPath} ({icon.Width}×{icon.Height})");
-    var bbport = OpenBbport(result);
-    var files = bbport.BaseFiles(BbportInstaller.FolderName);
-    Console.WriteLine($"Couches : {string.Join(" < ", files.Layers.Select(l => l.Name))}");
-    foreach (var name in bbport.MissingLayers(BbportInstaller.FolderName))
+    LayeredFiles files;
+    if (Target(result) is { } bbport)
     {
-        Console.WriteLine($"Ignorée (dossier absent) : {name}");
+        BbportInstaller.EnsureNotInOverlay(bbport);
+        files = bbport.BaseFiles(BbportInstaller.FolderName);
+        foreach (var name in bbport.MissingLayers(BbportInstaller.FolderName))
+        {
+            Console.WriteLine($"Ignorée (dossier absent) : {name}");
+        }
+    }
+    else
+    {
+        var game = Shadps4Game(result);
+        files = Shadps4Installer.BaseFiles(game, game.ModsRoot);
+        Console.WriteLine(Shadps4Installer.IsInstalled(game.ModsRoot) ? "État : installé, sera remplacé" : "État : pas installé");
     }
 
+    Console.WriteLine($"Couches : {string.Join(" < ", files.Layers.Select(l => l.Name).Distinct())}");
     foreach (var group in ModPatcher.Targets(files, icon is not null).GroupBy(path => files.Source(path)?.Name ?? "(absent)"))
     {
         Console.WriteLine($"{group.Key} : {group.Count()} fichiers ({string.Join(", ", group.Take(3))}{(group.Count() > 3 ? ", ..." : "")})");
@@ -67,7 +91,7 @@ var outOption = new Option<string>("--out")
     Description = "Dossier où écrire le mod : <out>\\RepairTool est créé, ou remplacé s'il vient de cet outil.",
     Required = true,
 };
-var build = new Command("build", "Construit le mod depuis le jeu seul, sans les couches de bbport, dans <out>\\RepairTool.") { buildGameOption, outOption, configOption };
+var build = new Command("build", "Construit le mod depuis le jeu seul, sans autre mod, dans <out>\\RepairTool.") { buildGameOption, outOption, configOption };
 build.SetAction(result => Run(() =>
 {
     var config = ToolConfig.Load(result.GetValue(configOption)!);
@@ -75,17 +99,48 @@ build.SetAction(result => Run(() =>
     Console.WriteLine($"Construit : {built.Folder} ({built.FileCount} fichiers, {config.BulletCost} balles par usage)");
 }));
 
-var root = new RootCommand("Bloodborne — outil de chasseur qui répare les armes contre des balles de vif-argent (bbport).") { plan, install, uninstall, build };
+var root = new RootCommand("Bloodborne — outil de chasseur qui répare les armes contre des balles de vif-argent (bbport et shadPS4).")
+{
+    plan, install, uninstall, build,
+};
 return root.Parse(args).Invoke();
 
 // The command line wins over local.settings.json, which wins over detection.
-Bbport OpenBbport(ParseResult result)
+// bbport: the install it names; shadPS4: null, its game comes from Shadps4Game.
+Bbport? Target(ParseResult result)
 {
+    if (result.GetValue(targetArgument) == InstallTarget.Shadps4)
+    {
+        return result.GetValue(bbportOption) is null ? null : throw new ModException("--bbport ne sert qu'à bbport.");
+    }
+
     var settings = LocalSettings.Load(LocalSettings.DefaultPath);
     var bbport = Bbport.Locate(result.GetValue(bbportOption) ?? settings.BbportDir, result.GetValue(gameOption) ?? settings.GameDir, AppContext.BaseDirectory);
     Console.WriteLine($"bbport : {bbport.Root}");
     Console.WriteLine($"Jeu : {bbport.Game.Root}");
     return bbport;
+}
+
+GameInstall Shadps4Game(ParseResult result)
+{
+    var settings = LocalSettings.Load(LocalSettings.DefaultPath);
+    var game = GameInstall.Open(result.GetValue(gameOption) ?? settings.Shadps4GameDir
+                                ?? Shadps4Locator.FindOne(Shadps4Settings.Load(Shadps4Settings.DefaultPath)));
+    Console.WriteLine($"Jeu (shadPS4) : {game.Root}");
+    Console.WriteLine($"Dossier des mods : {game.ModsRoot}");
+    return game;
+}
+
+static InstallResult InstallShadps4(GameInstall game, ToolConfig config, RgbaImage? icon)
+{
+    var installed = Shadps4Installer.Install(game, game.ModsRoot, config, icon);
+    return Bbport.LauncherGameDir() is { } played
+           && string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(played)), game.Root, StringComparison.OrdinalIgnoreCase)
+        ? installed with
+        {
+            Warnings = [.. installed.Warnings, $"bbport joue aussi ce jeu et charge {game.ModsRoot} : le mod y est actif aussi, et seul « uninstall shadps4 » le retire."],
+        }
+        : installed;
 }
 
 static RgbaImage? LoadIcon(ToolConfig config)
@@ -118,7 +173,8 @@ static int Run(Action action)
         action();
         return 0;
     }
-    catch (Exception e) when (e is ModException or InvalidOperationException or IOException or Bloodborne.Formats.GameFileFormatException)
+    catch (Exception e) when (e is ModException or InvalidOperationException or IOException or UnauthorizedAccessException
+                                  or GameFileFormatException)
     {
         Console.Error.WriteLine($"Erreur : {e.Message}");
         return 1;

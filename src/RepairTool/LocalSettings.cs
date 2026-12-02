@@ -5,9 +5,10 @@ namespace RepairTool;
 /// <summary>Machine-specific folders (<c>local.settings.json</c> beside the tool, not versioned); the command line overrides them.</summary>
 /// <param name="GameDir">The dumped game (holds <c>dvdroot_ps4</c>).</param>
 /// <param name="BbportDir">bbport's folder (holds <c>Bloodborne.exe</c>).</param>
-internal sealed record LocalSettings(string? GameDir, string? BbportDir)
+/// <param name="Shadps4GameDir">The game shadPS4 runs (holds <c>eboot.bin</c>), never deduced from <paramref name="GameDir"/>.</param>
+internal sealed record LocalSettings(string? GameDir, string? BbportDir, string? Shadps4GameDir)
 {
-    public static LocalSettings None { get; } = new(null, null);
+    public static LocalSettings None { get; } = new(null, null, null);
 
     public static string DefaultPath => Path.Combine(AppContext.BaseDirectory, "local.settings.json");
 
@@ -30,7 +31,7 @@ internal sealed record LocalSettings(string? GameDir, string? BbportDir)
         try
         {
             var read = JsonSerializer.Deserialize<LocalSettings>(File.ReadAllText(path), Options) ?? None;
-            return new LocalSettings(Folder(read.GameDir), Folder(read.BbportDir));
+            return new LocalSettings(Folder(read.GameDir), Folder(read.BbportDir), Folder(read.Shadps4GameDir));
         }
         catch (JsonException e)
         {
