@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="lib/bloodborne-formats/src/Bloodborne.Formats/Bloodborne.Formats.csproj" />
+    <Project Path="src/RepairTool/RepairTool.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RepairTool.Tests/RepairTool.Tests.csproj" />
+  </Folder>
+</Solution>

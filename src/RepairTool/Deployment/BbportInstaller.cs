@@ -1,0 +1,98 @@
+using System.Reflection;
+using RepairTool.Imaging;
+using RepairTool.Layering;
+using RepairTool.Patching;
+
+namespace RepairTool.Deployment;
+
+internal sealed record InstallResult(string Folder, int FileCount, IReadOnlyList<string> Warnings);
+
+/// <summary>
+/// Builds the mod on what bbport loaded at its last start (other mods included) and installs it as one mods folder.
+/// Only a folder holding this tool's manifest is ever replaced or removed.
+/// </summary>
+internal static class BbportInstaller
+{
+    public const string FolderName = "RepairTool";
+
+    public static InstallResult Install(Bbport bbport, ToolConfig config, RgbaImage? icon)
+    {
+        ArgumentNullException.ThrowIfNull(bbport);
+        var target = Path.Combine(bbport.ModsFolder, FolderName);
+        if (Directory.Exists(target) && ModManifest.TryLoad(target) is null)
+        {
+            throw new ModException($"{target} existe et n'a pas été créé par cet outil : renomme-le d'abord.");
+        }
+
+        var files = bbport.BaseFiles(FolderName);
+        var mod = ModPatcher.Build(files, config, icon);
+        var manifest = new ModManifest(ModManifest.ToolName, Version(), DateTimeOffset.Now,
+        [
+            .. mod.OrderBy(f => f.Key, StringComparer.Ordinal).Select(f => files.Source(f.Key) is { } layer
+                ? new ManifestFile(f.Key, ModManifest.Hash(f.Value), layer.Name, ModManifest.Hash(files.Read(f.Key)))
+                : new ManifestFile(f.Key, ModManifest.Hash(f.Value), null, null)),
+        ]);
+
+        var staging = target + ".installing";
+        if (Directory.Exists(staging))
+        {
+            Directory.Delete(staging, recursive: true);
+        }
+
+        foreach (var (path, data) in mod)
+        {
+            var file = new Layer(FolderName, staging).File(path);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.WriteAllBytes(file, data);
+        }
+
+        File.WriteAllText(Path.Combine(staging, ModManifest.FileName), manifest.Serialize());
+        if (Directory.Exists(target))
+        {
+            Directory.Delete(target, recursive: true);
+        }
+
+        Directory.Move(staging, target);
+        var missing = bbport.MissingLayers(FolderName).Select(n => $"« {n} » était chargé au dernier lancement mais son dossier n'existe plus : ignoré.");
+        return new InstallResult(target, mod.Count, [.. missing, .. Warnings(bbport, mod.Keys)]);
+    }
+
+    public static string Uninstall(Bbport bbport)
+    {
+        ArgumentNullException.ThrowIfNull(bbport);
+        var target = Path.Combine(bbport.ModsFolder, FolderName);
+        if (!Directory.Exists(target))
+        {
+            throw new ModException($"Le mod n'est pas installé dans {bbport.ModsFolder}.");
+        }
+
+        if (ModManifest.TryLoad(target) is null)
+        {
+            throw new ModException($"{target} n'a pas été créé par cet outil : rien n'est supprimé.");
+        }
+
+        Directory.Delete(target, recursive: true);
+        return target;
+    }
+
+    /// <summary>Layers loaded after this mod at the last start: they would win over its files.</summary>
+    private static List<string> Warnings(Bbport bbport, IEnumerable<string> shipped)
+    {
+        var order = Bbport.LoadedLayers(bbport.ReadLastRunLog());
+        var own = order.ToList().FindIndex(n => string.Equals(n, FolderName, StringComparison.OrdinalIgnoreCase));
+        if (own < 0)
+        {
+            return [];
+        }
+
+        var after = order.Skip(own + 1).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var files = bbport.BaseFiles(FolderName);
+        return [.. shipped
+            .Select(path => (path, layer: files.Source(path)?.Name))
+            .Where(x => x.layer is not null && after.Contains(x.layer))
+            .Select(x => $"{x.path} : « {x.layer} » est chargé après ce mod et le remplace. Place {FolderName} en dernier dans « Mods & patches ».")];
+    }
+
+    private static string Version() =>
+        typeof(BbportInstaller).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "?";
+}

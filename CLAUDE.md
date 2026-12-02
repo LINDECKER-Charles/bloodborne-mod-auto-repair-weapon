@@ -1,0 +1,30 @@
+# Bloodborne — Repair tool
+
+Mod Bloodborne (PS4 1.09, bbport, jeu en ligne) : un outil de chasseur qui répare les armes de mêlée contre des balles
+de vif-argent (4 à 6, `config/repair-tool.json`). Généré par un patcher C# depuis les fichiers que bbport charge (jeu,
+couches générées, autres mods).
+
+- Formats : sous-module `lib/bloodborne-formats` (dépôt public `bloodborne-formats`). Une évolution de format s'y
+  fait, avec son test à l'octet près sur les fichiers du jeu ; ne pas pousser le sous-module sans accord.
+- Base de connaissance (locale, gitignorée) : `F:\Git\bloodborne-mod-auto-from-storage\kb\` — journal du mod
+  `kb/journal/2026-12-02-outil-reparation.md`, format ESD `kb/09-format-esd.md`. Y consigner chaque fait nouveau
+  ([vérifié] / [hypothèse]).
+- Ne jamais versionner de fichier du jeu, d'extrait binaire du jeu ni de sortie générée. Lecture seule sur le dump et
+  sur bbport, hors du dossier `mods\RepairTool` que l'outil crée. Le `settings.json` du launcher bbport contient des
+  identifiants : n'en lire que les clés de chemin.
+- Le code ESD s'écrit d'après `kb/09-format-esd.md`, jamais d'après `esd.py` de bbport (GPL).
+- Après modification : `dotnet build BloodborneRepairTool.slnx` (warnings = erreurs) et
+  `dotnet test BloodborneRepairTool.slnx` (avec `BB_GAME_DIR` vers le jeu, sinon les tests du jeu sont ignorés).
+
+## commit
+
+Carte `chemin → scope` (Conventional Commits en français). Les tests prennent le scope du code testé.
+
+| Chemin | Scope |
+|---|---|
+| `src/RepairTool/Patching/**`, `src/RepairTool/Carriers.cs`, `src/RepairTool/ModIds.cs` | `patch` |
+| `src/RepairTool/Layering/**`, `src/RepairTool/Deployment/**` | `deploy` |
+| `src/RepairTool/` (autres fichiers) | `cli` |
+| `README*.md`, `CLAUDE.md`, `docs/**` | `docs` |
+| `lib/bloodborne-formats` (sous-module) | `build(deps)` |
+| `*.slnx`, `Directory.*.props`, `global.json`, `nuget.config`, `.gitignore`, `.gitattributes` | `build` / `chore` (sans scope) |
