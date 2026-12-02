@@ -33,15 +33,25 @@ internal sealed partial class Bbport
 
     /// <param name="root">bbport's folder (Bloodborne.exe, scripts\mods.py).</param>
     /// <param name="gameDir">The game, by default the launcher's, else <c>&lt;bbport&gt;\rom</c>.</param>
-    public static Bbport Open(string root, string? gameDir)
+    public static Bbport Open(string root, string? gameDir) => Open(root, gameDir, LauncherPaths(LauncherSettingsPath));
+
+    /// <summary>Opens <paramref name="root"/>, or else the one bbport folder <see cref="BbportLocator"/> finds.</summary>
+    /// <param name="toolDirectory">The folder of this tool's executable.</param>
+    /// <exception cref="ModException">No folder was named, and none or several were found.</exception>
+    public static Bbport Locate(string? root, string? gameDir, string toolDirectory)
+    {
+        var settings = LauncherPaths(LauncherSettingsPath);
+        return Open(root ?? BbportLocator.FindOne(settings.GetValueOrDefault("game_dir"), toolDirectory), gameDir, settings);
+    }
+
+    private static Bbport Open(string root, string? gameDir, Dictionary<string, string> settings)
     {
         root = Path.GetFullPath(root);
-        if (!File.Exists(Path.Combine(root, "Bloodborne.exe")) || !File.Exists(Path.Combine(root, "scripts", "mods.py")))
+        if (!BbportLocator.IsBbport(root))
         {
             throw new ModException($"{root} n'est pas un dossier bbport (Bloodborne.exe et scripts\\mods.py attendus).");
         }
 
-        var settings = LauncherPaths(LauncherSettingsPath);
         return new Bbport(
             root,
             GameInstall.Open(gameDir ?? settings.GetValueOrDefault("game_dir") ?? Path.Combine(root, "rom")),
