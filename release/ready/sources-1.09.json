@@ -2,6 +2,8 @@
   "game": "Bloodborne CUSA03173, patch 1.09 (param.sfo 01.09, update merged into the dump)",
   "sources": {
     "event/common.emevd.dcx": "0cb9f4e5c18b394c4c50ae5642fd40e431fd84db617f4d57be8f65c34242f64f",
+    "menu/common.tpf.dcx": "6d36c624783f0aaf1d78ae7ea1500eebe6eedaf3903e04738a6f035436f3a4c0",
+    "menu/menu_knowledge_00184.tpf.dcx": "c1e4e0f5c40f22fd77b5a2142181644eebeb1fc6b4155a9414630adceef397ac",
     "msg/dandk/item.msgbnd.dcx": "e86e83bc32873e4f0a5bdf997cbda94cffdec523e1163a92c49720a14e3fdd2f",
     "msg/deude/item.msgbnd.dcx": "f8afa502afd48ba6d71a49d69a3d208eba23f921fdcdb2313f9352ef07a2a3a5",
     "msg/enggb/item.msgbnd.dcx": "ae44ad89e6def2675d0c01eb0da2a8e05a34e8a275cd681d433389db1911a93d",

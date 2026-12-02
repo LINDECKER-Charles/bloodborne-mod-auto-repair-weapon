@@ -8,8 +8,9 @@ repairs both your right-hand weapons, with a 2-second halo on the weapon, for 6 
 elemental gems included.
 
 This is the mod already built, for Bloodborne PS4 CUSA03173 at patch 1.09, with the default settings (6 bullets,
-default icon). It replaces these game files: param\gameparam\gameparam.parambnd.dcx, event\common.emevd.dcx and
-msg\<language>\item.msgbnd.dcx for every language.
+Repair Powder icon, from Dark Souls III). It replaces these game files: param\gameparam\gameparam.parambnd.dcx,
+event\common.emevd.dcx, msg\<language>\item.msgbnd.dcx for every language, and the icon files
+menu\menu_knowledge_00184.tpf.dcx and menu\common.tpf.dcx (26 files in all).
 
 Confirmed in game on bbport. shadPS4 uses the same game files but has not been tested in game yet: please report what
 you see.
@@ -33,7 +34,8 @@ UNINSTALL
 
 COMPATIBILITY
   It replaces whole files: with another mod that replaces the same ones (for example the ready-to-use file of
-  Auto-refill from Storage, which replaces gameparam), the last one loaded wins and the other's changes are lost. Under
+  Auto-refill from Storage, which replaces gameparam, or a menu/UI icon mod, which replaces menu\common.tpf.dcx), the
+  last one loaded wins and the other's changes are lost. Under
   shadPS4, the copy overwrites the other mod's same files in "-mods".
   To choose your own bullet cost or icon, play another version of the game, or keep other mods, use the tool instead
   (bb-repair-tool, Windows, from GitHub: https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest):
@@ -41,6 +43,8 @@ COMPATIBILITY
   or remove this one under bbport and shadPS4.
 
 This file contains FromSoftware data: please do not re-upload it. Link the mod page instead.
+Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki (Fandom);
+not covered by the MIT license.
 
 === FRANÇAIS ===
 
@@ -49,8 +53,9 @@ toujours disponible. Un usage répare les deux armes de main droite, avec un hal
 Balles de vif-argent. Toute arme, gemmes élémentaires comprises.
 
 C'est le mod déjà construit, pour Bloodborne PS4 CUSA03173 en version 1.09, avec les réglages par défaut (6 balles,
-icône par défaut). Il remplace ces fichiers du jeu : param\gameparam\gameparam.parambnd.dcx, event\common.emevd.dcx et
-msg\<langue>\item.msgbnd.dcx pour chaque langue.
+icône de la Poudre de réparation, de Dark Souls III). Il remplace ces fichiers du jeu :
+param\gameparam\gameparam.parambnd.dcx, event\common.emevd.dcx, msg\<langue>\item.msgbnd.dcx pour chaque langue, et les
+fichiers d'icône menu\menu_knowledge_00184.tpf.dcx et menu\common.tpf.dcx (26 fichiers au total).
 
 Confirmé en jeu sous bbport. shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu : dis-nous
 ce que tu constates.
@@ -75,7 +80,8 @@ DÉSINSTALLER
 
 COMPATIBILITÉ
   Il remplace des fichiers entiers : avec un autre mod qui remplace les mêmes (par exemple le fichier prêt à l'emploi
-  d'Auto-refill from Storage, qui remplace gameparam), le dernier chargé gagne et les changements de l'autre sont
+  d'Auto-refill from Storage, qui remplace gameparam, ou un mod d'icônes de menu, qui remplace menu\common.tpf.dcx), le
+  dernier chargé gagne et les changements de l'autre sont
   perdus. Sous shadPS4, la copie écrase les mêmes fichiers de l'autre mod dans « -mods ».
   Pour choisir ton coût en balles ou ton icône, jouer une autre version du jeu ou garder d'autres mods, prends
   plutôt l'outil (bb-repair-tool, Windows, sur GitHub : https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) :
@@ -83,3 +89,5 @@ COMPATIBILITÉ
   peut remplacer ou retirer celui-ci sous bbport et shadPS4.
 
 Ce fichier contient des données de FromSoftware : merci de ne pas le réuploader. Partage plutôt la page du mod.
+Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark Souls
+Wiki (Fandom) ; elle ne relève pas de la licence MIT.

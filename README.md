@@ -47,7 +47,8 @@ game yet.** Didn't work for you?
   [`config/repair-tool.json`](config/repair-tool.json) (`bulletCost`).
 - **Any weapon**, elemental gems included: the papers' use limits are removed. Firearms do not wear out.
 - **Replaces the effect of an active paper** on the weapon, like another paper would.
-- **Icon**: the Empty Phantasm Shell's by default, or your own PNG image (`icon` in the same file).
+- **Icon**: Dark Souls III's Repair Powder, shipped with the tool (`config/repair-powder.png`). Use your own PNG image
+  (`icon` in the same file), or `null` for the Empty Phantasm Shell's.
 
 ## Install
 
@@ -58,7 +59,7 @@ also loads shadPS4's `<game>-mods` folder, so installing for both would add the 
 
 ### 1. Ready to use, from Nexus Mods
 
-The mod already built for patch 1.09, with the default settings (6 bullets, the Empty Phantasm Shell's icon), on Nexus
+The mod already built for patch 1.09, with the default settings (6 bullets, the Repair Powder icon), on Nexus
 Mods (page coming soon). It is a plain archive, no executable.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`, then restart the
@@ -68,9 +69,9 @@ Mods (page coming soon). It is a plain archive, no executable.
   `RepairTool\repair-tool.json` into `<game>-mods\.repair-tool\` (create that folder). Then restart the game. With
   that manifest, the tool recognises the install: it can replace or remove it.
 
-It replaces whole game files, so it does not stack with another mod that replaces the same ones, and under shadPS4 the
-copy overwrites the other mod's same files in `-mods` (they are lost, not kept): with other mods, or to set your own
-bullet cost or icon, take the tool.
+It replaces whole game files (among them `menu/common.tpf.dcx`, the menu atlas), so it does not stack with another mod
+that replaces the same ones, menu icon mods included, and under shadPS4 the copy overwrites the other mod's same files
+in `-mods` (they are lost, not kept): with other mods, or to set your own bullet cost or icon, take the tool.
 
 ### 2. With the tool, from GitHub
 
@@ -122,7 +123,7 @@ shadPS4 is active in bbport too: only `uninstall-shadps4.cmd` removes it.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Game files</b><br>None in this repository nor its releases: the tool builds the
+    <td width="50%" valign="top"><b>Game files</b><br>None in this repository nor its releases (only an icon image from Dark Souls III): the tool builds the
     mod from your own game files. The ready-to-use file on Nexus Mods carries the modified ones, built the same way
     from patch 1.09, and no executable.</td>
     <td width="50%" valign="top"><b>Online</b><br>Only local game files change, nothing is sent to the server. No
@@ -155,4 +156,4 @@ How it works inside, command line, configuration, compatibility, in-game test an
 Bloodborne is a trademark of Sony Interactive Entertainment. Code under the [MIT license](LICENSE). The illustrations
 show game imagery © FromSoftware / Sony Interactive Entertainment, via bloodborne-wiki.com, and the Bloodborne
 Legendary Run logo belongs to its project: neither is covered by the MIT license
-([credits](docs/images/CREDITS.md)).</sub>
+([credits](docs/images/CREDITS.md)). Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki (Fandom); not covered by the MIT license.</sub>

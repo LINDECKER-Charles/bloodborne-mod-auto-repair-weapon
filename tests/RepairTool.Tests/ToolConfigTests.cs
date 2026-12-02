@@ -44,6 +44,7 @@ public sealed class ToolConfigTests : IDisposable
         var shipped = ToolConfig.Load(ToolConfig.DefaultPath);
         Assert.Equal(6, shipped.BulletCost);
         Assert.Equal(Path.Combine(Path.GetDirectoryName(ToolConfig.DefaultPath)!, "repair-powder.png"), shipped.IconPath);
+        Assert.True(File.Exists(shipped.IconPath), "the icon the shipped settings name is shipped beside them");
     }
 
     private string Write(string json)

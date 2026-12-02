@@ -23,16 +23,24 @@ wiki page that shows it.
 | `weapons/threaded-cane.png` | https://www.bloodborne-wiki.com/2015/03/threaded-cane.html |
 | `weapons/kirkhammer.png` | https://www.bloodborne-wiki.com/2015/03/kirkhammer.html |
 
+## Repair Powder icon
+
+The item's icon, `assets/repair-powder.png` in this repository (shipped with the tool as `config/repair-powder.png`),
+is the Repair Powder of **Dark Souls III, © FromSoftware / Bandai Namco Entertainment**, as published on the Dark Souls
+Wiki (Fandom): https://static.wikia.nocookie.net/darksouls/images/0/0e/Repair_Powder_%28DSIII%29.png. It is not covered
+by the MIT license of the code.
+
 ## Item icons
 
-The shop and item icons of `cover.png`, `item.png`, `how-it-works.png` and `banner.png` are the game's own pictures,
-decoded from a dump of Bloodborne 1.09 (`dvdroot_ps4/menu/menu_knowledge_<id>.tpf.dcx`, 400×400 BC7) with
-`lib/bloodborne-formats` (`Dcx`, `Tpf`, `Ps4Tiling`, `Bc7`). Repair Powder has no picture of its own: it shows the
-Empty Phantasm Shell's, the icon the mod gives it by default. Save each one under `src/captures/` with the name below.
+The item icons of `cover.png`, `item.png`, `how-it-works.png` and `banner.png` are pictures as the game shows them,
+decoded from `dvdroot_ps4/menu/menu_knowledge_<id>.tpf.dcx` (400×400 BC7) with `lib/bloodborne-formats` (`Dcx`, `Tpf`,
+`Ps4Tiling`, `Bc7`). Repair Powder's is picture 184 of a mod built with the shipped settings
+(`bb-repair-tool build`): the image above, as the tool draws it in the game. The others come from a dump of
+Bloodborne 1.09. Save each one under `src/captures/` with the name below.
 
 | File | Picture | Item |
 |---|---|---|
-| `items/empty-phantasm-shell.png` | `menu_knowledge_00015` | Empty Phantasm Shell, Repair Powder's icon |
+| `items/repair-powder.png` | `menu_knowledge_00184` of the built mod | Repair Powder |
 | `items/blood-vial.png` | `menu_knowledge_00146` | Blood Vial |
 | `items/quicksilver-bullets-icon.png` | `menu_knowledge_00001` | Quicksilver Bullets |
 | `items/molotov-cocktail.png` | `menu_knowledge_00024` | Molotov Cocktail |

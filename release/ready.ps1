@@ -9,8 +9,8 @@
     The tool is the release asset, checked against its build provenance attestation; the game is only read.
 
     Every file the mod replaces must come from the dump whose SHA-256 release/ready/sources-1.09.json lists: another
-    patch, or a file already modded, is refused. The build uses the release's settings without any icon, so the
-    archive only carries game files the tool rewrites.
+    patch, or a file already modded, is refused. The build uses the release's own settings, as shipped: the default
+    bullet cost and the Repair Powder icon beside them.
 
     The archive carries modified FromSoftware files. It is the main file of the Nexus Mods page, "ready" in
     release/nexus.json (python -m release.nexus publish), never in git nor in the GitHub release, and it is not attested
@@ -36,6 +36,7 @@ Set-StrictMode -Version Latest
 $modFolder = 'RepairTool'
 $manifestName = 'repair-tool.json'
 $defaultCost = 6
+$defaultIcon = 'repair-powder.png'
 
 if ($Version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$') {
     throw "Version attendue sous la forme X.Y.Z : $Version."
@@ -64,13 +65,13 @@ if ($LASTEXITCODE -ne 0) { throw "Attestation de $toolArchive refusée." }
 
 Expand-Archive -LiteralPath $downloaded -DestinationPath (Join-Path $work 'tool')
 $tool = Join-Path $work 'tool/bb-repair-tool'
-# The release's settings, without icon: the default cost, and the icon the game already has.
-$released = Get-Content -LiteralPath (Join-Path $tool 'config/repair-tool.json') -Raw
-if ($released -notmatch "`"bulletCost`"\s*:\s*$defaultCost\b") {
-    throw "Les réglages de la release v$Version ne coûtent plus $defaultCost balles : mettre à jour ready.ps1 et README.txt."
+# The release's settings as shipped: the default cost, and the Repair Powder image beside them.
+$config = Join-Path $tool 'config/repair-tool.json'
+$released = Get-Content -LiteralPath $config -Raw
+if ($released -notmatch "`"bulletCost`"\s*:\s*$defaultCost\b" -or $released -notmatch "`"icon`"\s*:\s*`"$([regex]::Escape($defaultIcon))`"" -or
+    -not (Test-Path -LiteralPath (Join-Path $tool "config/$defaultIcon"))) {
+    throw "Les réglages de la release v$Version ne sont plus $defaultCost balles et $defaultIcon : mettre à jour ready.ps1 et README.txt."
 }
-$config = Join-Path $work 'repair-tool.json'
-Set-Content -LiteralPath $config -Value "{ `"bulletCost`": $defaultCost, `"icon`": null }" -Encoding UTF8
 $build = Join-Path $work 'build'
 Push-Location -LiteralPath $tool
 try {

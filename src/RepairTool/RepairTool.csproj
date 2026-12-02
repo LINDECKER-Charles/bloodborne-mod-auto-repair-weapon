@@ -12,9 +12,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\config\repair-tool.json" Link="config\repair-tool.json" CopyToOutputDirectory="PreserveNewest" />
-    <!-- The icon is an asset of another game: kept out of the repository, copied when present locally. -->
-    <None Include="..\..\assets\local\repair-powder.png" Link="config\repair-powder.png" CopyToOutputDirectory="PreserveNewest"
-          Condition="Exists('..\..\assets\local\repair-powder.png')" />
+    <!-- The item's icon, named by the shipped settings: Dark Souls III's Repair Powder (docs/images/CREDITS.md). -->
+    <None Include="..\..\assets\repair-powder.png" Link="config\repair-powder.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="RepairTool.Tests" />
