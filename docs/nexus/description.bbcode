@@ -8,8 +8,12 @@
 [*][b]Always available[/b]: it is on sale in all five of the Bath Messengers' lineups. Confirmed in game on bbport: purchase, repair and icon. [b]shadPS4 uses the same game files but has not been tested in game yet[/b]: reports are welcome.
 [*][b]4 to 6 Quicksilver Bullets per use[/b], 6 by default, set in a settings file.
 [*][b]Any weapon[/b], elemental gems included: the papers' use limits are removed. Firearms do not wear out.
-[*][b]Two downloads[/b]: the mod [b]ready to use[/b] for patch 1.09, or the [b]tool[/b] that builds it on top of your other mods.
+[*][b]Ready to use[/b] from this page for patch 1.09, no executable. The [b]tool[/b] that builds it on top of your other mods is on GitHub.
 [/list]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/main/docs/images/item.png[/img][/center]
+
+The icon is the Empty Phantasm Shell's by default. With the tool, you can use your own PNG image.
 
 [line]
 
@@ -19,33 +23,31 @@
 
 Buy Repair Powder from the Bath Messengers (it is called [b]Poudre de réparation[/b] in the French game), put it in a quick item slot and use it. A 2-second halo shows on your weapon, the game's own repair effect repairs both right-hand weapons, and the bullets are consumed. It replaces the effect of an active paper on the weapon, like another paper would.
 
-The icon is the Empty Phantasm Shell's by default. With the tool, you can use your own PNG image.
-
 [line]
 
-[size=4][b]Which file?[/b][/size]
+[size=4][b]Ready to use or tool?[/b][/size]
 
 [list]
-[*][b]Ready to use (game 1.09)[/b]: the mod already built, with the default settings (6 bullets, default icon). Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b] or [b]shadPS4[/b]. Nothing to run. It replaces whole game files: do not combine it with another mod that replaces the same ones.
-[*][b]bb-repair-tool (Windows)[/b]: the tool. Choose the bullet cost (4 to 6) and your own icon, play with other mods that change the same files (it builds on top of them), or play another version of the game. Needs your own dump of Bloodborne (CUSA03173) and Windows 10/11 x64; it is self-contained, no .NET install needed.
+[*][b]This page, ready to use (game 1.09)[/b]: the mod already built, with the default settings (6 bullets, default icon). Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b] or [b]shadPS4[/b]. Nothing to run, no executable. It replaces whole game files: do not combine it with another mod that replaces the same ones.
+[*][b]bb-repair-tool, for Windows, on GitHub[/b]: the tool. Choose the bullet cost (4 to 6) and your own icon, play with other mods that change the same files (it builds on top of them), or play another version of the game. Needs your own dump of Bloodborne (CUSA03173) and Windows 10/11 x64; it is self-contained, no .NET install needed. Download it from the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest]latest GitHub release[/url]: it is not offered on Nexus Mods.
 [/list]
 
 [center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/main/docs/images/install.png[/img][/center]
 
-[size=4][b]Installation — ready to use[/b][/size]
+[size=4][b]Installation — ready to use (this page)[/b][/size]
 
 [list]
 [*][b]bbport[/b]: extract the archive into bbport's [b]mods[/b] folder, so that you get [b]mods\RepairTool\dvdroot_ps4[/b]. Restart the game: bbport enables the new mod folder by itself ("Mods & patches"). To uninstall: delete [b]mods\RepairTool[/b]. The tool also recognises this install, and can replace or remove it.
-[*][b]shadPS4[/b]: copy the content of [b]RepairTool\dvdroot_ps4[/b] into [b]<game>-mods\dvdroot_ps4[/b], the folder next to the game folder (for D:\Games\CUSA03173: D:\Games\CUSA03173-mods). Restart the game. To uninstall: delete those files from [b]<game>-mods[/b].
+[*][b]shadPS4[/b]: copy [b]RepairTool\dvdroot_ps4[/b] into [b]<game>-mods[/b] so that you get [b]<game>-mods\dvdroot_ps4[/b], the folder next to the game folder (for D:\Games\CUSA03173: D:\Games\CUSA03173-mods), [b]and[/b] copy [b]RepairTool\repair-tool.json[/b] into [b]<game>-mods\.repair-tool\[/b] (create that folder). Restart the game. With that manifest, the tool recognises the install and can replace or remove it. Without the tool, to uninstall: delete the copied files and [b]<game>-mods\.repair-tool[/b]. The copy overwrites another mod's same files in -mods (they are lost, not kept): with other mods, use the tool.
 [/list]
 
 Pick one target per game: bbport also loads shadPS4's -mods folder.
 
-[size=4][b]Installation — tool[/b][/size]
+[size=4][b]Installation — tool (GitHub)[/b][/size]
 
 [list=1]
 [*]bbport only: launch the game [b]once[/b] under bbport: the tool builds on what bbport loaded at its last start.
-[*]Download the tool and extract it anywhere — [b]not[/b] into bbport's mods folder.
+[*]Download [b]bb-repair-tool-<version>-win-x64.zip[/b] from the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest]latest GitHub release[/url] and extract it anywhere — [b]not[/b] into bbport's mods folder.
 [*](Optional) Edit [b]config\repair-tool.json[/b]: [b]bulletCost[/b] (4 to 6) and [b]icon[/b] (a PNG image of your own).
 [*]Double-click the script for your target; it shows the folder it uses. Not found, or more than one? Drop the folder onto the script instead.
 [list]
@@ -61,11 +63,11 @@ Pick one target per game: bbport also loads shadPS4's -mods folder.
 
 [list=1]
 [*][b]Sell or throw away every Repair Powder[/b], carried and in storage: without the mod, the game no longer knows the item.
-[*]Tool: double-click [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b] (or drop the same folder as for the install). bbport: it deletes mods\RepairTool, only if that folder holds the tool's manifest. shadPS4: it removes only the tool's files from <game>-mods, puts back the files of other mods it was built on, and stops without changing anything if one of its files was replaced since. Ready to use: delete mods\RepairTool (bbport), or the copied files from <game>-mods (shadPS4).
+[*]Ready to use: delete mods\RepairTool (bbport), or the copied files and <game>-mods\.repair-tool (shadPS4). Tool: double-click [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b] (or drop the same folder as for the install). bbport: it deletes mods\RepairTool, only if that folder holds the tool's manifest. shadPS4: it removes only the tool's files from <game>-mods, puts back the files of other mods it was built on, and stops without changing anything if one of its files was replaced since.
 [*]Restart the game.
 [/list]
 
-Your saves are untouched by the tool.
+Your saves are untouched by the mod.
 
 [line]
 
@@ -85,26 +87,29 @@ Your saves are untouched by the tool.
 Only local game files change; nothing is sent to the server and the executable is not patched (bbport disables executable patches online, not file mods, so online play is kept under bbport). Play at your own risk, as with any mod.
 
 [b]Does it touch my save?[/b]
-The tool only writes game data files and never touches saves. Sell or throw away your Repair Powder before uninstalling.
+The mod only changes game data files and never touches saves. Sell or throw away your Repair Powder before uninstalling.
 
 [b]Ready to use or tool?[/b]
-The ready-made file fits most players: patch 1.09, default settings. The tool builds the mod from your own files instead, with your bullet cost and icon, on top of your other mods.
+The file on this page fits most players: patch 1.09, default settings, nothing to run. The tool, on GitHub, builds the mod from your own files instead, with your bullet cost and icon, on top of your other mods.
 
-[b]Windows warns about an unknown publisher.[/b]
+[b]Why is the tool not on this page?[/b]
+Nexus Mods' antivirus scan held the tool's executable in quarantine on another of my mods, and only Nexus support can lift it. This page offers the mod already built; the tool is on GitHub, with its SHA-256 and a build attestation.
+
+[b]Windows warns about an unknown publisher (tool).[/b]
 The executable is not code-signed. It is built from the public source code by GitHub Actions, and it never connects to the internet.
 
-[b]The console text is in French.[/b]
+[b]The tool's console text is in French.[/b]
 Yes, for now. Lines starting with "Erreur" say what is missing — usually a folder.
 
 [line]
 
 [size=4][b]Source code and credits[/b][/size]
 
-Source code, full documentation and issue tracker: [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon]github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon[/url] (MIT license).
+Source code, the tool, full documentation and issue tracker: [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon]github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon[/url] (MIT license).
 
 Thanks to the FromSoftware modding community, whose tools and documentation (Smithbox, WitchyBND, DarkScript3, Paramdex) map these formats.
 
-Images: game screenshots, menu icons and item illustrations © FromSoftware / Sony Interactive Entertainment, via [url=https://www.bloodborne-wiki.com]bloodborne-wiki.com[/url].
+Images: game screenshots and illustrations © FromSoftware / Sony Interactive Entertainment, via [url=https://www.bloodborne-wiki.com]bloodborne-wiki.com[/url]; the item's icon and texts come from the game's own menu files.
 
 Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne is a trademark of Sony Interactive Entertainment. The ready-made file and the files the tool generates contain FromSoftware data: please do not re-upload them.
 
@@ -113,17 +118,30 @@ Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony 
 [spoiler]
 [size=4][b]Français[/b][/size]
 
-La [b]Poudre de réparation[/b] (Repair Powder dans les autres langues) est un outil de chasseur vendu par les Messagers du bain, dans le Rêve du chasseur, pour 3000 échos. Elle s'utilise comme un papier : [b]les deux armes de main droite sont réparées[/b], contre 4 à 6 Balles de vif-argent (6 par défaut). Toute arme, gemmes élémentaires comprises ; toujours disponible chez les Messagers du bain.
+La [b]Poudre de réparation[/b] (Repair Powder dans les autres langues) est un outil de chasseur vendu par les Messagers du bain, dans le Rêve du chasseur, pour 3000 échos. Elle s'utilise comme un papier : [b]les deux armes de main droite sont réparées[/b], contre 4 à 6 Balles de vif-argent (6 par défaut). Toute arme, gemmes élémentaires comprises ; toujours disponible chez les Messagers du bain. Icône de la Carapace de fantasme vide par défaut.
 
-Deux fichiers : le mod [b]prêt à l'emploi[/b] pour la version 1.09, réglages par défaut, ou l'[b]outil[/b] qui le construit par-dessus tes autres mods, avec ton coût en balles et ta propre icône.
+Cette page propose le mod [b]prêt à l'emploi[/b] pour la version 1.09, réglages par défaut, sans exécutable. L'[b]outil[/b] qui le construit par-dessus tes autres mods, avec ton coût en balles et ta propre icône, est sur GitHub : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest]dernière release[/url].
 
 Pour [b]bbport[/b] et [b]shadPS4[/b]. Confirmé en jeu sous bbport ; [b]shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu[/b].
 
-[b]Prêt à l'emploi[/b] : sous bbport, extraire l'archive dans le dossier mods de bbport (on obtient mods\RepairTool\dvdroot_ps4), puis relancer le jeu ; pour le retirer, supprimer mods\RepairTool. Sous shadPS4, copier le contenu de RepairTool\dvdroot_ps4 dans <jeu>-mods\dvdroot_ps4 (le dossier voisin du dossier du jeu), puis relancer le jeu ; pour le retirer, supprimer ces fichiers de <jeu>-mods.
+[b]Prêt à l'emploi[/b] : sous bbport, extraire l'archive dans le dossier mods de bbport (on obtient mods\RepairTool\dvdroot_ps4), puis relancer le jeu ; pour le retirer, supprimer mods\RepairTool. Sous shadPS4, copier RepairTool\dvdroot_ps4 dans <jeu>-mods (on obtient <jeu>-mods\dvdroot_ps4, le dossier voisin du dossier du jeu) ET RepairTool\repair-tool.json dans <jeu>-mods\.repair-tool\ (créer ce dossier), puis relancer le jeu ; pour le retirer, supprimer ces fichiers et <jeu>-mods\.repair-tool. La copie écrase les mêmes fichiers d'un autre mod dans -mods (ils sont perdus) : avec d'autres mods, prendre l'outil. Avec ce manifeste, l'outil reconnaît l'installation et peut la remplacer ou la retirer.
 
-[b]Outil, installation[/b] : sous bbport, lancer le jeu une fois ; extraire l'archive n'importe où (pas dans le dossier mods de bbport), puis double-cliquer install-bbport.cmd (bbport) ou install-shadps4.cmd (shadPS4) : l'outil trouve le dossier tout seul. Introuvable ? Glisser sur le script le dossier bbport, ou le dossier du jeu que lance shadPS4 (celui qui contient eboot.bin). Relancer le jeu, avec RepairTool en dernier dans « Mods & patches » sous bbport. Sous shadPS4, l'outil construit sur les fichiers des autres mods déjà présents dans <jeu>-mods et les remet en place à la désinstallation.
+[b]Outil, installation[/b] : sous bbport, lancer le jeu une fois ; extraire l'archive de la release GitHub n'importe où (pas dans le dossier mods de bbport), puis double-cliquer install-bbport.cmd (bbport) ou install-shadps4.cmd (shadPS4) : l'outil trouve le dossier tout seul. Introuvable ? Glisser sur le script le dossier bbport, ou le dossier du jeu que lance shadPS4 (celui qui contient eboot.bin). Relancer le jeu, avec RepairTool en dernier dans « Mods & patches » sous bbport. Sous shadPS4, l'outil construit sur les fichiers des autres mods déjà présents dans <jeu>-mods et les remet en place à la désinstallation.
 
-[b]Désinstallation[/b] : vendre ou jeter toutes les Poudres de réparation, puis double-cliquer uninstall-bbport.cmd ou uninstall-shadps4.cmd (ou supprimer mods\RepairTool pour le prêt à l'emploi sous bbport), et relancer le jeu. Choisir une seule cible par jeu : bbport charge aussi le dossier -mods de shadPS4. Tes sauvegardes ne sont pas touchées par l'outil.
+[b]Désinstallation[/b] : vendre ou jeter toutes les Poudres de réparation, puis supprimer le mod prêt à l'emploi comme indiqué plus haut, ou double-cliquer uninstall-bbport.cmd ou uninstall-shadps4.cmd (outil), et relancer le jeu. Choisir une seule cible par jeu : bbport charge aussi le dossier -mods de shadPS4. Tes sauvegardes ne sont pas touchées.
 
 Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
+
+[b]Du même auteur[/b] : [url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url], tes consommables choisis (Papier de feu, Pilules de sang de bête, Couteaux de lancer…) se réapprovisionnent depuis le stockage, comme les Fioles de sang et les Balles de vif-argent. Et [url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url], guide du jeu et suivi de ta chasse, succès après succès. Sur Windows, l'application lit ta partie sur PC (bbport ou shadPS4) et allume tes étoiles pendant que tu joues. Aussi sur le web et Android (bêta fermée) : [url=https://bloodborne-legendary-run.com/fr]bloodborne-legendary-run.com[/url].
 [/spoiler]
+
+[line]
+
+[size=4][b]My other mods and projects[/b][/size]
+
+[center][url=https://bloodborne-legendary-run.com/en/download][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/main/docs/images/legendary-run.png[/img][/url][/center]
+
+[list]
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url][/b]: your chosen consumables (Fire Paper, Beast Blood Pellets, Throwing Knives...) refill from storage like Blood Vials and Quicksilver Bullets: at lamps, on death and on travel to the Hunter's Dream. For [b]bbport[/b] and [b]shadPS4[/b].
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url][/b]: a guide to the game and a tracker for your hunt, where every achievement is a star to light, canvas after canvas. On Windows, the desktop app reads your playthrough on PC ([b]bbport[/b] or [b]shadPS4[/b]), lights your stars while you play and keeps the area's loot on screen. Also on the web and Android (closed beta): [url=https://bloodborne-legendary-run.com/en]bloodborne-legendary-run.com[/url].
+[/list]

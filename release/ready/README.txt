@@ -17,15 +17,18 @@ you see.
 INSTALL
   bbport  : extract this archive into bbport's mods folder, so that you get mods\RepairTool\dvdroot_ps4.
             Restart the game: bbport enables a new mod folder by itself ("Mods & patches").
-  shadPS4 : copy the content of RepairTool\dvdroot_ps4 into the "-mods" folder next to the game folder, as
-            <game>-mods\dvdroot_ps4 (for a game in D:\Games\CUSA03173: D:\Games\CUSA03173-mods\dvdroot_ps4).
+  shadPS4 : copy RepairTool\dvdroot_ps4 into the "-mods" folder next to the game folder, so that you get
+            <game>-mods\dvdroot_ps4 (for a game in D:\Games\CUSA03173: D:\Games\CUSA03173-mods\dvdroot_ps4),
+            AND copy RepairTool\repair-tool.json into <game>-mods\.repair-tool\ (create that folder). With that
+            manifest, the tool (bb-repair-tool) recognises the install: it can replace or remove it.
             Restart the game.
   Pick one target per game: bbport also loads shadPS4's "-mods" folder.
 
 UNINSTALL
   1. Sell or throw away every Repair Powder, carried and in storage: without the mod, the game no longer knows the item.
   2. bbport  : delete mods\RepairTool.
-     shadPS4 : delete the files you copied from "<game>-mods\dvdroot_ps4".
+     shadPS4 : delete the files you copied from "<game>-mods\dvdroot_ps4" and the folder <game>-mods\.repair-tool,
+               or run the tool's uninstall-shadps4.cmd.
   3. Restart the game.
 
 COMPATIBILITY
@@ -33,8 +36,9 @@ COMPATIBILITY
   Auto-refill from Storage, which replaces gameparam), the last one loaded wins and the other's changes are lost. Under
   shadPS4, the copy overwrites the other mod's same files in "-mods".
   To choose your own bullet cost or icon, play another version of the game, or keep other mods, use the tool instead
-  (bb-repair-tool, Windows, on the same page): it builds the mod on top of what the game loads (bbport or shadPS4),
-  and can replace or remove this one under bbport.
+  (bb-repair-tool, Windows, from GitHub: https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest):
+  it builds the mod on top of what the game loads (bbport or shadPS4), keeping the other mods' files, and can replace
+  or remove this one under bbport and shadPS4.
 
 This file contains FromSoftware data: please do not re-upload it. Link the mod page instead.
 
@@ -54,8 +58,10 @@ ce que tu constates.
 INSTALLER
   bbport  : extrais cette archive dans le dossier mods de bbport, pour obtenir mods\RepairTool\dvdroot_ps4.
             Relance le jeu : bbport active seul un nouveau dossier de mod (« Mods & patches »).
-  shadPS4 : copie le contenu de RepairTool\dvdroot_ps4 dans le dossier « -mods » voisin du dossier du jeu, sous le nom
-            <jeu>-mods\dvdroot_ps4 (pour un jeu dans D:\Jeux\CUSA03173 : D:\Jeux\CUSA03173-mods\dvdroot_ps4).
+  shadPS4 : copie RepairTool\dvdroot_ps4 dans le dossier « -mods » voisin du dossier du jeu, pour obtenir
+            <jeu>-mods\dvdroot_ps4 (pour un jeu dans D:\Jeux\CUSA03173 : D:\Jeux\CUSA03173-mods\dvdroot_ps4),
+            ET copie RepairTool\repair-tool.json dans <jeu>-mods\.repair-tool\ (crée ce dossier). Avec ce
+            manifeste, l'outil (bb-repair-tool) reconnaît l'installation : il peut la remplacer ou la retirer.
             Relance le jeu.
   Choisis une seule cible par jeu : bbport charge aussi le dossier « -mods » de shadPS4.
 
@@ -63,7 +69,8 @@ DÉSINSTALLER
   1. Vends ou jette toutes les Poudres de réparation, portées et au stockage : sans le mod, le jeu ne connaît plus
      l'objet.
   2. bbport  : supprime mods\RepairTool.
-     shadPS4 : supprime de « <jeu>-mods\dvdroot_ps4 » les fichiers que tu as copiés.
+     shadPS4 : supprime de « <jeu>-mods\dvdroot_ps4 » les fichiers que tu as copiés et le dossier
+               <jeu>-mods\.repair-tool, ou lance uninstall-shadps4.cmd de l'outil.
   3. Relance le jeu.
 
 COMPATIBILITÉ
@@ -71,7 +78,8 @@ COMPATIBILITÉ
   d'Auto-refill from Storage, qui remplace gameparam), le dernier chargé gagne et les changements de l'autre sont
   perdus. Sous shadPS4, la copie écrase les mêmes fichiers de l'autre mod dans « -mods ».
   Pour choisir ton coût en balles ou ton icône, jouer une autre version du jeu ou garder d'autres mods, prends
-  plutôt l'outil (bb-repair-tool, Windows, sur la même page) : il construit le mod par-dessus ce que le jeu charge
-  (bbport ou shadPS4), et peut remplacer ou retirer celui-ci sous bbport.
+  plutôt l'outil (bb-repair-tool, Windows, sur GitHub : https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) :
+  il construit le mod par-dessus ce que le jeu charge (bbport ou shadPS4), en gardant les fichiers des autres mods, et
+  peut remplacer ou retirer celui-ci sous bbport et shadPS4.
 
 Ce fichier contient des données de FromSoftware : merci de ne pas le réuploader. Partage plutôt la page du mod.

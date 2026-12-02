@@ -39,5 +39,5 @@ First public release.
   for the folder.
 - Self-contained Windows release with double-click scripts for each target (`install-bbport.cmd`,
   `uninstall-bbport.cmd`, `plan-bbport.cmd`, `install-shadps4.cmd`, `uninstall-shadps4.cmd`, `plan-shadps4.cmd`).
-- Ready-to-use file for patch 1.09 (default settings), to be published on Nexus Mods: extracted into bbport's `mods`
-  folder, or its `dvdroot_ps4` content copied into `<game>-mods` for shadPS4.
+- Ready-to-use file for patch 1.09 (default settings), for Nexus Mods: extracted into bbport's `mods` folder, or, for
+  shadPS4, its `dvdroot_ps4` folder copied into `<game>-mods` and its manifest into `<game>-mods\.repair-tool`.

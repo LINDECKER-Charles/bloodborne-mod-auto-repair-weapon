@@ -7,8 +7,8 @@ where it is sold).
 
 - **No game files, ever.** Do not commit, attach or paste `.dcx`, `.bnd`, `.param`, `.fmg`, `.emevd`, `.tpf` files or
   the tool's output (`out/`). The repository and its GitHub releases contain only code; the mod is built on each
-  player's machine from their own files. The one exception is the ready-to-use file on Nexus Mods, built by the
-  maintainer outside the repository (`release/ready.ps1`).
+  player's machine from their own files. The one exception is the ready-to-use file on Nexus Mods (the only file of
+  its page, no executable), built by the maintainer outside the repository (`release/ready.ps1`).
 - Tests that need the game read it from `BB_GAME_DIR` and are skipped without it, so CI never needs game files.
 - **Security issues are reported privately**, never in a public issue: see [SECURITY.md](SECURITY.md).
 
@@ -25,7 +25,8 @@ dotnet test BloodborneRepairTool.slnx
 
 To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test BloodborneRepairTool.slnx`.
 
-The Nexus Mods publisher (`release/nexus`) needs Python 3.13 and nothing else:
+The Nexus Mods publisher (`release/nexus`, run by the maintainer; CI only runs `check`) needs Python 3.13 and nothing
+else:
 
 ```sh
 python -m unittest discover --start-directory release/tests --top-level-directory .
@@ -51,10 +52,11 @@ Declaring a version publishes it: no tag to push by hand.
    `v<version>` on it and publishes the GitHub release: the zip that run tested, its SHA-256, a signed build provenance
    attestation ([SECURITY.md](SECURITY.md#verify-a-release)) and the CHANGELOG section as notes. A version already
    tagged is skipped, so every other push to `main` publishes nothing.
-3. Its `nexus` job then adds that same zip, byte for byte, as a new version of the Nexus Mods file declared in
-   `release/nexus.json` (`tool`), with the CHANGELOG bullets as its changelog. A version already on Nexus is not sent
-   again. Until the Nexus page exists and its identifiers are in `release/nexus.json`, `python -m release.nexus check`
-   verifies the rest and `publish` refuses. See [docs/nexus/README.md](docs/nexus/README.md#publication-automatique).
-4. The maintainer then builds the mod ready to use for patch 1.09 from that release (`release/ready.ps1`) and adds it
-   to the Nexus file `ready`: CI has no game files. See
-   [docs/nexus/README.md](docs/nexus/README.md#fichier-prêt-à-lemploi).
+
+CI never publishes to Nexus Mods (it has no game files, and the tool is distributed on GitHub only); it still runs
+`python -m release.nexus check --version <version>` offline on every build. The maintainer then, on their PC:
+
+3. builds the mod ready to use for patch 1.09 from that release with `release/ready.ps1`
+   ([build](docs/nexus/README.md#construire));
+4. sends it to Nexus Mods: by hand the first time, then `python -m release.nexus publish` for the next versions
+   ([upload](docs/nexus/README.md#versions-suivantes)).

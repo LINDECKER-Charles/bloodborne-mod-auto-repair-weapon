@@ -1,7 +1,8 @@
 name: CI
 
 # Every push and pull request builds, tests and packages. On main, a <Version> of Directory.Build.props that has no tag
-# yet is published as a GitHub release, with the archive this run tested, then added to Nexus Mods.
+# yet is published as a GitHub release, with the archive this run tested. Nexus Mods takes no executable: its file is
+# the mod already built, which needs the game, so the maintainer builds and sends it (docs/nexus/README.md).
 on:
   push:
     branches: [main]
@@ -124,47 +125,3 @@ jobs:
         run: >-
           gh release create "$TAG" dist/*.zip dist/*.zip.sha256
           --target "$GITHUB_SHA" --title "$TAG" --notes-file dist/release-notes.md
-
-  # Adds the archive of the GitHub release to the Nexus Mods file of release/nexus.json, byte for byte, so that its
-  # attestation also holds for the Nexus copy. A version already on Nexus sends nothing: every push to main retries a
-  # version that did not make it. The publisher (Python standard library only) runs with the Nexus key alone: no write
-  # token, no third-party code.
-  nexus:
-    name: Nexus Mods
-    needs: [build, release]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.NEXUS_PUBLISH == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read # read the release
-      attestations: read # verify its provenance
-    # Reserved to main, without required reviewers: a pending approval would hold the publication.
-    environment: nexus-mods
-    concurrency:
-      group: nexus
-      cancel-in-progress: false
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      VERSION: ${{ needs.build.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: release/.python-version
-
-      # The asset of the release, never this run's artifact: a later push builds other bytes.
-      - name: Download the release
-        run: |
-          archive="$RUNNER_TEMP/release/bb-repair-tool-$VERSION-win-x64.zip"
-          gh release download "v$VERSION" --pattern "$(basename "$archive")" --dir "$(dirname "$archive")"
-          gh attestation verify "$archive" --repo "$GITHUB_REPOSITORY"
-          echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
-
-      - name: Publish
-        env:
-          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
-        run: python -m release.nexus publish --version "$VERSION" --archive "$ARCHIVE"

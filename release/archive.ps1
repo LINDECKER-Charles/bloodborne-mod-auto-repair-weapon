@@ -1,8 +1,14 @@
 <#
 .SYNOPSIS
     New-ReleaseArchive: zips a staged folder, once it holds exactly the expected files, and writes its SHA-256 next to
-    the zip. Dot-sourced by package.ps1 and ready.ps1.
+    the zip. Get-ToolArchiveName: the name of the tool's archive, the asset of the GitHub release. Dot-sourced by
+    package.ps1 and ready.ps1.
 #>
+
+function Get-ToolArchiveName {
+    param([Parameter(Mandatory)] [string] $Version)
+    "bb-repair-tool-$Version-win-x64.zip"
+}
 
 function New-ReleaseArchive {
     [CmdletBinding()]

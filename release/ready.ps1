@@ -12,10 +12,10 @@
     patch, or a file already modded, is refused. The build uses the release's settings without any icon, so the
     archive only carries game files the tool rewrites.
 
-    The archive carries modified FromSoftware files. It only goes to the Nexus Mods file "ready" of release/nexus.json
-    (python -m release.nexus publish --file ready), never to git nor to the GitHub release, and it is not attested
-    itself. It holds the mod folder as bbport loads it, its manifest (so that the tool can later replace or remove it)
-    and an English and French README.
+    The archive carries modified FromSoftware files. It is the main file of the Nexus Mods page, "ready" in
+    release/nexus.json (python -m release.nexus publish), never in git nor in the GitHub release, and it is not attested
+    itself: Nexus Mods takes no executable, so the tool stays on GitHub. It holds the mod folder as bbport loads it, its
+    manifest (so that the tool can later replace or remove it) and an English and French README.
 
 .PARAMETER Version
     A version already published on GitHub (tag v<version>).
@@ -47,7 +47,7 @@ $sources = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ready/sources-1.0
 $expected = @{}
 foreach ($source in $sources.PSObject.Properties) { $expected[$source.Name] = $source.Value }
 $files = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'nexus.json') -Raw | ConvertFrom-Json).files
-$toolArchive = $files.tool.archiveName.Replace('{version}', $Version)
+$toolArchive = Get-ToolArchiveName -Version $Version
 $artifacts = Join-Path $root 'artifacts'
 $work = Join-Path $artifacts 'ready'
 $zip = Join-Path $artifacts $files.ready.archiveName.Replace('{version}', $Version)
@@ -104,4 +104,4 @@ $content = @($built | ForEach-Object { "dvdroot_ps4/$_" }) + $manifestName, 'REA
 $archive = New-ReleaseArchive -Stage $stage -Zip $zip -Expected $content
 Remove-Item -LiteralPath $work -Recurse -Force
 Write-Output "Archive prête : $archive"
-Write-Output "Nexus Mods : python -m release.nexus publish --file ready --version $Version --archive `"$archive`" (NEXUS_API_KEY dans l'environnement ; tant que le fichier ready n'a pas de fileId, le premier envoi se fait à la main : docs/nexus/README.md)."
+Write-Output "Nexus Mods : python -m release.nexus publish --version $Version --archive `"$archive`" (NEXUS_API_KEY dans l'environnement ; tant que le fichier ready n'a pas de fileId, le premier envoi se fait à la main : docs/nexus/README.md)."

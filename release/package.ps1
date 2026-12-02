@@ -23,7 +23,7 @@ if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Version introuvable dans $pr
 
 $artifacts = Join-Path $root 'artifacts'
 $stage = Join-Path $artifacts 'bb-repair-tool'
-$zip = Join-Path $artifacts "bb-repair-tool-$version-$runtime.zip"
+$zip = Join-Path $artifacts (Get-ToolArchiveName -Version $version)
 foreach ($path in $stage, $zip) {
     if (Test-Path $path) { Remove-Item -LiteralPath $path -Recurse -Force }
 }

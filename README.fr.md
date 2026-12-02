@@ -27,12 +27,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/badge/Outil-Windows%20x64-9c7c4a?style=for-the-badge&labelColor=131718" alt="L'outil, pour Windows x64"></a>
+  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/badge/Outil%20(GitHub)-Windows%20x64-9c7c4a?style=for-the-badge&labelColor=131718" alt="L'outil, pour Windows x64, sur GitHub"></a>
   &nbsp;
   <a href="docs/TECHNICAL.fr.md"><img src="https://img.shields.io/badge/Fiche%20technique-%E2%86%92-c9a25e?style=for-the-badge&labelColor=131718" alt="Fiche technique"></a>
 </p>
 
 ## Comment ça marche
+
+<p align="center"><img src="docs/images/item.png" alt="La fiche de la Poudre de réparation : icône, nom et textes, et sa ligne dans la boutique des Messagers du bain" width="100%"></p>
 
 <p align="center"><img src="docs/images/how-it-works.png" alt="Acheter la Poudre de réparation aux Messagers du bain, l'utiliser, les deux armes de main droite sont réparées" width="100%"></p>
 
@@ -52,12 +54,33 @@ icône. **shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été t
 
 ## Installation
 
-<p align="center"><img src="docs/images/install.png" alt="Installation pour bbport ou shadPS4 : extraire l'outil, double-cliquer install-bbport.cmd ou install-shadps4.cmd, puis relancer le jeu" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Deux façons d'installer : prêt à l'emploi depuis Nexus Mods, ou avec l'outil depuis GitHub" width="100%"></p>
 
-Demande **bbport** ou **shadPS4** (Windows) et **ton propre dump** de Bloodborne (CUSA03173, version 1.09). Choisis
-**une seule cible par jeu** : bbport charge aussi le dossier `<jeu>-mods` de shadPS4, donc installer pour les deux
-ajouterait l'outil deux fois. Sous bbport, **lance d'abord le jeu une fois** : l'outil construit sur ce que bbport a
-chargé à son dernier lancement.
+Demande **bbport** ou **shadPS4** et Bloodborne PS4 (CUSA03173, version 1.09). Choisis **une seule cible par jeu** :
+bbport charge aussi le dossier `<jeu>-mods` de shadPS4, donc installer pour les deux ajouterait le mod deux fois. Deux
+façons :
+
+### 1. Prêt à l'emploi, depuis Nexus Mods
+
+Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Carapace de fantasme
+vide), sur Nexus Mods (page bientôt publiée). C'est une simple archive, sans exécutable.
+
+- **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`, puis relancer
+  le jeu : bbport active de lui-même le nouveau dossier.
+- **shadPS4** : copier `RepairTool\dvdroot_ps4` dans `<jeu>-mods` pour obtenir `<jeu>-mods\dvdroot_ps4`, le dossier
+  voisin du dossier du jeu (pour `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`), **et** copier
+  `RepairTool\repair-tool.json` dans `<jeu>-mods\.repair-tool\` (créer ce dossier). Puis relancer le jeu. Avec ce
+  manifeste, l'outil reconnaît l'installation : il peut la remplacer ou la retirer.
+
+Il remplace des fichiers du jeu en entier, donc ne se cumule pas avec un autre mod qui remplace les mêmes, et sous
+shadPS4 la copie écrase les mêmes fichiers de l'autre mod dans `-mods` (ils sont perdus, pas conservés) : avec
+d'autres mods, ou pour régler ton coût en balles ou ton icône, prendre l'outil.
+
+### 2. Avec l'outil, depuis GitHub
+
+L'outil construit le mod depuis **ton propre dump**, par-dessus tes autres mods, avec ton coût en balles et ton icône.
+Il n'est distribué que sur GitHub. Sous bbport, **lance d'abord le jeu une fois** : l'outil construit sur ce que bbport
+a chargé à son dernier lancement.
 
 1. **Extraire** `bb-repair-tool-<version>-win-x64.zip` depuis la
    [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) où tu
@@ -75,30 +98,24 @@ chargé à son dernier lancement.
 `plan-bbport.cmd` et `plan-shadps4.cmd` montrent ce que l'outil construirait, sans rien installer. Après avoir ajouté
 ou modifié un autre mod, relancer l'installation.
 
-Un **fichier prêt à l'emploi** (version 1.09, réglages par défaut : 6 balles, icône par défaut) sera aussi publié sur
-Nexus Mods :
-
-- **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4` ;
-- **shadPS4** : copier le contenu de son dossier `RepairTool\dvdroot_ps4` dans `<jeu>-mods\dvdroot_ps4`, le dossier
-  voisin du dossier du jeu (pour `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`).
-
-Il remplace des fichiers du jeu en entier, donc ne se cumule pas avec un autre mod qui remplace les mêmes : prendre
-alors l'outil. Sous shadPS4, supprimer ces fichiers de `<jeu>-mods` pour le retirer.
-
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
 > Actions et ne se connecte jamais à internet. Autres systèmes :
-> [compiler depuis les sources](docs/TECHNICAL.fr.md#développement).
+> [compiler depuis les sources](docs/TECHNICAL.fr.md#développement). Pour vérifier le téléchargement :
+> [vérifier une release](SECURITY.md#verify-a-release) (en anglais).
 
 ## Désinstallation
 
 1. **Vendre ou jeter toutes les Poudres de réparation** portées et stockées : sans le mod, le jeu ne connaît plus
    l'objet.
-2. **Double-cliquer** le script de ta cible, dans le dossier extrait (ou y glisser le même dossier qu'à
-   l'installation) :
-   - **bbport** — `uninstall-bbport.cmd` : il supprime `mods\RepairTool`, et seulement si ce dossier porte le
-     manifeste de l'outil ;
-   - **shadPS4** — `uninstall-shadps4.cmd` : il retire les fichiers de l'outil de `<jeu>-mods`, remet en place ceux
-     des autres mods sur lesquels il était construit, et supprime les dossiers qu'il laisse vides.
+2. Retirer le mod :
+   - **prêt à l'emploi** : supprimer `mods\RepairTool` (bbport), ou les fichiers copiés et `<jeu>-mods\.repair-tool`
+     (shadPS4) ; ou utiliser les scripts de l'outil ci-dessous, qui le reconnaissent ;
+   - **avec l'outil** : **double-cliquer** le script de ta cible, dans le dossier extrait (ou y glisser le même
+     dossier qu'à l'installation) :
+     - **bbport** — `uninstall-bbport.cmd` : il supprime `mods\RepairTool`, et seulement si ce dossier porte le
+       manifeste de l'outil ;
+     - **shadPS4** — `uninstall-shadps4.cmd` : il retire les fichiers de l'outil de `<jeu>-mods`, remet en place
+       ceux des autres mods sur lesquels il était construit, et supprime les dossiers qu'il laisse vides.
 3. **Relancer le jeu.**
 
 L'outil ne retire que ce qu'il a posé, et s'arrête sans rien changer si un fichier n'est pas le sien (remplacé depuis
@@ -111,7 +128,7 @@ de jeu, un mod installé pour shadPS4 est aussi actif sous bbport : seul `uninst
   <tr>
     <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans ses releases : l'outil génère
     le mod depuis tes propres fichiers du jeu. Le fichier prêt à l'emploi de Nexus Mods porte les fichiers modifiés,
-    construits de la même façon depuis la version 1.09.</td>
+    construits de la même façon depuis la version 1.09, et aucun exécutable.</td>
     <td width="50%" valign="top"><b>En ligne</b><br>Seuls des fichiers de jeu locaux changent, rien n'est envoyé au
     serveur. Pas de patch de l'exécutable ; sous bbport, le jeu en ligne reste possible.</td>
   </tr>
