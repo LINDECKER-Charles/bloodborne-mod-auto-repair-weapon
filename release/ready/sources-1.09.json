@@ -1,0 +1,29 @@
+{
+  "game": "Bloodborne CUSA03173, patch 1.09 (param.sfo 01.09, update merged into the dump)",
+  "sources": {
+    "event/common.emevd.dcx": "0cb9f4e5c18b394c4c50ae5642fd40e431fd84db617f4d57be8f65c34242f64f",
+    "msg/dandk/item.msgbnd.dcx": "e86e83bc32873e4f0a5bdf997cbda94cffdec523e1163a92c49720a14e3fdd2f",
+    "msg/deude/item.msgbnd.dcx": "f8afa502afd48ba6d71a49d69a3d208eba23f921fdcdb2313f9352ef07a2a3a5",
+    "msg/enggb/item.msgbnd.dcx": "ae44ad89e6def2675d0c01eb0da2a8e05a34e8a275cd681d433389db1911a93d",
+    "msg/engus/item.msgbnd.dcx": "1ddebc69611f6b6af01bed1970f4127148e9e86342ec7ec26d51fc1ceb289439",
+    "msg/finfi/item.msgbnd.dcx": "4b853055eee9233a9500b7f45c947d828900bf2970949ed9cb31fa12a04918e6",
+    "msg/frafr/item.msgbnd.dcx": "da8b4a2301623ecd9f6afcb91109bf586441a510e1d2aec60e15cc02bfcef069",
+    "msg/itait/item.msgbnd.dcx": "a5f2eca607f6b88a51af7358a9b73af32aeebdbfaa7d3dc36a3f09e0a3054d0c",
+    "msg/japanese/item.msgbnd.dcx": "7fdc6647cd791c50d45949500d0ce3c21dc3033692bba1a99f80478c3935f130",
+    "msg/jpnjp/item.msgbnd.dcx": "d36b17e9852ef22bb35822c51ad30ce38c68712a18edf5ac56a8afe503f97580",
+    "msg/korkr/item.msgbnd.dcx": "baa5cd169c301bf2ba51618ab7ca4e76b1681b09c301744ea1ed540e013e6850",
+    "msg/nldnl/item.msgbnd.dcx": "4414da2f2cc45836470c631d409ca6cfcae91c066fa4e518fde1063df2b81660",
+    "msg/norno/item.msgbnd.dcx": "ff6f631c16a8bcf2ec96fe758ff1fae8f51389c6fd26ac88ed9294d8704ed2c4",
+    "msg/polpl/item.msgbnd.dcx": "c41abf359971ad61e2999cba20d0a2629f395d6cad377987c264edde8bf33a3e",
+    "msg/porbr/item.msgbnd.dcx": "a8b17720d83ecbcd22bc2e9666232b154e172a497bd5faa74853bc6962269f83",
+    "msg/porpt/item.msgbnd.dcx": "a8588e50f321720af1e03fb9ae289f62bb93171209df961574d74186f69c71dd",
+    "msg/rusru/item.msgbnd.dcx": "624ef953c68e0b17a1fa60d863fa965b1dd3aa5d8093c7fddfc17ff79007fd0f",
+    "msg/spaar/item.msgbnd.dcx": "7b7e72325422b3346faccdfb2a76b0b957f3388c43101a2f3957610ec81c37cc",
+    "msg/spaes/item.msgbnd.dcx": "a4a4cf17a72b4efd53b8381942574345bcc2a6192c7d6aadada47819c5412930",
+    "msg/swese/item.msgbnd.dcx": "edc86fc405aa4b5fd49b806ebff005df9d8d06073a7195fd350de91fee91b321",
+    "msg/turtr/item.msgbnd.dcx": "4b7d19edbd6c04ec8a1e11335ab7d0b4b803d5e09e04183f932913723fe46e3a",
+    "msg/zhocn/item.msgbnd.dcx": "34c6f1b4bf6a9a02a7786cb1ac8ddf79978ff6a8ee958a5e13d9f16c70b7ffa5",
+    "msg/zhotw/item.msgbnd.dcx": "9f588a49691f5071baaae3fc0084204aa0fe5bfb6b54b24ebff254af903c11cc",
+    "param/gameparam/gameparam.parambnd.dcx": "581e28302a231a10ad333806dfc90f41425db4f9f146799dca625f8d83c760c3"
+  }
+}

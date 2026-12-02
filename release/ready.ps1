@@ -1,0 +1,107 @@
+﻿<#
+.SYNOPSIS
+    Builds the ready-to-use archive of a released version: the mod built by that release's own tool, with its default
+    settings, from the maintainer's dump of Bloodborne 1.09 alone, zipped as
+    artifacts/bb-repair-tool-<version>-ready-1.09.zip.
+
+.DESCRIPTION
+    Runs on the maintainer's PC once CI has published the GitHub release v<version>: CI has no game files, by design.
+    The tool is the release asset, checked against its build provenance attestation; the game is only read.
+
+    Every file the mod replaces must come from the dump whose SHA-256 release/ready/sources-1.09.json lists: another
+    patch, or a file already modded, is refused. The build uses the release's settings without any icon, so the
+    archive only carries game files the tool rewrites.
+
+    The archive carries modified FromSoftware files. It only goes to the Nexus Mods file "ready" of release/nexus.json
+    (python -m release.nexus publish --file ready), never to git nor to the GitHub release, and it is not attested
+    itself. It holds the mod folder as bbport loads it, its manifest (so that the tool can later replace or remove it)
+    and an English and French README.
+
+.PARAMETER Version
+    A version already published on GitHub (tag v<version>).
+
+.PARAMETER Game
+    The dumped game folder, holding dvdroot_ps4: CUSA03173 at patch 1.09.
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)] [string] $Version,
+    [Parameter(Mandatory)] [string] $Game
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot 'archive.ps1')
+
+$modFolder = 'RepairTool'
+$manifestName = 'repair-tool.json'
+$defaultCost = 6
+
+if ($Version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$') {
+    throw "Version attendue sous la forme X.Y.Z : $Version."
+}
+$Game = (Resolve-Path -LiteralPath $Game).Path
+
+$root = Split-Path -Parent $PSScriptRoot
+$sources = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ready/sources-1.09.json') -Raw | ConvertFrom-Json).sources
+$expected = @{}
+foreach ($source in $sources.PSObject.Properties) { $expected[$source.Name] = $source.Value }
+$files = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'nexus.json') -Raw | ConvertFrom-Json).files
+$toolArchive = $files.tool.archiveName.Replace('{version}', $Version)
+$artifacts = Join-Path $root 'artifacts'
+$work = Join-Path $artifacts 'ready'
+$zip = Join-Path $artifacts $files.ready.archiveName.Replace('{version}', $Version)
+if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+New-Item -ItemType Directory -Path $work | Out-Null
+
+$repo = (& gh repo view --json nameWithOwner --jq .nameWithOwner | Out-String).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $repo) { throw 'Dépôt GitHub introuvable (gh repo view).' }
+& gh release download "v$Version" --repo $repo --pattern $toolArchive --dir $work
+if ($LASTEXITCODE -ne 0) { throw "$toolArchive introuvable dans la release v$Version : la CI l'a-t-elle publiée ?" }
+$downloaded = Join-Path $work $toolArchive
+& gh attestation verify $downloaded --repo $repo
+if ($LASTEXITCODE -ne 0) { throw "Attestation de $toolArchive refusée." }
+
+Expand-Archive -LiteralPath $downloaded -DestinationPath (Join-Path $work 'tool')
+$tool = Join-Path $work 'tool/bb-repair-tool'
+# The release's settings, without icon: the default cost, and the icon the game already has.
+$released = Get-Content -LiteralPath (Join-Path $tool 'config/repair-tool.json') -Raw
+if ($released -notmatch "`"bulletCost`"\s*:\s*$defaultCost\b") {
+    throw "Les réglages de la release v$Version ne coûtent plus $defaultCost balles : mettre à jour ready.ps1 et README.txt."
+}
+$config = Join-Path $work 'repair-tool.json'
+Set-Content -LiteralPath $config -Value "{ `"bulletCost`": $defaultCost, `"icon`": null }" -Encoding UTF8
+$build = Join-Path $work 'build'
+Push-Location -LiteralPath $tool
+try {
+    & (Join-Path $tool 'bb-repair-tool.exe') build --game $Game --config $config --out $build
+    if ($LASTEXITCODE -ne 0) { throw "bb-repair-tool build a échoué (code $LASTEXITCODE)." }
+}
+finally {
+    Pop-Location
+}
+
+$stage = Join-Path $build $modFolder
+$manifest = Get-Content -LiteralPath (Join-Path $stage $manifestName) -Raw | ConvertFrom-Json
+$entries = @($manifest.Files)
+$built = @($entries | ForEach-Object { $_.GamePath } | Sort-Object)
+$listed = @($expected.Keys | Sort-Object)
+if (Compare-Object $built $listed) {
+    throw "Le mod construit ne remplace pas les fichiers de sources-1.09.json. Construits : $($built -join ', ')."
+}
+foreach ($entry in $entries) {
+    if ($entry.BaseLayer -ne 'game' -or $entry.BaseSha256 -ne $expected[$entry.GamePath]) {
+        throw "Source refusée : $($entry.GamePath) n'est pas le fichier 1.09 attendu (couche $($entry.BaseLayer), SHA-256 $($entry.BaseSha256))."
+    }
+    $data = Join-Path $stage "dvdroot_ps4/$($entry.GamePath)"
+    if ((Get-FileHash -LiteralPath $data -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Sha256) {
+        throw "$data ne correspond pas à son manifeste."
+    }
+}
+
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ready/README.txt') -Destination $stage
+$content = @($built | ForEach-Object { "dvdroot_ps4/$_" }) + $manifestName, 'README.txt'
+$archive = New-ReleaseArchive -Stage $stage -Zip $zip -Expected $content
+Remove-Item -LiteralPath $work -Recurse -Force
+Write-Output "Archive prête : $archive"
+Write-Output "Nexus Mods : python -m release.nexus publish --file ready --version $Version --archive `"$archive`" (NEXUS_API_KEY dans l'environnement ; tant que le fichier ready n'a pas de fileId, le premier envoi se fait à la main : docs/nexus/README.md)."
