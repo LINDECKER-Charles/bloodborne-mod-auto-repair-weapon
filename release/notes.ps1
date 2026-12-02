@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-    Writes the CHANGELOG.md section of a version (its body, without the heading) to a file: the notes of its GitHub
-    release.
+    Writes the notes of a version's GitHub release to a file: its CHANGELOG.md section (the body, without the
+    heading), then what each of the release's two archives is.
 
 .DESCRIPTION
     Fails when CHANGELOG.md has no section for the version, or an empty one: no version is published without notes.
@@ -21,6 +21,21 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot 'archive.ps1')
+
+# CI publishes the tool with these notes; the maintainer adds the ready-to-use archive (ready.ps1 -Upload).
+$downloads = @'
+### Downloads
+
+| File | What it is |
+|---|---|
+| `{ready}` | The mod already built for patch 1.09, with the default settings: a plain archive, no executable. |
+| `{tool}` | The tool (Windows x64): builds the mod from your own dump, on top of your other mods, with your own settings. |
+
+Each archive comes with its SHA-256 (`.sha256`); the tool's also has a signed build provenance attestation
+([verify a release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/blob/v{version}/SECURITY.md#verify-a-release)).
+How to install either: [README](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/blob/v{version}/README.md#install).
+'@
 
 $changelog = Get-Content -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'CHANGELOG.md') -Raw
 $section = [regex]::Match($changelog, "(?ms)^## \[$([regex]::Escape($Version))\][^\n]*\n(.*?)(?=^## |\z)")
@@ -29,5 +44,7 @@ if (-not $notes) {
     throw "CHANGELOG.md n'a pas de section [$Version] : l'ajouter avant de publier cette version."
 }
 
-Set-Content -LiteralPath $Path -Value $notes -Encoding utf8
+$downloads = $downloads.Replace('{ready}', (Get-ReadyArchiveName -Version $Version)).
+    Replace('{tool}', (Get-ToolArchiveName -Version $Version)).Replace('{version}', $Version)
+Set-Content -LiteralPath $Path -Value "$notes`n`n$($downloads.Trim())" -Encoding utf8
 Write-Output $Path

@@ -12,21 +12,27 @@
     patch, or a file already modded, is refused. The build uses the release's own settings, as shipped: the default
     bullet cost and the Repair Powder icon beside them.
 
-    The archive carries modified FromSoftware files. It is the main file of the Nexus Mods page, "ready" in
-    release/nexus.json (python -m release.nexus publish), never in git nor in the GitHub release, and it is not attested
-    itself: Nexus Mods takes no executable, so the tool stays on GitHub. It holds the mod folder as bbport loads it, its
-    manifest (so that the tool can later replace or remove it) and an English and French README.
+    The archive carries modified FromSoftware files, never in git. It goes, byte for byte the same, to the GitHub
+    release v<version> beside the tool (-Upload), and to the Nexus Mods page, whose only file it is: "ready" in
+    release/nexus.json (python -m release.nexus publish), since Nexus Mods takes no executable. It is not attested
+    itself: its SHA-256 goes with it. It holds the mod folder as bbport loads it, its manifest (so that the tool can
+    later replace or remove it) and an English and French README.
 
 .PARAMETER Version
     A version already published on GitHub (tag v<version>).
 
 .PARAMETER Game
     The dumped game folder, holding dvdroot_ps4: CUSA03173 at patch 1.09.
+
+.PARAMETER Upload
+    Adds the archive and its SHA-256 to the GitHub release v<version>. A published asset is never replaced: when the
+    release already carries the archive, the script stops before building anything.
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string] $Version,
-    [Parameter(Mandatory)] [string] $Game
+    [Parameter(Mandatory)] [string] $Game,
+    [switch] $Upload
 )
 
 $ErrorActionPreference = 'Stop'
@@ -47,16 +53,24 @@ $root = Split-Path -Parent $PSScriptRoot
 $sources = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ready/sources-1.09.json') -Raw | ConvertFrom-Json).sources
 $expected = @{}
 foreach ($source in $sources.PSObject.Properties) { $expected[$source.Name] = $source.Value }
-$files = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'nexus.json') -Raw | ConvertFrom-Json).files
 $toolArchive = Get-ToolArchiveName -Version $Version
+$readyArchive = Get-ReadyArchiveName -Version $Version
 $artifacts = Join-Path $root 'artifacts'
 $work = Join-Path $artifacts 'ready'
-$zip = Join-Path $artifacts $files.ready.archiveName.Replace('{version}', $Version)
-if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
-New-Item -ItemType Directory -Path $work | Out-Null
+$zip = Join-Path $artifacts $readyArchive
 
 $repo = (& gh repo view --json nameWithOwner --jq .nameWithOwner | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $repo) { throw 'Dépôt GitHub introuvable (gh repo view).' }
+if ($Upload) {
+    $assets = @(& gh release view "v$Version" --repo $repo --json assets --jq '.assets[].name')
+    if ($LASTEXITCODE -ne 0) { throw "Release v$Version introuvable : la CI l'a-t-elle publiée ?" }
+    if ($assets -contains $readyArchive) {
+        throw "La release v$Version porte déjà $readyArchive : un fichier publié n'est jamais remplacé."
+    }
+}
+
+if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+New-Item -ItemType Directory -Path $work | Out-Null
 & gh release download "v$Version" --repo $repo --pattern $toolArchive --dir $work
 if ($LASTEXITCODE -ne 0) { throw "$toolArchive introuvable dans la release v$Version : la CI l'a-t-elle publiée ?" }
 $downloaded = Join-Path $work $toolArchive
@@ -105,4 +119,12 @@ $content = @($built | ForEach-Object { "dvdroot_ps4/$_" }) + $manifestName, 'REA
 $archive = New-ReleaseArchive -Stage $stage -Zip $zip -Expected $content
 Remove-Item -LiteralPath $work -Recurse -Force
 Write-Output "Archive prête : $archive"
+if ($Upload) {
+    & gh release upload "v$Version" $archive "$archive.sha256" --repo $repo
+    if ($LASTEXITCODE -ne 0) { throw "Envoi de $readyArchive sur la release v$Version refusé (code $LASTEXITCODE)." }
+    Write-Output "Release GitHub v$Version : $readyArchive et son SHA-256 ajoutés."
+}
+else {
+    Write-Output "Release GitHub : gh release upload v$Version `"$archive`" `"$archive.sha256`" --repo $repo"
+}
 Write-Output "Nexus Mods : python -m release.nexus publish --version $Version --archive `"$archive`" (NEXUS_API_KEY dans l'environnement ; tant que le fichier ready n'a pas de fileId, le premier envoi se fait à la main : docs/nexus/README.md)."
