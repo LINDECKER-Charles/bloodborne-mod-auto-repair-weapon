@@ -62,7 +62,7 @@ also loads shadPS4's `<game>-mods` folder, so installing for both would add the 
 The mod already built for patch 1.09, with the default settings (6 bullets, the Repair Powder icon):
 `bb-repair-tool-<version>-ready-1.09.zip` from the
 [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), or the same
-file on Nexus Mods (page coming soon). It is a plain archive, no executable.
+file on [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858). It is a plain archive, no executable.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`, then restart the
   game: bbport enables the new folder by itself.

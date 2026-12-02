@@ -66,7 +66,7 @@ façons :
 Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Poudre de réparation) :
 `bb-repair-tool-<version>-ready-1.09.zip` dans la
 [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), ou le même
-fichier sur Nexus Mods (page bientôt publiée). C'est une simple archive, sans exécutable.
+fichier sur [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858). C'est une simple archive, sans exécutable.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`, puis relancer
   le jeu : bbport active de lui-même le nouveau dossier.

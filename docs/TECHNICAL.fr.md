@@ -13,7 +13,7 @@
 | **Coût** | 4 à 6 Balles de vif-argent par usage, 6 par défaut (`bulletCost`) |
 | **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône (par défaut), aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` : 26 fichiers, 24 avec `icon: null` |
 | **Outil** | `bb-repair-tool`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
-| **Téléchargements** | chaque release GitHub : l'outil et un fichier prêt à l'emploi pour la version 1.09 ; Nexus Mods : le fichier prêt à l'emploi seul (page bientôt publiée) |
+| **Téléchargements** | chaque release GitHub : l'outil et un fichier prêt à l'emploi pour la version 1.09 ; [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858) : le fichier prêt à l'emploi seul |
 | **Fichiers du jeu distribués** | aucun dans le dépôt ni dans l'archive de l'outil (qui livre une image d'icône de Dark Souls III, `config/repair-powder.png`) ; seul le fichier prêt à l'emploi (releases GitHub, Nexus Mods) porte des fichiers modifiés, et aucun exécutable |
 
 **Sommaire** — [Principe](#principe) · [Prérequis](#prérequis) · [Installation](#installation) ·
@@ -296,9 +296,9 @@ Pour lancer les tests sur ton dump : `BB_GAME_DIR=<dossier du jeu> dotnet test B
 | `docs/` | Cette fiche, illustrations, page Nexus Mods. |
 
 Une nouvelle `<Version>` de `Directory.Build.props` arrivée sur `main` est publiée par la CI en release GitHub (l'outil,
-son SHA-256 et son attestation) ; la CI n'envoie rien sur Nexus Mods. Le mainteneur construit ensuite, sur son poste
-(la CI n'a pas les fichiers du jeu), le fichier prêt à l'emploi pour la version 1.09 avec
-`release/ready.ps1 -Upload`, qui l'ajoute à cette release, et envoie le même fichier sur Nexus Mods. Voir
+son SHA-256 et son attestation). Le mainteneur construit ensuite, sur son poste (la CI n'a pas les fichiers du jeu), le
+fichier prêt à l'emploi pour la version 1.09 avec `release/ready.ps1 -Upload`, qui l'ajoute à cette release et lance le
+workflow `Nexus Mods` : celui-ci envoie ce même fichier sur Nexus Mods. Voir
 [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Remerciements
