@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>bb-repair-tool</AssemblyName>
+    <RootNamespace>RepairTool</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\lib\bloodborne-formats\src\Bloodborne.Formats\Bloodborne.Formats.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\config\repair-tool.json" Link="config\repair-tool.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The icon is an asset of another game: kept out of the repository, copied when present locally. -->
+    <None Include="..\..\assets\local\repair-powder.png" Link="config\repair-powder.png" CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\..\assets\local\repair-powder.png')" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RepairTool.Tests" />
+  </ItemGroup>
+</Project>
