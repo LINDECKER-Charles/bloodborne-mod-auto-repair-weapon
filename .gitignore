@@ -19,3 +19,9 @@ local.settings.json
 
 # Icône d'outil téléchargée (© FromSoftware) : locale
 assets/local/
+
+# Captures et icônes du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) : voir docs/images/CREDITS.md
+docs/images/src/captures/
+
+# Python (release/nexus)
+__pycache__/

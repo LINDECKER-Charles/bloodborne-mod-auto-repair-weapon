@@ -1,6 +1,11 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# Windows scripts shipped in the release archive
+*.cmd text eol=crlf
+release/files/*.txt text eol=crlf
+release/ready/*.txt text eol=crlf
+
 # Game archives are binary
 *.dcx binary
 *.bnd binary
@@ -11,3 +16,7 @@
 *.esd binary
 *.msb binary
 *.tpf binary
+
+# Illustrations
+*.png binary
+*.woff2 binary

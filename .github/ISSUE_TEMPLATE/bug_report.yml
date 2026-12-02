@@ -1,0 +1,43 @@
+name: Bug report
+description: The tool fails, or the mod does not behave as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never attach game files or the files the tool generates (`*.dcx`): they contain FromSoftware data.
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install the mod?
+      options:
+        - With the tool (install-bbport.cmd or bb-repair-tool install)
+        - Ready-to-use archive (game 1.09)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Tool version (`bb-repair-tool --version`), game patch, bbport version.
+      placeholder: bb-repair-tool 1.0.0, Bloodborne 1.09, bbport …
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For an in-game issue, say what you did (buying, using the Repair Powder) and with which weapons.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Console output
+      description: The full output of the command or `.cmd` file you ran (`plan.cmd` shows the layers the mod builds on). Replace personal folder names if you wish.
+      render: text
+  - type: input
+    id: other-mods
+    attributes:
+      label: Other mods installed
+      description: Especially mods that replace `gameparam.parambnd.dcx`, `common.emevd.dcx` or `item.msgbnd.dcx`.
