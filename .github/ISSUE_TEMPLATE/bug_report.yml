@@ -23,7 +23,7 @@ body:
       label: How did you install the mod?
       options:
         - With the tool, from GitHub (install-bbport.cmd, install-shadps4.cmd or bb-repair-tool install)
-        - Ready-to-use file from Nexus Mods (game 1.09)
+        - Ready-to-use file (game 1.09), from GitHub or Nexus Mods
     validations:
       required: true
   - type: input

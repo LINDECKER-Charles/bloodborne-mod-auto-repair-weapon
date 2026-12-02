@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/badge/Outil%20(GitHub)-Windows%20x64-9c7c4a?style=for-the-badge&labelColor=131718" alt="L'outil, pour Windows x64, sur GitHub"></a>
+  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger%20(GitHub)-pr%C3%AAt%20%C3%A0%20l'emploi%20%C2%B7%20outil-9c7c4a?style=for-the-badge&labelColor=131718" alt="Télécharger depuis GitHub : le mod prêt à l'emploi, ou l'outil"></a>
   &nbsp;
   <a href="docs/TECHNICAL.fr.md"><img src="https://img.shields.io/badge/Fiche%20technique-%E2%86%92-c9a25e?style=for-the-badge&labelColor=131718" alt="Fiche technique"></a>
 </p>
@@ -55,16 +55,18 @@ icône. **shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été t
 
 ## Installation
 
-<p align="center"><img src="docs/images/install.png" alt="Deux façons d'installer : prêt à l'emploi depuis Nexus Mods, ou avec l'outil depuis GitHub" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Deux façons d'installer : prêt à l'emploi depuis GitHub ou Nexus Mods, ou avec l'outil depuis GitHub" width="100%"></p>
 
 Demande **bbport** ou **shadPS4** et Bloodborne PS4 (CUSA03173, version 1.09). Choisis **une seule cible par jeu** :
 bbport charge aussi le dossier `<jeu>-mods` de shadPS4, donc installer pour les deux ajouterait le mod deux fois. Deux
 façons :
 
-### 1. Prêt à l'emploi, depuis Nexus Mods
+### 1. Prêt à l'emploi, depuis GitHub ou Nexus Mods
 
-Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Poudre de réparation), sur
-Nexus Mods (page bientôt publiée). C'est une simple archive, sans exécutable.
+Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Poudre de réparation) :
+`bb-repair-tool-<version>-ready-1.09.zip` dans la
+[dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), ou le même
+fichier sur Nexus Mods (page bientôt publiée). C'est une simple archive, sans exécutable.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`, puis relancer
   le jeu : bbport active de lui-même le nouveau dossier.
@@ -128,9 +130,9 @@ de jeu, un mod installé pour shadPS4 est aussi actif sous bbport : seul `uninst
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans ses releases (hors une image d'icône de Dark Souls III) : l'outil génère
-    le mod depuis tes propres fichiers du jeu. Le fichier prêt à l'emploi de Nexus Mods porte les fichiers modifiés,
-    construits de la même façon depuis la version 1.09, et aucun exécutable.</td>
+    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans l'outil (hors une image d'icône de Dark Souls III) : l'outil génère
+    le mod depuis tes propres fichiers du jeu. Le fichier prêt à l'emploi (releases GitHub, Nexus Mods) porte les
+    fichiers modifiés, construits de la même façon depuis la version 1.09, et aucun exécutable.</td>
     <td width="50%" valign="top"><b>En ligne</b><br>Seuls des fichiers de jeu locaux changent, rien n'est envoyé au
     serveur. Pas de patch de l'exécutable ; sous bbport, le jeu en ligne reste possible.</td>
   </tr>

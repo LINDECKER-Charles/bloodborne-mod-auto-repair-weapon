@@ -10,8 +10,9 @@ from Storage, <https://www.nexusmods.com/bloodborne/mods/856>, VirusTotal 0/58) 
 cette quarantaine, et cette page n'offre plus que son mod construit. L'outil (`bb-repair-tool-<version>-win-x64.zip`)
 n'est distribué que sur les
 [releases GitHub](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), avec son
-SHA-256 et son attestation de provenance (`gh attestation verify`). **La CI ne publie rien sur Nexus** : le fichier se
-construit et s'envoie depuis le poste du mainteneur, qui a le jeu.
+SHA-256 et son attestation de provenance (`gh attestation verify`). Chaque release GitHub porte aussi le fichier
+prêt à l'emploi, identique à l'octet à celui de Nexus. **La CI ne publie rien sur Nexus** : le fichier se construit
+depuis le poste du mainteneur, qui a le jeu, puis s'ajoute à la release GitHub et s'envoie sur Nexus.
 
 > Les noms de champs, catégories et tags du formulaire « Add a mod » sont indicatifs : reprendre ceux que propose le
 > formulaire, et prévisualiser la description dans l'éditeur Nexus avant de publier (balises BBCode `[line]`,
@@ -34,8 +35,12 @@ construit et s'envoie depuis le poste du mainteneur, qui a le jeu.
 2. **Release GitHub** : `<Version>` 1.0.1 arrivée sur `main` → le job `release` du workflow `CI` publie
    `bb-repair-tool-1.0.1-win-x64.zip`, son `.sha256` et son attestation sous le tag `v1.0.1`. Le fichier de Nexus se
    construit à partir de **cette release**.
-3. **Construire le fichier prêt à l'emploi** depuis le poste (voir [Fichier prêt à l'emploi](#fichier-prêt-à-lemploi)) :
-   `.\release\ready.ps1 -Version 1.0.1 -Game <dossier du jeu dumpé>`.
+3. **Construire le fichier prêt à l'emploi** depuis le poste et l'ajouter à la release (voir
+   [Fichier prêt à l'emploi](#fichier-prêt-à-lemploi)) :
+   `.\release\ready.ps1 -Version 1.0.1 -Game <dossier du jeu dumpé> -Upload`. Pour la 1.0.1, c'est fait : la release
+   porte déjà `bb-repair-tool-1.0.1-ready-1.09.zip`, et le script s'arrête avant de construire. Envoyer à Nexus ce
+   même fichier (`gh release download v1.0.1 --pattern "*-ready-1.09.zip*" --dir artifacts`), pas une reconstruction :
+   une archive reconstruite n'a pas les mêmes octets.
 4. **Vérifier son contenu** : 28 entrées (26 fichiers du jeu, `repair-tool.json`, `README.txt`), séparateurs `/`,
    **aucun exécutable** (ni `.exe`, ni `.cmd`, ni `.dll`). Par exemple :
 
@@ -76,7 +81,7 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 
 | Champ | Valeur |
 |---|---|
-| File | `artifacts/bb-repair-tool-1.0.1-ready-1.09.zip` (`release/ready.ps1`) |
+| File | `artifacts/bb-repair-tool-1.0.1-ready-1.09.zip`, le fichier de la release GitHub `v1.0.1` |
 | Display name | `Repair Tool 1.0.1 (game 1.09)` (`displayName` du fichier `ready`) |
 | File category | Main |
 | File version | `1.0.1`, saisie à la main (jamais `1`) |
@@ -96,7 +101,7 @@ Ordre de la galerie ; `cover.png` en image principale (vignette des listes, reca
 2. `item.png` — la fiche de l'objet (icône, nom, textes) et sa ligne dans la boutique des Messagers du bain.
 3. `how-it-works.png` — acheter, utiliser, réparer.
 4. `banner.png` — titre et promesse.
-5. `install.png` — les deux façons d'installer : « Ready to use » (Nexus Mods) et « With the tool » (GitHub).
+5. `install.png` — les deux façons d'installer : « Ready to use » (GitHub ou Nexus Mods) et « With the tool » (GitHub).
 
 `legendary-run.png` n'entre **pas** dans la galerie : elle illustre la section *My other mods and projects* au bas de
 la description (cliquable vers <https://bloodborne-legendary-run.com/en/download>).
@@ -139,10 +144,10 @@ Les captures du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas
    déclaration et le changelog (`python -m release.nexus check`), construit, teste et publie la release GitHub
    (l'outil, son SHA-256, son attestation). Elle n'envoie **rien** à Nexus : pas d'environnement GitHub, pas de secret
    ni de variable de dépôt, le dépôt ne porte aucun secret.
-2. Une fois la release GitHub `v<version>` publiée, construire le fichier prêt à l'emploi
-   ([Construire](#construire)).
-3. Le publier, avec la clé d'API Nexus dans `NEXUS_API_KEY` **le temps de la commande seulement** (elle vit dans le
-   coffre du mainteneur, jamais dans le dépôt) :
+2. Une fois la release GitHub `v<version>` publiée, construire le fichier prêt à l'emploi et l'ajouter à la
+   release ([Construire](#construire)) : elle porte alors les deux archives, l'outil et le fichier prêt à l'emploi.
+3. Publier ce même fichier sur Nexus, avec la clé d'API Nexus dans `NEXUS_API_KEY` **le temps de la commande
+   seulement** (elle vit dans le coffre du mainteneur, jamais dans le dépôt) :
 
    ```sh
    python -m release.nexus publish --version <version> --archive artifacts/bb-repair-tool-<version>-ready-1.09.zip
@@ -163,21 +168,23 @@ n'emploie que la bibliothèque standard de Python.
 
 Le mod déjà construit pour Bloodborne 1.09 (CUSA03173), avec les réglages de la release tels que livrés (6 balles,
 icône de la Poudre de réparation) : le fichier `ready` de `release/nexus.json`. Il
-contient des fichiers du jeu modifiés : la CI n'a pas de fichiers du jeu, et l'archive ne va ni dans git ni dans la
-release GitHub.
+contient des fichiers du jeu modifiés : la CI n'a pas de fichiers du jeu, et l'archive ne va jamais dans git. Elle va,
+identique à l'octet, dans la release GitHub `v<version>` (à côté de l'outil) et sur Nexus.
 
 ### Construire
 
 Une fois la release GitHub `v<version>` publiée par la CI :
 
 ```powershell
-.\release\ready.ps1 -Version <version> -Game <dossier du jeu dumpé>
+.\release\ready.ps1 -Version <version> -Game <dossier du jeu dumpé> -Upload
 ```
 
 Le script télécharge l'outil de la release, vérifie son attestation, le construit depuis le jeu seul (commande `build`,
 sans couches bbport) avec les réglages livrés, et refuse toute source qui n'est pas l'un des 26 fichiers de la
 1.09 listés dans `release/ready/sources-1.09.json`. Il produit `artifacts/bb-repair-tool-<version>-ready-1.09.zip` et
-son `.sha256` :
+son `.sha256`, et avec `-Upload` les ajoute à la release `v<version>`. Un fichier publié n'est jamais remplacé : si la
+release porte déjà l'archive, le script s'arrête avant de construire. Sans `-Upload`, il affiche la commande
+`gh release upload` à lancer après avoir vérifié l'archive :
 
 | Contenu | Rôle |
 |---|---|
@@ -189,8 +196,8 @@ son `.sha256` :
 | `RepairTool/repair-tool.json` | Le manifeste de l'outil, sans chemin local : `install` et `uninstall` (bbport et shadPS4) reconnaissent ce mod et peuvent le remplacer ou le retirer. Sous shadPS4, à copier dans `<jeu>-mods\.repair-tool\` |
 | `RepairTool/README.txt` | Installation, désinstallation, compatibilité (anglais et français) : `release/ready/README.txt` |
 
-Aucun exécutable. Sa taille n'est pas encore mesurée. Elle n'a pas d'attestation propre :
-seul l'outil qui la construit en a une.
+Aucun exécutable. Elle n'a pas d'attestation propre (`gh attestation verify` ne s'y applique pas) : seul l'outil
+qui la construit en a une ; son SHA-256 l'accompagne dans la release.
 
 ### Installer le fichier (rappel)
 

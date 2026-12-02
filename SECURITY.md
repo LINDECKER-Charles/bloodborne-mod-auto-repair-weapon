@@ -22,8 +22,8 @@ In scope:
   removed that the tool did not create (no manifest), a file removed or replaced in `<game>-mods` that the tool did not
   write, or a crash, hang or runaway allocation on a crafted game file, bbport log, shadPS4 settings file, settings
   file or PNG icon.
-- The release archive and the pipeline that builds it (`.github/workflows/`, `release/`): anything that could ship
-  a tampered executable.
+- The release archives and the pipeline that builds them (`.github/workflows/`, `release/`): anything that could ship
+  a tampered executable or a tampered ready-to-use file.
 
 Out of scope: the game itself, bbport, shadPS4 and other mods (report to their authors), and the absence of code
 signing (see below).
@@ -45,8 +45,9 @@ gh attestation verify bb-repair-tool-<version>-win-x64.zip --repo LINDECKER-Char
 ```
 
 The attestation is for the tool's archive on the GitHub release, and works on any byte-identical copy of it. The
-ready-to-use file on Nexus Mods (`bb-repair-tool-<version>-ready-1.09.zip`) has no attestation of its own: the
-maintainer builds it from patch 1.09 with the attested tool of the same release, and it contains no executable.
+ready-to-use file (`bb-repair-tool-<version>-ready-1.09.zip`, on the GitHub release and on Nexus Mods) has no
+attestation of its own, so `gh attestation verify` does not apply to it: the maintainer builds it from patch 1.09 with
+the attested tool of the same release and uploads it with its SHA-256; it contains no executable.
 
 ## How the repository protects itself
 

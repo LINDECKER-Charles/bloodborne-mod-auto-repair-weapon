@@ -13,8 +13,8 @@
 | **Cost** | 4 to 6 Quicksilver Bullets per use, 6 by default (`bulletCost`) |
 | **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with an icon (the default), also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`: 26 files, 24 with `icon: null` |
 | **Tool** | `bb-repair-tool`, self-contained Windows x64 executable, offline, built with .NET 10 |
-| **Downloads** | the tool (GitHub releases only), and a ready-to-use file for patch 1.09 (Nexus Mods, the only file of its page; page coming soon) |
-| **Shipped game files** | none on GitHub (the release ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use file on Nexus Mods carries modified game files, and no executable |
+| **Downloads** | each GitHub release: the tool and a ready-to-use file for patch 1.09; Nexus Mods: the ready-to-use file only (page coming soon) |
+| **Shipped game files** | none in the repository nor in the tool's archive (which ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use file (GitHub releases, Nexus Mods) carries modified game files, and no executable |
 
 **Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
 [Command line](#command-line) · [Configuration](#configuration) · [Compatibility](#compatibility) ·
@@ -132,9 +132,9 @@ is **one overlay shared by every mod**, so the tool writes into it file by file 
 
 ### Ready to use
 
-The file `bb-repair-tool-<version>-ready-1.09.zip` is the only file of the Nexus Mods page: Nexus's antivirus scan
-held the tool's executable in quarantine for another mod of the same author, so the tool is on GitHub only. The archive
-holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (26 game files:
+The file `bb-repair-tool-<version>-ready-1.09.zip` is on each GitHub release, next to the tool, and is the only file
+of the Nexus Mods page: Nexus's antivirus scan held the tool's executable in quarantine for another mod of the same
+author, so the tool is on GitHub only. The archive holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (26 game files:
 `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for 22
 languages, and the 2 menu files `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`), `repair-tool.json` (the tool's manifest, with no local path) and a README. It is built from patch 1.09
 alone, with the settings as shipped (6 bullets, Repair Powder icon), on the maintainer's PC by `release/ready.ps1`.
@@ -277,13 +277,13 @@ To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test B
 | `src/RepairTool` | The tool (`bb-repair-tool`): patching, bbport and shadPS4 layering, deployment, command line. |
 | `tests/RepairTool.Tests` | Unit tests. |
 | `config/` | The settings file shipped with the tool. |
-| `release/` | Release packaging, the files shipped next to the executable, the ready-to-use build for Nexus Mods (`ready.ps1`, `ready/`), and the Nexus Mods publisher (`nexus/`, `nexus.json`). |
+| `release/` | Release packaging, the files shipped next to the executable, the ready-to-use build (`ready.ps1`, `ready/`), and the Nexus Mods publisher (`nexus/`, `nexus.json`). |
 | `docs/` | This sheet, illustrations, Nexus Mods page. |
 
 A new `<Version>` in `Directory.Build.props` reaching `main` is published by CI as a GitHub release (the tool, its
 SHA-256 and its attestation); CI sends nothing to Nexus Mods. The maintainer then builds, on their PC (CI has no game
-files), the ready-to-use file for patch 1.09 with `release/ready.ps1`, and sends it to Nexus Mods. See
-[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+files), the ready-to-use file for patch 1.09 with `release/ready.ps1 -Upload`, which adds it to that release, and sends
+the same file to Nexus Mods. See [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Credits
 
@@ -296,11 +296,11 @@ Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainm
 ## Legal
 
 Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne
-is a trademark of Sony Interactive Entertainment. This repository and its GitHub releases contain **no game file**:
+is a trademark of Sony Interactive Entertainment. This repository and the tool's archive contain **no game file**:
 the tool generates the mod on your machine from your own copy of the game; they do contain one image of another
-FromSoftware game, the Repair Powder icon (see Credits). Only the Nexus Mods page offers the mod
-ready-built for patch 1.09. The generated files (`out/`, `*.dcx`) contain FromSoftware data — do not redistribute
-them.
+FromSoftware game, the Repair Powder icon (see Credits). The ready-to-use file, on the GitHub releases and on Nexus
+Mods, is the mod ready-built for patch 1.09: modified FromSoftware files. The files you generate (`out/`, `*.dcx`)
+contain FromSoftware data — do not redistribute them.
 
 Code under the [MIT license](../LICENSE). The illustrations in `docs/images` show game imagery © FromSoftware / Sony
 Interactive Entertainment, via bloodborne-wiki.com, and the Bloodborne Legendary Run logo belongs to its project:
