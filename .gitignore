@@ -1,0 +1,21 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+
+# Archives de release
+artifacts/
+
+# Mod généré : fichiers du jeu modifiés, jamais versionnés ni redistribués
+out/
+
+# Réglages de cette machine
+local.settings.json
+.claude/settings.local.json
+
+# Icône d'outil téléchargée (© FromSoftware) : locale
+assets/local/
