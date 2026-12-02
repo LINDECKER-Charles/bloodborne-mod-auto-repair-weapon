@@ -1,1 +1,1 @@
-Windows x64, self-contained (no .NET needed). Extract anywhere (not into a mods folder), then double-click install-bbport.cmd: it finds bbport by itself. Builds the mod on what bbport loaded, from your own game: no game files inside.
+Windows x64, self-contained. Extract anywhere (not into a mods folder), then double-click install-bbport.cmd or install-shadps4.cmd. Builds the mod on what the game loads, from your own game: no game files inside. shadPS4 untested in game.

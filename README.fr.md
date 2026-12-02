@@ -5,7 +5,7 @@
 <h1 align="center">Repair Tool</h1>
 
 <p align="center">
-  <i>Un mod Bloodborne pour <b>bbport</b> — par <a href="https://bloodborne-legendary-run.com">Bloodborne Legendary Run</a></i>
+  <i>Un mod Bloodborne pour <b>bbport</b> et <b>shadPS4</b> — par <a href="https://bloodborne-legendary-run.com">Bloodborne Legendary Run</a></i>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Français</b></p>
@@ -14,7 +14,7 @@
   <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/actions/workflows/ci.yml"><img src="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest"><img src="https://img.shields.io/github/v/release/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon?color=c9a25e&labelColor=131718" alt="Release"></a>
   <img src="https://img.shields.io/badge/Bloodborne-PS4%201.09-8a0303?labelColor=131718" alt="Bloodborne PS4 1.09">
-  <img src="https://img.shields.io/badge/tourne%20sur-bbport-9c7c4a?labelColor=131718" alt="Tourne sur bbport">
+  <img src="https://img.shields.io/badge/tourne%20sur-bbport%20%C2%B7%20shadPS4-9c7c4a?labelColor=131718" alt="Tourne sur bbport et shadPS4">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-dbd9d5?labelColor=131718" alt="Licence : MIT"></a>
 </p>
 
@@ -39,8 +39,8 @@
 La **Poudre de réparation** (**Repair Powder** dans le jeu en anglais) est en vente chez les Messagers du bain, dans le
 Rêve du chasseur, pour 3000 échos, dans leurs cinq assortiments : elle est toujours disponible. Équipée comme outil de
 chasseur, elle s'utilise comme un papier : un halo de 2 secondes apparaît sur l'arme, et **les deux armes de main
-droite sont réparées** — l'effet de réparation du jeu lui-même. Confirmé en jeu (bbport) : achat, réparation et
-icône. Ça ne marche pas chez toi ?
+droite sont réparées** — l'effet de réparation du jeu lui-même. Confirmé en jeu sous bbport : achat, réparation et
+icône. **shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu.** Ça ne marche pas chez toi ?
 [Ouvre une issue](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/issues/new?template=bug_report.yml).
 
 - **Coût** : chaque usage consomme **4 à 6 Balles de vif-argent**, 6 par défaut. Se règle dans
@@ -52,27 +52,38 @@ icône. Ça ne marche pas chez toi ?
 
 ## Installation
 
-<p align="center"><img src="docs/images/install.png" alt="Installation : extraire l'outil, double-cliquer install-bbport.cmd, puis relancer le jeu" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Installation pour bbport ou shadPS4 : extraire l'outil, double-cliquer install-bbport.cmd ou install-shadps4.cmd, puis relancer le jeu" width="100%"></p>
 
-Demande **bbport** (Windows) et **ton propre dump** de Bloodborne (CUSA03173, version 1.09). **Lance le jeu une fois
-sous bbport avant** : l'outil construit sur ce que bbport a chargé à son dernier lancement.
+Demande **bbport** ou **shadPS4** (Windows) et **ton propre dump** de Bloodborne (CUSA03173, version 1.09). Choisis
+**une seule cible par jeu** : bbport charge aussi le dossier `<jeu>-mods` de shadPS4, donc installer pour les deux
+ajouterait l'outil deux fois. Sous bbport, **lance d'abord le jeu une fois** : l'outil construit sur ce que bbport a
+chargé à son dernier lancement.
 
 1. **Extraire** `bb-repair-tool-<version>-win-x64.zip` depuis la
    [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) où tu
    veux — **pas** dans le dossier `mods` de bbport.
 2. *(Facultatif)* Modifier `config\repair-tool.json` : le coût en balles, et ta propre icône.
-3. **Double-cliquer** `install-bbport.cmd`. L'outil trouve bbport à côté du jeu que lance son launcher et affiche le
-   dossier retenu. Introuvable, ou plusieurs candidats ? Glisser plutôt ton dossier bbport (celui qui contient
-   `Bloodborne.exe`) sur le script.
-4. **Relancer le jeu.** bbport active de lui-même le nouveau dossier `RepairTool`. Dans sa page « Mods & patches »,
-   place **RepairTool en dernier** si tu utilises d'autres mods.
+3. **Double-cliquer** le script de ta cible ; il affiche le dossier retenu avant d'installer. Introuvable, ou
+   plusieurs candidats ? Glisser plutôt le dossier sur le script.
+   - **bbport** : `install-bbport.cmd`. Il trouve bbport à côté du jeu que lance son launcher. Glisser ton dossier
+     bbport (celui qui contient `Bloodborne.exe`).
+   - **shadPS4** : `install-shadps4.cmd`. Il trouve Bloodborne parmi les dossiers de jeux de shadPS4. Glisser le
+     dossier du jeu que lance shadPS4 (celui qui contient `eboot.bin`).
+4. **Relancer le jeu.** bbport active de lui-même le nouveau dossier `RepairTool` ; place **RepairTool en dernier**
+   dans sa page « Mods & patches » si tu utilises d'autres mods. shadPS4 lit le mod tel quel dans `<jeu>-mods`.
 
-`plan.cmd` montre ce que l'outil construirait, sans rien installer. Après avoir ajouté ou modifié un autre mod,
-relancer `install-bbport.cmd`.
+`plan-bbport.cmd` et `plan-shadps4.cmd` montrent ce que l'outil construirait, sans rien installer. Après avoir ajouté
+ou modifié un autre mod, relancer l'installation.
 
 Un **fichier prêt à l'emploi** (version 1.09, réglages par défaut : 6 balles, icône par défaut) sera aussi publié sur
-Nexus Mods : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`. Il remplace des
-fichiers du jeu en entier, donc ne se cumule pas avec un autre mod qui remplace les mêmes : prendre alors l'outil.
+Nexus Mods :
+
+- **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4` ;
+- **shadPS4** : copier le contenu de son dossier `RepairTool\dvdroot_ps4` dans `<jeu>-mods\dvdroot_ps4`, le dossier
+  voisin du dossier du jeu (pour `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`).
+
+Il remplace des fichiers du jeu en entier, donc ne se cumule pas avec un autre mod qui remplace les mêmes : prendre
+alors l'outil. Sous shadPS4, supprimer ces fichiers de `<jeu>-mods` pour le retirer.
 
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
 > Actions et ne se connecte jamais à internet. Autres systèmes :
@@ -82,11 +93,17 @@ fichiers du jeu en entier, donc ne se cumule pas avec un autre mod qui remplace 
 
 1. **Vendre ou jeter toutes les Poudres de réparation** portées et stockées : sans le mod, le jeu ne connaît plus
    l'objet.
-2. **Double-cliquer** `uninstall-bbport.cmd`, dans le dossier extrait (ou y glisser le même dossier qu'à
-   l'installation) : il supprime `mods\RepairTool`, et seulement si ce dossier porte le manifeste de l'outil.
+2. **Double-cliquer** le script de ta cible, dans le dossier extrait (ou y glisser le même dossier qu'à
+   l'installation) :
+   - **bbport** — `uninstall-bbport.cmd` : il supprime `mods\RepairTool`, et seulement si ce dossier porte le
+     manifeste de l'outil ;
+   - **shadPS4** — `uninstall-shadps4.cmd` : il retire les fichiers de l'outil de `<jeu>-mods`, remet en place ceux
+     des autres mods sur lesquels il était construit, et supprime les dossiers qu'il laisse vides.
 3. **Relancer le jeu.**
 
-Tes sauvegardes ne sont pas touchées par l'outil.
+L'outil ne retire que ce qu'il a posé, et s'arrête sans rien changer si un fichier n'est pas le sien (remplacé depuis
+par un autre mod, par exemple). Tes sauvegardes ne sont pas touchées. Si shadPS4 et bbport partagent un même dossier
+de jeu, un mod installé pour shadPS4 est aussi actif sous bbport : seul `uninstall-shadps4.cmd` le retire.
 
 ## Bon à savoir
 
@@ -96,12 +113,13 @@ Tes sauvegardes ne sont pas touchées par l'outil.
     le mod depuis tes propres fichiers du jeu. Le fichier prêt à l'emploi de Nexus Mods porte les fichiers modifiés,
     construits de la même façon depuis la version 1.09.</td>
     <td width="50%" valign="top"><b>En ligne</b><br>Seuls des fichiers de jeu locaux changent, rien n'est envoyé au
-    serveur. Pas de patch de l'exécutable.</td>
+    serveur. Pas de patch de l'exécutable ; sous bbport, le jeu en ligne reste possible.</td>
   </tr>
   <tr>
-    <td valign="top"><b>Autres mods</b><br>L'outil construit par-dessus ce que bbport a chargé : il
-    <a href="docs/TECHNICAL.fr.md#compatibilité">se cumule</a> avec les mods qui modifient les mêmes fichiers, tant que
-    RepairTool est chargé en dernier.</td>
+    <td valign="top"><b>Autres mods</b><br>L'outil construit par-dessus ce que le jeu charge (couches de bbport, ou
+    mise à jour et dossier <code>-mods</code> de shadPS4) : il
+    <a href="docs/TECHNICAL.fr.md#compatibilité">se cumule</a> avec les mods qui modifient les mêmes fichiers. Sous
+    bbport, RepairTool doit être chargé en dernier.</td>
     <td valign="top"><b>Où l'acheter</b><br>Messagers du bain, dans le Rêve du chasseur : 3000 échos, toujours
     disponible.</td>
   </tr>

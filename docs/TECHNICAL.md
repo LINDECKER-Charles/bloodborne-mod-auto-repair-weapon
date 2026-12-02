@@ -7,7 +7,7 @@
 | Spec | Detail |
 |---|---|
 | **Game** | Bloodborne (PS4), CUSA03173 — patch 1.09 |
-| **Runs on** | bbport only (Windows), never shadPS4 |
+| **Runs on** | bbport (confirmed in game), shadPS4 (same game files, not tested in game yet) — Windows |
 | **Item** | Repair Powder (French game: Poudre de réparation), goods 1340, hunter tool, 3000 echoes at the Bath Messengers |
 | **Effect** | game effect 1330 (repairs both right-hand weapons) + a 2-second halo |
 | **Cost** | 4 to 6 Quicksilver Bullets per use, 6 by default (`bulletCost`) |
@@ -50,21 +50,30 @@ icon.
 
 **Safeguards.** Every ID the mod adds must be free in the base files, otherwise the build stops (another mod, or a
 file this tool already built). No game byte goes into the repository: the tool reads your files and writes the mod
-next to bbport.
+where the target loads it.
 
 ```mermaid
 flowchart LR
-    game["Your game<br/>(CUSA03173)"] --> layers["What bbport loaded<br/>last_run.log: generated layers,<br/>&lt;game&gt;-mods, enabled mods"]
-    layers --> patch["Clone rows, event, texts,<br/>icon"]
-    patch --> mod["mods\RepairTool<br/>+ repair-tool.json"]
+    game["Your game<br/>(CUSA03173)"] --> bb["bbport: what it loaded<br/>last_run.log: generated layers,<br/>&lt;game&gt;-mods, enabled mods"]
+    game --> sh["shadPS4: what it loads<br/>game, update, &lt;game&gt;-mods"]
+    bb --> patch["Clone rows, event, texts,<br/>icon"]
+    sh --> patch
+    patch --> bbmod["bbport<br/>mods\RepairTool<br/>+ repair-tool.json"]
+    patch --> shmod["shadPS4<br/>&lt;game&gt;-mods\dvdroot_ps4<br/>+ .repair-tool\repair-tool.json"]
 ```
 
 ## Requirements
 
-- **bbport** (Windows), playing Bloodborne CUSA03173 at patch 1.09. **Launch the game once under bbport** before the
-  first install: the tool reads bbport's `last_run.log`.
+- **bbport** or **shadPS4** (Windows), playing Bloodborne CUSA03173 at patch 1.09. Under bbport, **launch the game once**
+  before the first install: the tool reads bbport's `last_run.log`.
 - Tool: your own dump of Bloodborne (the folder holding `eboot.bin` and `dvdroot_ps4`), and Windows for the release.
   Other systems: build from source (see [Development](#development)).
+- **One target per game.** bbport also loads `<game>-mods`: installing for shadPS4 on the game bbport plays makes the
+  mod active in bbport too, and `install bbport` / `plan bbport` then refuse while that shadPS4 install is there (the
+  tool would be added twice).
+- **Tested in game: bbport only** (purchase, repair, icon). shadPS4 reads the same game files, but the tool has not
+  been tested in game under shadPS4 yet: reports are welcome
+  ([issues](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/issues/new?template=bug_report.yml)).
 
 ## Install
 
@@ -73,15 +82,19 @@ flowchart LR
 1. Download `bb-repair-tool-<version>-win-x64.zip` from the
    [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) and
    extract it anywhere — **not** into bbport's `mods` folder. It holds `bb-repair-tool/`: `bb-repair-tool.exe`,
-   `config/repair-tool.json`, `local.settings.example.json`, `LICENSE`, `README.txt`, `install-bbport.cmd`,
-   `uninstall-bbport.cmd` and `plan.cmd`.
-2. Double-click `install-bbport.cmd`. The tool installs into `<bbport>\mods\RepairTool`, with a manifest,
-   `repair-tool.json`.
+   `config/repair-tool.json`, `local.settings.example.json`, `LICENSE`, `README.txt`, and three scripts per target:
+   `install-bbport.cmd`, `uninstall-bbport.cmd`, `plan-bbport.cmd`, `install-shadps4.cmd`, `uninstall-shadps4.cmd`
+   and `plan-shadps4.cmd`.
+2. Double-click the install script of your target.
+   - **bbport**: `install-bbport.cmd` installs into `<bbport>\mods\RepairTool`, with a manifest, `repair-tool.json`.
+   - **shadPS4**: `install-shadps4.cmd` installs into `<game>-mods\dvdroot_ps4\...` (see
+     [shadPS4's overlay](#shadps4s-overlay)), with its record in `<game>-mods\.repair-tool\repair-tool.json`.
 3. Restart the game. bbport enables a new mod folder by itself (launcher page "Mods & patches"); put **RepairTool
-   last** if you use other mods.
+   last** if you use other mods. shadPS4 needs nothing more.
 
-The `.cmd` files accept a bbport folder dropped onto them. Run the install again after you add or change another mod,
-or edit `config/repair-tool.json`.
+The `.cmd` files accept a folder dropped onto them: for bbport, its folder (the one holding `Bloodborne.exe`); for
+shadPS4, the game folder it runs (the one holding `eboot.bin`). Run the install again after you add or change another
+mod, or edit `config/repair-tool.json`.
 
 **Finding bbport.** The folder comes from the first of: `--bbport`, `bbportDir` of `local.settings.json` (copy
 `local.settings.example.json`, beside the executable), then detection — the folder bbport's launcher plays from is
@@ -89,8 +102,28 @@ looked for above and beside its `game_dir` (`%APPDATA%\bbport-launcher\settings.
 then above the tool (release extracted inside bbport). A bbport folder holds `Bloodborne.exe` and `scripts\mods.py`.
 None found, or several: the tool stops and asks for the folder.
 
-**Finding the game.** `--game`, else `gameDir` of `local.settings.json`, else the game of bbport's launcher, else
-`<bbport>\rom`.
+**Finding the game (bbport).** The dump to read: `--game`, else `gameDir` of `local.settings.json`, else the game of
+bbport's launcher, else `<bbport>\rom`.
+
+**Finding the game (shadPS4).** The game folder shadPS4 runs, the one holding `eboot.bin`: `--game`, else
+`shadps4GameDir` of `local.settings.json`, else the game found among shadPS4's game folders (`General.install_dirs` of
+`%APPDATA%\shadPS4\config.json`). It is never deduced from bbport's launcher or from `gameDir`. None found, or several:
+the tool stops and says where it looked. A portable shadPS4 (`user` beside its executable) or an older one (settings
+in `config.toml`) is not read: pass the folder instead.
+
+#### shadPS4's overlay
+
+shadPS4 reads every game file from `<game>-mods` first, then `<game>-UPDATE` (or `-patch`), then the game. That folder
+is **one overlay shared by every mod**, so the tool writes into it file by file instead of owning a folder:
+
+- **Built on what shadPS4 loads**: game < update < other mods' files already in `-mods`. When another mod's file is
+  there, the tool builds on top of it (they stack), keeps a copy in `<game>-mods\.repair-tool\base` and puts it back
+  on uninstall.
+- **Record**: `<game>-mods\.repair-tool\repair-tool.json`, with the hash of each file written. If a file the tool wrote
+  was replaced since (by another mod), `install` and `uninstall` refuse and change nothing.
+- **Uninstall** removes only the tool's files, restores the kept copies and removes the folders left empty.
+- **No ordering**: shadPS4 has no "Mods & patches" page, nothing to put last. Run the install again after adding or
+  changing another mod.
 
 > The console messages are in French. Windows may warn about an unknown publisher: the executable is not code-signed.
 > It is built from this repository by GitHub Actions, and it never connects to the internet. To check that a download
@@ -102,17 +135,25 @@ The file `bb-repair-tool-<version>-ready-1.09.zip` holds one folder, `RepairTool
 bbport loads it), `repair-tool.json` (the tool's manifest) and a README. It is built from patch 1.09 alone, with the
 default settings (6 bullets, default icon), on the maintainer's PC by `release/ready.ps1`.
 
-Extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`, and restart the game. It
-replaces the files above as a whole: it cannot be combined with another mod that replaces the same ones (for example
-Auto-refill from Storage's ready-to-use file, which replaces `gameparam`). Take the tool in that case: it stacks. The
-tool recognises the manifest, so `install` replaces this folder and `uninstall` removes it.
+- **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`. The tool
+  recognises the manifest, so `install bbport` replaces this folder and `uninstall bbport` removes it.
+- **shadPS4**: copy the content of `RepairTool\dvdroot_ps4` into `<game>-mods\dvdroot_ps4` (for a game in
+  `D:\Games\CUSA03173`: `D:\Games\CUSA03173-mods`). The manifest is not used there.
+
+Restart the game. It replaces the files above as a whole: it cannot be combined with another mod that replaces the
+same ones (for example Auto-refill from Storage's ready-to-use file, which replaces `gameparam`). Take the tool in that
+case: it stacks. Under shadPS4, the copy overwrites another mod's same files and the tool does not know it: to remove
+it, delete those files from `<game>-mods`.
 
 ### Uninstall
 
 1. **Sell or throw away every Repair Powder**, carried and in storage: without the mod, the game no longer knows the
    item.
-2. Double-click `uninstall-bbport.cmd`: it deletes `mods\RepairTool`, and only if the folder holds the tool's manifest
-   (anything else stops it without deleting). For the ready-to-use file, deleting the folder does the same.
+2. Double-click the uninstall script of your target.
+   - **bbport**: `uninstall-bbport.cmd` deletes `mods\RepairTool`, and only if the folder holds the tool's manifest
+     (anything else stops it without deleting). For the ready-to-use file, deleting the folder does the same.
+   - **shadPS4**: `uninstall-shadps4.cmd` removes the tool's files from `<game>-mods` (see
+     [shadPS4's overlay](#shadps4s-overlay)).
 3. Restart the game.
 
 Saves are not touched by the tool.
@@ -122,22 +163,24 @@ Saves are not touched by the tool.
 The `.cmd` files are shortcuts for `bb-repair-tool.exe`:
 
 ```sh
-bb-repair-tool plan      [--bbport <dir>] [--game <dir>] [--config <file>]   # settings, layers of the last start, base of each file
-bb-repair-tool install   [--bbport <dir>] [--game <dir>] [--config <file>]   # build, then install into mods\RepairTool
-bb-repair-tool uninstall [--bbport <dir>] [--game <dir>]
-bb-repair-tool build     --game <dir> --out <dir> [--config <file>]          # build from the game alone (no bbport layers) into <out>\RepairTool
+bb-repair-tool plan      <bbport|shadps4> [--bbport <dir>] [--game <dir>] [--config <file>]   # settings, folders found, layers, base of each file
+bb-repair-tool install   <bbport|shadps4> [--bbport <dir>] [--game <dir>] [--config <file>]   # build, then install: mods\RepairTool or <game>-mods
+bb-repair-tool uninstall <bbport|shadps4> [--bbport <dir>] [--game <dir>]
+bb-repair-tool build     --game <dir> --out <dir> [--config <file>]                          # build from the game alone (no other layer) into <out>\RepairTool
 bb-repair-tool --version
 ```
 
-- `--bbport`: bbport's folder (see [Finding bbport](#with-the-tool)).
-- `--game`: the game to read; by default the one of `local.settings.json`, then of bbport's launcher, then
-  `<bbport>\rom`.
+- `--bbport`: bbport's folder (see [Finding bbport](#with-the-tool)). bbport only: an error with `shadps4`.
+- `--game`: for bbport, the dump to read; for shadPS4, the game folder it runs (the one holding `eboot.bin`). Defaults
+  in [Finding the game](#with-the-tool).
 - `--config`: the settings file; by default `config\repair-tool.json` beside the executable. Without the file, the
   default settings apply.
-- `plan` prints the settings, the layers of bbport's last start in load order, the layers whose folder is gone, and for
-  each file the mod would write, the layer it is built on. Nothing is written.
-- `install` warns when a layer loaded after RepairTool replaces one of its files.
-- `build` is for a build outside bbport (the ready-to-use file is made this way).
+- `plan` prints the settings, the folders found, the layers in load order, and for each file the mod would write, the
+  layer it is built on. Under bbport it also lists the layers of the last start whose folder is gone; under shadPS4 it
+  says whether the tool is installed. Nothing is written.
+- `install bbport` warns when a layer loaded after RepairTool replaces one of its files. `install shadps4` warns when
+  it builds on another mod's file, and when bbport plays the same game (it loads `<game>-mods` too).
+- `build` is for a build outside bbport and shadPS4 (the ready-to-use file is made this way).
 
 ## Configuration
 
@@ -168,30 +211,40 @@ Beside the executable (from a clone: beside the built one, in `bin`), optional, 
 | Key | Role |
 |---|---|
 | `bbportDir` | bbport's folder, instead of the detection |
-| `gameDir` | the game to read, instead of the launcher's |
+| `gameDir` | bbport: the game to read, instead of the launcher's |
+| `shadps4GameDir` | shadPS4: the game folder it runs (holds `eboot.bin`), instead of the detection |
 
 ## Compatibility
 
-- **Stacking.** The tool builds on top of what bbport loaded at its last start (`last_run.log`): the game, bbport's
-  generated layers, `<game>-mods`, then the enabled mods in their order. Another mod that changes `gameparam`, the
-  common events or the item texts is therefore kept. Two conditions: **RepairTool loads last** in "Mods & patches"
+- **Stacking, bbport.** The tool builds on top of what bbport loaded at its last start (`last_run.log`): the game,
+  bbport's generated layers, `<game>-mods`, then the enabled mods in their order. Another mod that changes `gameparam`,
+  the common events or the item texts is therefore kept. Two conditions: **RepairTool loads last** in "Mods & patches"
   (the tool warns otherwise), and you **run the install again** after adding or changing another mod.
-- **Layers gone.** A layer of the last start whose folder no longer exists is skipped, with a warning.
+- **Stacking, shadPS4.** The tool builds on what shadPS4 loads: the game, its update, then the files other mods already
+  put in `<game>-mods` (kept and put back on uninstall, see [shadPS4's overlay](#shadps4s-overlay)). **Run the install
+  again** after adding or changing another mod. A file of the tool replaced since by another mod makes `install` and
+  `uninstall` refuse, without changing anything.
+- **bbport and shadPS4 on one game.** bbport loads `<game>-mods` too. A mod installed for shadPS4 on the game bbport
+  plays is therefore active in bbport as well (the tool warns, and only `uninstall shadps4` removes it), and
+  `install bbport` / `plan bbport` refuse while it is there. Pick one target per game.
+- **Layers gone.** A layer of bbport's last start whose folder no longer exists is skipped, with a warning.
 - **A folder in the way.** If `mods\RepairTool` exists without the tool's manifest, the install stops: rename it first.
 - **Ready-to-use file.** Whole-file replacement: no stacking with a mod that replaces the same files (see
   [Install](#ready-to-use-nexus-mods)).
 - **Online.** Only local game files change, nothing is sent to the server. No executable patch: bbport disables those
-  online, not file mods.
+  online, not file mods, so online play is kept under bbport. Nothing is claimed for shadPS4.
 - **Saves.** Not touched by the tool. Remove the Repair Powder before uninstalling.
 
 ## Test in game
 
-1. Start the game under bbport, go to the Hunter's Dream and check the Bath Messengers' list: **Repair Powder** (Poudre
-   de réparation in French) for 3000 echoes. Buy it, and put it in a quick item slot.
+1. Start the game under bbport or shadPS4, go to the Hunter's Dream and check the Bath Messengers' list: **Repair
+   Powder** (Poudre de réparation in French) for 3000 echoes. Buy it, and put it in a quick item slot.
 2. Take a worn right-hand weapon, and keep at least 6 Quicksilver Bullets (or your configured cost).
 3. Use the tool.
 4. Expected: a halo of about 2 seconds on the weapon, durability back to full on **both** right-hand weapons, and the
    bullets reduced by the configured cost.
+
+Done on bbport (purchase, repair, icon). Not done yet on shadPS4: if you run it there, please report the result.
 
 ## Development
 
@@ -201,7 +254,8 @@ Requires the .NET 10 SDK or newer, and the formats submodule: clone with `--recu
 ```sh
 dotnet build BloodborneRepairTool.slnx   # warnings are errors
 dotnet test BloodborneRepairTool.slnx    # tests on game files are skipped without BB_GAME_DIR
-dotnet run --project src/RepairTool -- plan --bbport <bbport>
+dotnet run --project src/RepairTool -- plan bbport --bbport <bbport>
+dotnet run --project src/RepairTool -- plan shadps4 --game <game>
 ```
 
 To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test BloodborneRepairTool.slnx`.
@@ -209,7 +263,7 @@ To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test B
 | Folder | Content |
 |---|---|
 | `lib/bloodborne-formats` | Submodule ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)): reading and writing the game's formats. A format change is made there, with its byte-exact test on the game's files. |
-| `src/RepairTool` | The tool (`bb-repair-tool`): patching, bbport layering, deployment, command line. |
+| `src/RepairTool` | The tool (`bb-repair-tool`): patching, bbport and shadPS4 layering, deployment, command line. |
 | `tests/RepairTool.Tests` | Unit tests. |
 | `config/` | The settings file shipped with the tool. |
 | `release/` | Release packaging, the files shipped next to the executable, the ready-to-use build for Nexus Mods (`ready.ps1`, `ready/`), and the Nexus Mods publisher (`nexus/`, `nexus.json`). |

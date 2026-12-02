@@ -2,10 +2,10 @@
 
 [size=5][b]No more running back to the workshop with a worn weapon.[/b][/size]
 
-[b]Repair Powder[/b] is a new hunter tool, sold by the [b]Bath Messengers[/b] in the Hunter's Dream for 3000 Blood Echoes. Use it like a paper: [b]both of your right-hand weapons are repaired[/b], for a few Quicksilver Bullets. For [b]bbport[/b], Bloodborne PS4 patch 1.09.
+[b]Repair Powder[/b] is a new hunter tool, sold by the [b]Bath Messengers[/b] in the Hunter's Dream for 3000 Blood Echoes. Use it like a paper: [b]both of your right-hand weapons are repaired[/b], for a few Quicksilver Bullets. For [b]bbport[/b] and [b]shadPS4[/b], Bloodborne PS4 patch 1.09.
 
 [list]
-[*][b]Always available[/b]: it is on sale in all five of the Bath Messengers' lineups. Confirmed in game on bbport: purchase, repair and icon.
+[*][b]Always available[/b]: it is on sale in all five of the Bath Messengers' lineups. Confirmed in game on bbport: purchase, repair and icon. [b]shadPS4 uses the same game files but has not been tested in game yet[/b]: reports are welcome.
 [*][b]4 to 6 Quicksilver Bullets per use[/b], 6 by default, set in a settings file.
 [*][b]Any weapon[/b], elemental gems included: the papers' use limits are removed. Firearms do not wear out.
 [*][b]Two downloads[/b]: the mod [b]ready to use[/b] for patch 1.09, or the [b]tool[/b] that builds it on top of your other mods.
@@ -26,7 +26,7 @@ The icon is the Empty Phantasm Shell's by default. With the tool, you can use yo
 [size=4][b]Which file?[/b][/size]
 
 [list]
-[*][b]Ready to use (game 1.09)[/b]: the mod already built, with the default settings (6 bullets, default icon). Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b]. Nothing to run. It replaces whole game files: do not combine it with another mod that replaces the same ones.
+[*][b]Ready to use (game 1.09)[/b]: the mod already built, with the default settings (6 bullets, default icon). Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b] or [b]shadPS4[/b]. Nothing to run. It replaces whole game files: do not combine it with another mod that replaces the same ones.
 [*][b]bb-repair-tool (Windows)[/b]: the tool. Choose the bullet cost (4 to 6) and your own icon, play with other mods that change the same files (it builds on top of them), or play another version of the game. Needs your own dump of Bloodborne (CUSA03173) and Windows 10/11 x64; it is self-contained, no .NET install needed.
 [/list]
 
@@ -34,25 +34,34 @@ The icon is the Empty Phantasm Shell's by default. With the tool, you can use yo
 
 [size=4][b]Installation — ready to use[/b][/size]
 
-Extract the archive into bbport's [b]mods[/b] folder, so that you get [b]mods\RepairTool\dvdroot_ps4[/b]. Restart the game: bbport enables the new mod folder by itself ("Mods & patches"). To uninstall: delete [b]mods\RepairTool[/b]. The tool also recognises this install, and can replace or remove it.
+[list]
+[*][b]bbport[/b]: extract the archive into bbport's [b]mods[/b] folder, so that you get [b]mods\RepairTool\dvdroot_ps4[/b]. Restart the game: bbport enables the new mod folder by itself ("Mods & patches"). To uninstall: delete [b]mods\RepairTool[/b]. The tool also recognises this install, and can replace or remove it.
+[*][b]shadPS4[/b]: copy the content of [b]RepairTool\dvdroot_ps4[/b] into [b]<game>-mods\dvdroot_ps4[/b], the folder next to the game folder (for D:\Games\CUSA03173: D:\Games\CUSA03173-mods). Restart the game. To uninstall: delete those files from [b]<game>-mods[/b].
+[/list]
+
+Pick one target per game: bbport also loads shadPS4's -mods folder.
 
 [size=4][b]Installation — tool[/b][/size]
 
 [list=1]
-[*]Launch the game [b]once[/b] under bbport: the tool builds on what bbport loaded at its last start.
+[*]bbport only: launch the game [b]once[/b] under bbport: the tool builds on what bbport loaded at its last start.
 [*]Download the tool and extract it anywhere — [b]not[/b] into bbport's mods folder.
 [*](Optional) Edit [b]config\repair-tool.json[/b]: [b]bulletCost[/b] (4 to 6) and [b]icon[/b] (a PNG image of your own).
-[*]Double-click [b]install-bbport.cmd[/b]. It finds bbport next to the game its launcher plays, and shows the folder it uses. Not found, or more than one? Drop your bbport folder (the one holding Bloodborne.exe) onto the script instead.
-[*]Restart the game, and put [b]RepairTool last[/b] in bbport's "Mods & patches" if you use other mods.
+[*]Double-click the script for your target; it shows the folder it uses. Not found, or more than one? Drop the folder onto the script instead.
+[list]
+[*][b]bbport[/b]: [b]install-bbport.cmd[/b]. It finds bbport next to the game its launcher plays. Drop your bbport folder (the one holding Bloodborne.exe).
+[*][b]shadPS4[/b]: [b]install-shadps4.cmd[/b]. It finds Bloodborne among shadPS4's game folders. Drop the game folder shadPS4 runs (the one holding eboot.bin).
+[/list]
+[*]Restart the game. Under bbport, put [b]RepairTool last[/b] in "Mods & patches" if you use other mods.
 [/list]
 
-[b]plan.cmd[/b] shows what the tool would build, without installing anything. After adding or changing another mod, run [b]install-bbport.cmd[/b] again.
+[b]plan-bbport.cmd[/b] and [b]plan-shadps4.cmd[/b] show what the tool would build, without installing anything. After adding or changing another mod, run the install again.
 
 [size=4][b]Uninstall[/b][/size]
 
 [list=1]
 [*][b]Sell or throw away every Repair Powder[/b], carried and in storage: without the mod, the game no longer knows the item.
-[*]Tool: double-click [b]uninstall-bbport.cmd[/b] (or drop the same folder as for the install). It deletes mods\RepairTool, only if that folder holds the tool's manifest. Ready to use: delete mods\RepairTool.
+[*]Tool: double-click [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b] (or drop the same folder as for the install). bbport: it deletes mods\RepairTool, only if that folder holds the tool's manifest. shadPS4: it removes only the tool's files from <game>-mods, puts back the files of other mods it was built on, and stops without changing anything if one of its files was replaced since. Ready to use: delete mods\RepairTool (bbport), or the copied files from <game>-mods (shadPS4).
 [*]Restart the game.
 [/list]
 
@@ -63,15 +72,17 @@ Your saves are untouched by the tool.
 [size=4][b]Compatibility[/b][/size]
 
 [list]
-[*][b]Other mods[/b]: the tool builds on top of what bbport loaded at its last start (the game, bbport's layers, the other enabled mods), so it keeps their changes to the same files. Load [b]RepairTool last[/b] in "Mods & patches", and run the install again after adding or changing another mod. The tool warns you when a mod loaded after it would override it.
+[*][b]Other mods, bbport[/b]: the tool builds on top of what bbport loaded at its last start (the game, bbport's layers, the other enabled mods), so it keeps their changes to the same files. Load [b]RepairTool last[/b] in "Mods & patches", and run the install again after adding or changing another mod. The tool warns you when a mod loaded after it would override it.
+[*][b]Other mods, shadPS4[/b]: [b]<game>-mods[/b] is one folder shared by every mod. The tool builds on what shadPS4 loads (the game, its update, the other mods' files already in -mods), keeps a copy of those files and puts them back on uninstall. Run the install again after adding or changing another mod.
 [*][b]Ready-to-use file[/b]: it replaces whole files (params, common events, item texts), so it does not stack with another mod that replaces them too, such as the ready-to-use file of Auto-refill from Storage. Use the tool in that case.
-[*][b]bbport only[/b]: Windows, never shadPS4.
+[*][b]One target per game[/b]: bbport also loads shadPS4's -mods folder. Installing for shadPS4 on the game bbport plays makes the mod active in bbport too (the tool warns, and only uninstall-shadps4.cmd removes it), and the bbport install then refuses.
+[*][b]Windows[/b] only for the tool. shadPS4 support has not been tested in game yet.
 [/list]
 
 [size=4][b]FAQ[/b][/size]
 
 [b]Is it safe to play online?[/b]
-Only local game files change; nothing is sent to the server and the executable is not patched (bbport disables executable patches online, not file mods). Play at your own risk, as with any mod.
+Only local game files change; nothing is sent to the server and the executable is not patched (bbport disables executable patches online, not file mods, so online play is kept under bbport). Play at your own risk, as with any mod.
 
 [b]Does it touch my save?[/b]
 The tool only writes game data files and never touches saves. Sell or throw away your Repair Powder before uninstalling.
@@ -106,11 +117,13 @@ La [b]Poudre de réparation[/b] (Repair Powder dans les autres langues) est un o
 
 Deux fichiers : le mod [b]prêt à l'emploi[/b] pour la version 1.09, réglages par défaut, ou l'[b]outil[/b] qui le construit par-dessus tes autres mods, avec ton coût en balles et ta propre icône.
 
-[b]Prêt à l'emploi[/b] : extraire l'archive dans le dossier mods de bbport (on obtient mods\RepairTool\dvdroot_ps4), puis relancer le jeu. Pour le retirer : supprimer mods\RepairTool.
+Pour [b]bbport[/b] et [b]shadPS4[/b]. Confirmé en jeu sous bbport ; [b]shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu[/b].
 
-[b]Outil, installation[/b] : lancer le jeu une fois sous bbport, extraire l'archive n'importe où (pas dans le dossier mods de bbport), puis double-cliquer install-bbport.cmd : l'outil trouve bbport tout seul. Introuvable ? Glisser le dossier bbport sur le script. Relancer le jeu, avec RepairTool en dernier dans « Mods & patches ».
+[b]Prêt à l'emploi[/b] : sous bbport, extraire l'archive dans le dossier mods de bbport (on obtient mods\RepairTool\dvdroot_ps4), puis relancer le jeu ; pour le retirer, supprimer mods\RepairTool. Sous shadPS4, copier le contenu de RepairTool\dvdroot_ps4 dans <jeu>-mods\dvdroot_ps4 (le dossier voisin du dossier du jeu), puis relancer le jeu ; pour le retirer, supprimer ces fichiers de <jeu>-mods.
 
-[b]Désinstallation[/b] : vendre ou jeter toutes les Poudres de réparation, puis double-cliquer uninstall-bbport.cmd (ou supprimer mods\RepairTool), et relancer le jeu. Tes sauvegardes ne sont pas touchées par l'outil.
+[b]Outil, installation[/b] : sous bbport, lancer le jeu une fois ; extraire l'archive n'importe où (pas dans le dossier mods de bbport), puis double-cliquer install-bbport.cmd (bbport) ou install-shadps4.cmd (shadPS4) : l'outil trouve le dossier tout seul. Introuvable ? Glisser sur le script le dossier bbport, ou le dossier du jeu que lance shadPS4 (celui qui contient eboot.bin). Relancer le jeu, avec RepairTool en dernier dans « Mods & patches » sous bbport. Sous shadPS4, l'outil construit sur les fichiers des autres mods déjà présents dans <jeu>-mods et les remet en place à la désinstallation.
+
+[b]Désinstallation[/b] : vendre ou jeter toutes les Poudres de réparation, puis double-cliquer uninstall-bbport.cmd ou uninstall-shadps4.cmd (ou supprimer mods\RepairTool pour le prêt à l'emploi sous bbport), et relancer le jeu. Choisir une seule cible par jeu : bbport charge aussi le dossier -mods de shadPS4. Tes sauvegardes ne sont pas touchées par l'outil.
 
 Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
 [/spoiler]

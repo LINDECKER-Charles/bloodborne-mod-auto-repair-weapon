@@ -39,6 +39,7 @@ Copy-Item -Path (Join-Path $PSScriptRoot 'files/*') -Destination $stage
 
 $expected = @(
     'bb-repair-tool.exe', 'config/repair-tool.json', 'local.settings.example.json', 'LICENSE', 'README.txt',
-    'install-bbport.cmd', 'uninstall-bbport.cmd', 'plan.cmd'
+    'install-bbport.cmd', 'uninstall-bbport.cmd', 'plan-bbport.cmd',
+    'install-shadps4.cmd', 'uninstall-shadps4.cmd', 'plan-shadps4.cmd'
 )
 New-ReleaseArchive -Stage $stage -Zip $zip -Expected $expected

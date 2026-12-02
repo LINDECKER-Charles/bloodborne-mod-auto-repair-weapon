@@ -1,8 +1,9 @@
 # Bloodborne — Repair tool
 
-Mod Bloodborne (PS4 1.09, bbport, jeu en ligne) : un outil de chasseur qui répare les armes de mêlée contre des balles
-de vif-argent (4 à 6, `config/repair-tool.json`). Généré par un patcher C# depuis les fichiers que bbport charge (jeu,
-couches générées, autres mods).
+Mod Bloodborne (PS4 1.09, bbport en ligne et shadPS4) : un outil de chasseur qui répare les armes de mêlée contre des
+balles de vif-argent (4 à 6, `config/repair-tool.json`). Généré par un patcher C# depuis les fichiers que le jeu charge :
+pour bbport, les couches de son dernier lancement (jeu, couches générées, autres mods) ; pour shadPS4, le jeu, sa mise
+à jour et les fichiers des autres mods de `<jeu>-mods`.
 
 - Formats : sous-module `lib/bloodborne-formats` (dépôt public `bloodborne-formats`). Une évolution de format s'y
   fait, avec son test à l'octet près sur les fichiers du jeu ; ne pas pousser le sous-module sans accord.
@@ -10,7 +11,8 @@ couches générées, autres mods).
   `kb/journal/2026-12-02-outil-reparation.md`, format ESD `kb/09-format-esd.md`. Y consigner chaque fait nouveau
   ([vérifié] / [hypothèse]).
 - Ne jamais versionner de fichier du jeu, d'extrait binaire du jeu ni de sortie générée. Lecture seule sur le dump et
-  sur bbport, hors du dossier `mods\RepairTool` que l'outil crée. Le `settings.json` du launcher bbport contient des
+  sur bbport, hors du dossier `mods\RepairTool` que l'outil crée. Tests et essais shadPS4 sur un dossier temporaire ou un
+  jeu de travail, jamais sur `<dump>-mods` (bbport le charge aussi). Le `settings.json` du launcher bbport contient des
   identifiants : n'en lire que les clés de chemin.
 - Le code ESD s'écrit d'après `kb/09-format-esd.md`, jamais d'après `esd.py` de bbport (GPL).
 - Après modification : `dotnet build BloodborneRepairTool.slnx` (warnings = erreurs) et

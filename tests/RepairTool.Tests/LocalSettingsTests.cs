@@ -14,10 +14,11 @@ public sealed class LocalSettingsTests : IDisposable
               // comment
               "gameDir": "D:\\Games\\CUSA03173",
               "bbportDir": "  ",
+              "shadps4GameDir": "E:\\shadPS4\\CUSA03173",
             }
             """));
 
-        Assert.Equal(new LocalSettings(@"D:\Games\CUSA03173", null), settings);
+        Assert.Equal(new LocalSettings(@"D:\Games\CUSA03173", null, @"E:\shadPS4\CUSA03173"), settings);
     }
 
     [Fact]
