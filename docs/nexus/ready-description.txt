@@ -1,0 +1,1 @@
+The mod already built for Bloodborne PS4 patch 1.09: 6 bullets per use, default icon. bbport: extract into its mods folder. Replaces whole game files: with another mod that replaces them too, or for your own settings, use the bb-repair-tool.

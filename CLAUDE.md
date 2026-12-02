@@ -22,9 +22,11 @@ Carte `chemin → scope` (Conventional Commits en français). Les tests prennent
 
 | Chemin | Scope |
 |---|---|
-| `src/RepairTool/Patching/**`, `src/RepairTool/Carriers.cs`, `src/RepairTool/ModIds.cs` | `patch` |
+| `src/RepairTool/Patching/**`, `src/RepairTool/ModIds.cs`, `config/**` | `patch` |
 | `src/RepairTool/Layering/**`, `src/RepairTool/Deployment/**` | `deploy` |
 | `src/RepairTool/` (autres fichiers) | `cli` |
-| `README*.md`, `CLAUDE.md`, `docs/**` | `docs` |
+| `release/**` | `release` |
+| `README*.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CLAUDE.md`, `docs/**` | `docs` |
+| `.github/workflows/**`, `.github/dependabot.yml` | `ci` (sans scope) |
 | `lib/bloodborne-formats` (sous-module) | `build(deps)` |
-| `*.slnx`, `Directory.*.props`, `global.json`, `nuget.config`, `.gitignore`, `.gitattributes` | `build` / `chore` (sans scope) |
+| `*.slnx`, `Directory.*.props`, `global.json`, `nuget.config`, `.gitignore`, `.gitattributes`, `local.settings.example.json`, `LICENSE`, `.github/ISSUE_TEMPLATE/**` | `build` / `chore` (sans scope) |
