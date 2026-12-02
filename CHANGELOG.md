@@ -3,6 +3,22 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-02
+
+### Fixed
+
+- The item has its Repair Powder icon out of the box: the release now ships `config/repair-powder.png` (Dark Souls
+  III's Repair Powder), which the shipped settings name. Until now the image was left out, so the tool warned and kept
+  the Empty Phantasm Shell's icon. Set `icon` to `null` to keep the shell's, or point it to your own PNG.
+- The ready-to-use file for patch 1.09 carries the Repair Powder icon too: it also replaces
+  `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`.
+
+### Changed
+
+- Nexus Mods offers only the ready-to-use file, which holds no executable; the tool is downloaded from the GitHub
+  releases. For shadPS4, the ready-to-use file's manifest is copied into `<game>-mods\.repair-tool`, so that the tool
+  recognises that install.
+
 ## [1.0.0] - 2026-12-02
 
 First public release.
