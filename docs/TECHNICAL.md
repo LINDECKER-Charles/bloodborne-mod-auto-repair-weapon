@@ -13,8 +13,8 @@
 | **Cost** | 4 to 6 Quicksilver Bullets per use, 6 by default (`bulletCost`) |
 | **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with a custom icon, also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx` |
 | **Tool** | `bb-repair-tool`, self-contained Windows x64 executable, offline, built with .NET 10 |
-| **Downloads** | the tool (GitHub release, Nexus Mods), and a ready-to-use file for patch 1.09 (Nexus Mods, to be published) |
-| **Shipped game files** | none on GitHub; only the ready-to-use file on Nexus Mods carries modified ones |
+| **Downloads** | the tool (GitHub releases only), and a ready-to-use file for patch 1.09 (Nexus Mods, the only file of its page; page coming soon) |
+| **Shipped game files** | none on GitHub; only the ready-to-use file on Nexus Mods carries modified ones, and no executable |
 
 **Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
 [Command line](#command-line) · [Configuration](#configuration) · [Compatibility](#compatibility) ·
@@ -129,21 +129,29 @@ is **one overlay shared by every mod**, so the tool writes into it file by file 
 > It is built from this repository by GitHub Actions, and it never connects to the internet. To check that a download
 > is that build: [Verify a release](../SECURITY.md#verify-a-release).
 
-### Ready to use (Nexus Mods)
+### Ready to use
 
-The file `bb-repair-tool-<version>-ready-1.09.zip` holds one folder, `RepairTool`: `dvdroot_ps4/...` (the mod as
-bbport loads it), `repair-tool.json` (the tool's manifest) and a README. It is built from patch 1.09 alone, with the
-default settings (6 bullets, default icon), on the maintainer's PC by `release/ready.ps1`.
+The file `bb-repair-tool-<version>-ready-1.09.zip` is the only file of the Nexus Mods page: Nexus's antivirus scan
+held the tool's executable in quarantine for another mod of the same author, so the tool is on GitHub only. The archive
+holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (24 game files:
+`param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for 22
+languages), `repair-tool.json` (the tool's manifest, with no local path) and a README. It is built from patch 1.09
+alone, with the default settings (6 bullets, default icon), on the maintainer's PC by `release/ready.ps1`.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`. The tool
   recognises the manifest, so `install bbport` replaces this folder and `uninstall bbport` removes it.
-- **shadPS4**: copy the content of `RepairTool\dvdroot_ps4` into `<game>-mods\dvdroot_ps4` (for a game in
-  `D:\Games\CUSA03173`: `D:\Games\CUSA03173-mods`). The manifest is not used there.
+- **shadPS4**: copy `RepairTool\dvdroot_ps4` into `<game>-mods` so that you get `<game>-mods\dvdroot_ps4`, the folder
+  next to the game folder (for a game in `D:\Games\CUSA03173`: `D:\Games\CUSA03173-mods`), **and** copy
+  `RepairTool\repair-tool.json` into `<game>-mods\.repair-tool\` (create that folder). With that manifest the tool
+  treats the files as its own shadPS4 install: `plan shadps4` reports it as installed and to be replaced, `install
+  shadps4` replaces it, and `uninstall shadps4` removes its 24 files, the `.repair-tool` folder and the folders left
+  empty, and leaves other mods' files alone. Verified on a scratch game.
 
 Restart the game. It replaces the files above as a whole: it cannot be combined with another mod that replaces the
 same ones (for example Auto-refill from Storage's ready-to-use file, which replaces `gameparam`). Take the tool in that
-case: it stacks. Under shadPS4, the copy overwrites another mod's same files and the tool does not know it: to remove
-it, delete those files from `<game>-mods`.
+case: it stacks. Under shadPS4 the copy overwrites another mod's same files in `-mods`: they are lost, not kept. With
+other mods, use the tool, which builds on top of them and puts them back on uninstall. Without the tool, delete the
+copied files and `<game>-mods\.repair-tool`. One target per game: bbport also loads shadPS4's `<game>-mods`.
 
 ### Uninstall
 
@@ -153,7 +161,8 @@ it, delete those files from `<game>-mods`.
    - **bbport**: `uninstall-bbport.cmd` deletes `mods\RepairTool`, and only if the folder holds the tool's manifest
      (anything else stops it without deleting). For the ready-to-use file, deleting the folder does the same.
    - **shadPS4**: `uninstall-shadps4.cmd` removes the tool's files from `<game>-mods` (see
-     [shadPS4's overlay](#shadps4s-overlay)).
+     [shadPS4's overlay](#shadps4s-overlay)). It does the same for the ready-to-use file copied with its manifest;
+     without the tool, delete the copied files and `<game>-mods\.repair-tool`.
 3. Restart the game.
 
 Saves are not touched by the tool.
@@ -230,7 +239,7 @@ Beside the executable (from a clone: beside the built one, in `bin`), optional, 
 - **Layers gone.** A layer of bbport's last start whose folder no longer exists is skipped, with a warning.
 - **A folder in the way.** If `mods\RepairTool` exists without the tool's manifest, the install stops: rename it first.
 - **Ready-to-use file.** Whole-file replacement: no stacking with a mod that replaces the same files (see
-  [Install](#ready-to-use-nexus-mods)).
+  [Install](#ready-to-use)).
 - **Online.** Only local game files change, nothing is sent to the server. No executable patch: bbport disables those
   online, not file mods, so online play is kept under bbport. Nothing is claimed for shadPS4.
 - **Saves.** Not touched by the tool. Remove the Repair Powder before uninstalling.
@@ -269,9 +278,10 @@ To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test B
 | `release/` | Release packaging, the files shipped next to the executable, the ready-to-use build for Nexus Mods (`ready.ps1`, `ready/`), and the Nexus Mods publisher (`nexus/`, `nexus.json`). |
 | `docs/` | This sheet, illustrations, Nexus Mods page. |
 
-A new `<Version>` in `Directory.Build.props` reaching `main` is published as a GitHub release once CI passes, then
-added to Nexus Mods once its page is declared in `release/nexus.json`. `release/ready.ps1` then builds, on the
-maintainer's PC, the ready-to-use file for patch 1.09. See [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+A new `<Version>` in `Directory.Build.props` reaching `main` is published by CI as a GitHub release (the tool, its
+SHA-256 and its attestation); CI sends nothing to Nexus Mods. The maintainer then builds, on their PC (CI has no game
+files), the ready-to-use file for patch 1.09 with `release/ready.ps1`, and sends it to Nexus Mods. See
+[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Credits
 
@@ -283,8 +293,8 @@ on no third-party modding library.
 
 Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne
 is a trademark of Sony Interactive Entertainment. This repository and its GitHub releases contain **no game file**:
-the tool generates the mod on your machine from your own copy of the game. Only the Nexus Mods page also offers the
-mod ready-built for patch 1.09. The generated files (`out/`, `*.dcx`) contain FromSoftware data — do not redistribute
+the tool generates the mod on your machine from your own copy of the game. Only the Nexus Mods page offers the mod
+ready-built for patch 1.09. The generated files (`out/`, `*.dcx`) contain FromSoftware data — do not redistribute
 them.
 
 Code under the [MIT license](../LICENSE). The illustrations in `docs/images` show game imagery © FromSoftware / Sony

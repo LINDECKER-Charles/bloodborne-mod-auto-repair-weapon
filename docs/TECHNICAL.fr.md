@@ -13,8 +13,8 @@
 | **Coût** | 4 à 6 Balles de vif-argent par usage, 6 par défaut (`bulletCost`) |
 | **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône perso, aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` |
 | **Outil** | `bb-repair-tool`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
-| **Téléchargements** | l'outil (release GitHub, Nexus Mods), et un fichier prêt à l'emploi pour la version 1.09 (Nexus Mods, à publier) |
-| **Fichiers du jeu distribués** | aucun sur GitHub ; seul le fichier prêt à l'emploi de Nexus Mods porte des fichiers modifiés |
+| **Téléchargements** | l'outil (releases GitHub uniquement), et un fichier prêt à l'emploi pour la version 1.09 (Nexus Mods, seul fichier de sa page ; page bientôt publiée) |
+| **Fichiers du jeu distribués** | aucun sur GitHub ; seul le fichier prêt à l'emploi de Nexus Mods porte des fichiers modifiés, et aucun exécutable |
 
 **Sommaire** — [Principe](#principe) · [Prérequis](#prérequis) · [Installation](#installation) ·
 [Ligne de commande](#ligne-de-commande) · [Configuration](#configuration) · [Compatibilité](#compatibilité) ·
@@ -131,22 +131,30 @@ est **un overlay commun à tous les mods** : l'outil y écrit fichier par fichie
 > Il est compilé depuis ce dépôt par GitHub Actions et ne se connecte jamais à internet. Pour vérifier qu'un
 > téléchargement est bien ce build : [Verify a release](../SECURITY.md#verify-a-release) (en anglais).
 
-### Prêt à l'emploi (Nexus Mods)
+### Prêt à l'emploi
 
-Le fichier `bb-repair-tool-<version>-ready-1.09.zip` contient un dossier, `RepairTool` : `dvdroot_ps4/...` (le mod tel
-que bbport le charge), `repair-tool.json` (le manifeste de l'outil) et un README. Il est construit depuis la version
-1.09 seule, avec les réglages par défaut (6 balles, icône par défaut), sur le poste du mainteneur par
-`release/ready.ps1`.
+Le fichier `bb-repair-tool-<version>-ready-1.09.zip` est le seul fichier de la page Nexus Mods : l'analyse antivirus de
+Nexus a mis en quarantaine l'exécutable de l'outil pour un autre mod du même auteur, donc l'outil n'est que sur GitHub.
+L'archive contient un dossier, `RepairTool`, et aucun exécutable : `dvdroot_ps4/...` (24 fichiers du jeu :
+`param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour 22 langues),
+`repair-tool.json` (le manifeste de l'outil, sans chemin local) et un README. Il est construit depuis la version 1.09
+seule, avec les réglages par défaut (6 balles, icône par défaut), sur le poste du mainteneur par `release/ready.ps1`.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`. L'outil
   reconnaît le manifeste : `install bbport` remplace ce dossier et `uninstall bbport` le retire.
-- **shadPS4** : copier le contenu de `RepairTool\dvdroot_ps4` dans `<jeu>-mods\dvdroot_ps4` (pour un jeu dans
-  `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`). Le manifeste n'y sert pas.
+- **shadPS4** : copier `RepairTool\dvdroot_ps4` dans `<jeu>-mods` pour obtenir `<jeu>-mods\dvdroot_ps4`, le dossier
+  voisin du dossier du jeu (pour un jeu dans `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`), **et** copier
+  `RepairTool\repair-tool.json` dans `<jeu>-mods\.repair-tool\` (créer ce dossier). Avec ce manifeste, l'outil
+  traite les fichiers comme sa propre installation shadPS4 : `plan shadps4` la signale comme installée et à remplacer,
+  `install shadps4` la remplace, et `uninstall shadps4` retire ses 24 fichiers, le dossier `.repair-tool` et les
+  dossiers laissés vides, sans toucher aux fichiers des autres mods. Vérifié sur un jeu de travail.
 
 Puis relancer le jeu. Il remplace les fichiers ci-dessus en entier : impossible de le combiner avec un autre mod qui
 remplace les mêmes (par exemple le fichier prêt à l'emploi d'Auto-refill from Storage, qui remplace `gameparam`).
-Prendre alors l'outil : il cumule. Sous shadPS4, la copie écrase les mêmes fichiers d'un autre mod et l'outil ne le
-sait pas : pour le retirer, supprimer ces fichiers de `<jeu>-mods`.
+Prendre alors l'outil : il cumule. Sous shadPS4, la copie écrase les mêmes fichiers d'un autre mod dans `-mods` : ils
+sont perdus, pas conservés. Avec d'autres mods, utiliser l'outil, qui construit par-dessus et les remet en place à la
+désinstallation. Sans l'outil, supprimer les fichiers copiés et `<jeu>-mods\.repair-tool`. Une seule cible par jeu :
+bbport charge aussi le `<jeu>-mods` de shadPS4.
 
 ### Désinstallation
 
@@ -157,7 +165,8 @@ sait pas : pour le retirer, supprimer ces fichiers de `<jeu>-mods`.
      l'outil (sinon il s'arrête sans rien supprimer). Pour le fichier prêt à l'emploi, supprimer le dossier revient au
      même.
    - **shadPS4** : `uninstall-shadps4.cmd` retire les fichiers de l'outil de `<jeu>-mods` (voir
-     [l'overlay de shadPS4](#loverlay-de-shadps4)).
+     [l'overlay de shadPS4](#loverlay-de-shadps4)). Il fait de même pour le fichier prêt à l'emploi copié avec son
+     manifeste ; sans l'outil, supprimer les fichiers copiés et `<jeu>-mods\.repair-tool`.
 3. Relancer le jeu.
 
 Les sauvegardes ne sont pas touchées par l'outil.
@@ -240,7 +249,7 @@ s'applique.
 - **Dossier en travers.** Si `mods\RepairTool` existe sans le manifeste de l'outil, l'installation s'arrête : le
   renommer d'abord.
 - **Fichier prêt à l'emploi.** Remplacement de fichiers entiers : pas de cumul avec un mod qui remplace les mêmes (voir
-  [Installation](#prêt-à-lemploi-nexus-mods)).
+  [Installation](#prêt-à-lemploi)).
 - **En ligne.** Seuls des fichiers de jeu locaux changent, rien n'est envoyé au serveur. Pas de patch de
   l'exécutable : bbport désactive ces patchs en ligne, pas les fichiers de mods, donc le jeu en ligne reste possible
   sous bbport. Rien n'est affirmé pour shadPS4.
@@ -281,10 +290,10 @@ Pour lancer les tests sur ton dump : `BB_GAME_DIR=<dossier du jeu> dotnet test B
 | `release/` | Assemblage de la release, fichiers livrés à côté de l'exécutable, mod prêt à l'emploi pour Nexus Mods (`ready.ps1`, `ready/`) et publication sur Nexus Mods (`nexus/`, `nexus.json`). |
 | `docs/` | Cette fiche, illustrations, page Nexus Mods. |
 
-Une nouvelle `<Version>` de `Directory.Build.props` arrivée sur `main` est publiée en release GitHub une fois la CI
-passée, puis ajoutée sur Nexus Mods une fois sa page déclarée dans `release/nexus.json`. `release/ready.ps1` construit
-ensuite, sur le poste du mainteneur, le fichier prêt à l'emploi pour la version 1.09. Voir
-[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+Une nouvelle `<Version>` de `Directory.Build.props` arrivée sur `main` est publiée par la CI en release GitHub (l'outil,
+son SHA-256 et son attestation) ; la CI n'envoie rien sur Nexus Mods. Le mainteneur construit ensuite, sur son poste
+(la CI n'a pas les fichiers du jeu), le fichier prêt à l'emploi pour la version 1.09 avec `release/ready.ps1`, et
+l'envoie sur Nexus Mods. Voir [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Remerciements
 
@@ -297,7 +306,7 @@ ne dépend d'aucune bibliothèque de modding tierce.
 Projet de fan non officiel, sans lien avec FromSoftware ni Sony Interactive Entertainment, ni approuvé par eux.
 Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et ses releases GitHub ne contiennent **aucun
 fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu. Seule la page Nexus Mods propose
-aussi le mod déjà construit pour la version 1.09. Les fichiers générés (`out/`, `*.dcx`) contiennent des données de
+le mod déjà construit pour la version 1.09. Les fichiers générés (`out/`, `*.dcx`) contiennent des données de
 FromSoftware : ne pas les redistribuer.
 
 Code sous [licence MIT](../LICENSE). Les illustrations de `docs/images` montrent des images du jeu © FromSoftware / Sony
