@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The item</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* Les Messagers du bain, très en retrait : la boutique et la fiche de l'objet passent devant. */
+  .scene { background-image: url("captures/bath-messengers.png"); background-position: center 40%; filter: saturate(0.45) sepia(0.12) brightness(0.36) blur(4px); transform: scale(1.05); }
+  .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.86), rgba(12, 14, 15, 0.5) 45%, rgba(12, 14, 15, 0.9)); }
+
+  .cols { position: absolute; left: 150px; right: 150px; top: 290px; height: 660px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 28px; }
+  .cols .panel { padding: 38px 48px; overflow: hidden; }
+
+  /* Boutique : les lignes du jeu (lot de départ 100000, prix du jeu), puis celle que le mod ajoute. */
+  .shop .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .shop .head span { font-size: 19px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ash); }
+  .lines { margin-top: 18px; list-style: none; display: flex; flex-direction: column; }
+  .lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 7px 14px; border-bottom: 1px solid rgba(219, 217, 213, 0.08); }
+  .lines .ico { width: 60px; height: 60px; }
+  .lines .ico img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .lines .name { font-size: 29px; font-weight: 300; color: var(--zone); }
+  .lines .price { font-family: var(--display); font-size: 30px; color: var(--parchment); }
+  .lines li.old { opacity: 0.55; }
+  .lines li.gap { display: block; padding: 14px 0 12px 100px; border-bottom: none; font-size: 26px; line-height: 1; color: var(--ash); letter-spacing: 0.3em; }
+  .lines li.new { margin-top: 6px; border: 1px solid rgba(201, 162, 94, 0.9); background: linear-gradient(90deg, rgba(201, 162, 94, 0.2), rgba(201, 162, 94, 0.06));
+    box-shadow: 0 0 46px rgba(201, 162, 94, 0.32), inset 0 0 22px rgba(201, 162, 94, 0.12); }
+  .lines li.new .ico { border-radius: 2px; background: radial-gradient(circle at 50% 45%, #2e3742, #0d1114 75%); }
+  .lines li.new .name { font-weight: 400; color: var(--bone); display: flex; align-items: center; gap: 16px; }
+  .lines li.new .price { color: var(--gold-sheen); }
+  .tag { font-family: var(--body); font-size: 16px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #131718; background: var(--gold-sheen); padding: 3px 10px 2px; }
+  .shop .note { margin-top: 22px; font-size: 24px; font-weight: 300; color: var(--parchment); }
+
+  /* Fiche de l'objet : l'icône du jeu (celle de la Carapace de fantasme vide, par défaut) et ses textes. */
+  .card .top { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: center; }
+  .card .slot { width: 236px; height: 236px; padding: 10px; border-color: rgba(201, 162, 94, 0.85);
+    background: radial-gradient(circle at 50% 45%, #2e3742, #0d1114 75%);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 60px rgba(201, 162, 94, 0.35), var(--shadow-deep); }
+  .card h2 { margin-top: 12px; font-family: var(--display); font-weight: 500; font-size: 60px; line-height: 1.04; }
+  .stats { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .stats div { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 300; color: var(--parchment); }
+  .stats img { width: 40px; height: 40px; }
+  .stats b { font-family: var(--display); font-weight: 500; font-size: 30px; color: var(--bone); }
+  .card .info { margin-top: 30px; padding: 18px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-size: 27px; color: var(--bone); }
+  .card { display: flex; flex-direction: column; }
+  .card .caption { margin-top: 18px; font-size: 25px; font-weight: 300; font-style: italic; line-height: 1.4; color: var(--parchment); }
+  .card .foot { margin-top: auto; padding-top: 18px; font-size: 21px; font-weight: 300; color: var(--ash); }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="shade"></div>
+  <div class="content">
+    <header class="plate-head">
+      <div class="eyebrow">A new hunter tool</div>
+      <h1 class="title">Repair <em>Powder</em></h1>
+    </header>
+
+    <section class="cols">
+      <div class="panel shop">
+        <div class="head"><div class="eyebrow">Bath Messengers</div><span>Blood Echoes</span></div>
+        <ul class="lines">
+          <li class="old"><span class="ico"><img src="captures/items/blood-vial.png" alt=""></span><span class="name">Blood Vial</span><span class="price">180</span></li>
+          <li class="old"><span class="ico"><img src="captures/items/quicksilver-bullets-icon.png" alt=""></span><span class="name">Quicksilver Bullets</span><span class="price">160</span></li>
+          <li class="old"><span class="ico"><img src="captures/items/molotov-cocktail.png" alt=""></span><span class="name">Molotov Cocktail</span><span class="price">180</span></li>
+          <li class="old"><span class="ico"><img src="captures/items/pebble.png" alt=""></span><span class="name">Pebble</span><span class="price">10</span></li>
+          <li class="gap">&middot; &middot; &middot;</li>
+          <li class="new"><span class="ico"><img src="captures/items/empty-phantasm-shell.png" alt=""></span><span class="name">Repair Powder <b class="tag">New</b></span><span class="price">3000</span></li>
+        </ul>
+        <p class="note">Hunter's Dream &middot; on sale in all five of their lineups</p>
+      </div>
+
+      <div class="panel card">
+        <div class="top">
+          <div class="slot"><img src="captures/items/empty-phantasm-shell.png" alt=""></div>
+          <div>
+            <div class="eyebrow">Hunter tool</div>
+            <h2>Repair Powder</h2>
+            <div class="stats">
+              <div><img src="captures/items/quicksilver-bullets-icon.png" alt="">Bullets used <b>6</b></div>
+              <div>Any weapon, gems included</div>
+            </div>
+          </div>
+        </div>
+        <p class="info">Repairs right-hand weapons. Consumes 6 Quicksilver Bullets.</p>
+        <p class="caption">Hunter tool that repairs both right-hand weapons. Works with any weapon. Each use consumes 6 Quicksilver Bullets, and replaces a paper's effect on the weapon.</p>
+        <p class="foot">Its icon is the Empty Phantasm Shell's &middot; the tool can use your own</p>
+      </div>
+    </section>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+</body>
+</html>
