@@ -32,13 +32,12 @@ foreach ($path in $stage, $zip) {
     -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o $stage
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish a échoué (code $LASTEXITCODE)." }
 
-# The project copies a local icon next to the settings when one exists on this machine: it never ships.
-Remove-Item -LiteralPath (Join-Path $stage 'config/repair-powder.png') -ErrorAction SilentlyContinue
 Copy-Item -LiteralPath (Join-Path $root 'local.settings.example.json'), (Join-Path $root 'LICENSE') -Destination $stage
 Copy-Item -Path (Join-Path $PSScriptRoot 'files/*') -Destination $stage
 
 $expected = @(
-    'bb-repair-tool.exe', 'config/repair-tool.json', 'local.settings.example.json', 'LICENSE', 'README.txt',
+    'bb-repair-tool.exe', 'config/repair-tool.json', 'config/repair-powder.png', 'local.settings.example.json',
+    'LICENSE', 'README.txt',
     'install-bbport.cmd', 'uninstall-bbport.cmd', 'plan-bbport.cmd',
     'install-shadps4.cmd', 'uninstall-shadps4.cmd', 'plan-shadps4.cmd'
 )
