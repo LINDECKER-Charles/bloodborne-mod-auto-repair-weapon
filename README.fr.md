@@ -50,7 +50,8 @@ icône. **shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été t
 - **Toute arme**, gemmes élémentaires comprises : les limites d'usage des papiers sont retirées. Les armes à feu ne
   s'usent pas.
 - **Remplace l'effet d'un papier actif** sur l'arme, comme le ferait un autre papier.
-- **Icône** : celle de la Carapace de fantasme vide par défaut, ou ta propre image PNG (`icon` dans le même fichier).
+- **Icône** : la Poudre de réparation de Dark Souls III, livrée avec l'outil (`config/repair-powder.png`). Mets ta
+  propre image PNG (`icon` dans le même fichier), ou `null` pour celle de la Carapace de fantasme vide.
 
 ## Installation
 
@@ -62,8 +63,8 @@ façons :
 
 ### 1. Prêt à l'emploi, depuis Nexus Mods
 
-Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Carapace de fantasme
-vide), sur Nexus Mods (page bientôt publiée). C'est une simple archive, sans exécutable.
+Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Poudre de réparation), sur
+Nexus Mods (page bientôt publiée). C'est une simple archive, sans exécutable.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`, puis relancer
   le jeu : bbport active de lui-même le nouveau dossier.
@@ -72,9 +73,10 @@ vide), sur Nexus Mods (page bientôt publiée). C'est une simple archive, sans e
   `RepairTool\repair-tool.json` dans `<jeu>-mods\.repair-tool\` (créer ce dossier). Puis relancer le jeu. Avec ce
   manifeste, l'outil reconnaît l'installation : il peut la remplacer ou la retirer.
 
-Il remplace des fichiers du jeu en entier, donc ne se cumule pas avec un autre mod qui remplace les mêmes, et sous
-shadPS4 la copie écrase les mêmes fichiers de l'autre mod dans `-mods` (ils sont perdus, pas conservés) : avec
-d'autres mods, ou pour régler ton coût en balles ou ton icône, prendre l'outil.
+Il remplace des fichiers du jeu en entier (dont `menu/common.tpf.dcx`, l'atlas du menu), donc ne se cumule pas avec un
+autre mod qui remplace les mêmes, mods d'icônes de menu compris, et sous shadPS4 la copie écrase les mêmes fichiers de
+l'autre mod dans `-mods` (ils sont perdus, pas conservés) : avec d'autres mods, ou pour régler ton coût en balles ou
+ton icône, prendre l'outil.
 
 ### 2. Avec l'outil, depuis GitHub
 
@@ -126,7 +128,7 @@ de jeu, un mod installé pour shadPS4 est aussi actif sous bbport : seul `uninst
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans ses releases : l'outil génère
+    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans ses releases (hors une image d'icône de Dark Souls III) : l'outil génère
     le mod depuis tes propres fichiers du jeu. Le fichier prêt à l'emploi de Nexus Mods porte les fichiers modifiés,
     construits de la même façon depuis la version 1.09, et aucun exécutable.</td>
     <td width="50%" valign="top"><b>En ligne</b><br>Seuls des fichiers de jeu locaux changent, rien n'est envoyé au
@@ -160,4 +162,4 @@ Fonctionnement interne, ligne de commande, configuration, compatibilité, test e
 Bloodborne est une marque de Sony Interactive Entertainment. Code sous [licence MIT](LICENSE). Les illustrations
 montrent des images du jeu © FromSoftware / Sony Interactive Entertainment, via bloodborne-wiki.com, et le logo
 Bloodborne Legendary Run appartient à son projet : ni les unes ni l'autre ne relèvent de la licence MIT
-([crédits](docs/images/CREDITS.md)).</sub>
+([crédits](docs/images/CREDITS.md)). Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark Souls Wiki (Fandom) ; elle ne relève pas de la licence MIT.</sub>

@@ -11,10 +11,10 @@
 | **Item** | Repair Powder (French game: Poudre de réparation), goods 1340, hunter tool, 3000 echoes at the Bath Messengers |
 | **Effect** | game effect 1330 (repairs both right-hand weapons) + a 2-second halo |
 | **Cost** | 4 to 6 Quicksilver Bullets per use, 6 by default (`bulletCost`) |
-| **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with a custom icon, also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx` |
+| **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with an icon (the default), also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`: 26 files, 24 with `icon: null` |
 | **Tool** | `bb-repair-tool`, self-contained Windows x64 executable, offline, built with .NET 10 |
 | **Downloads** | the tool (GitHub releases only), and a ready-to-use file for patch 1.09 (Nexus Mods, the only file of its page; page coming soon) |
-| **Shipped game files** | none on GitHub; only the ready-to-use file on Nexus Mods carries modified ones, and no executable |
+| **Shipped game files** | none on GitHub (the release ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use file on Nexus Mods carries modified game files, and no executable |
 
 **Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
 [Command line](#command-line) · [Configuration](#configuration) · [Compatibility](#compatibility) ·
@@ -42,7 +42,8 @@ runs at each map load) waits for the marker, gives effect 1330 (the game's repai
 halo, waits for the marker to end, then starts over. The patcher refuses a `common.emevd` whose event 0 can end before
 the line it appends, or that already holds the event.
 
-**The icon.** By default the item uses the Empty Phantasm Shell's. With a PNG (`icon`), the tool draws it, in BC7
+**The icon.** The shipped settings name `repair-powder.png`, Dark Souls III's Repair Powder icon: that is the default. With
+`icon: null` the item keeps the Empty Phantasm Shell's, its template's. With a PNG (`icon`), the tool draws it, in BC7
 with PS4 tiling, into two places: the picture used by the item's details and the quick item slot
 (`menu/menu_knowledge_00184.tpf.dcx`, a game icon that no item uses), and cell 184 of the small-icon atlas
 `menu/common.tpf.dcx`, used by the inventory and shop lists. It refuses to draw into a cell that already holds an
@@ -133,10 +134,10 @@ is **one overlay shared by every mod**, so the tool writes into it file by file 
 
 The file `bb-repair-tool-<version>-ready-1.09.zip` is the only file of the Nexus Mods page: Nexus's antivirus scan
 held the tool's executable in quarantine for another mod of the same author, so the tool is on GitHub only. The archive
-holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (24 game files:
+holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (26 game files:
 `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for 22
-languages), `repair-tool.json` (the tool's manifest, with no local path) and a README. It is built from patch 1.09
-alone, with the default settings (6 bullets, default icon), on the maintainer's PC by `release/ready.ps1`.
+languages, and the 2 menu files `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`), `repair-tool.json` (the tool's manifest, with no local path) and a README. It is built from patch 1.09
+alone, with the settings as shipped (6 bullets, Repair Powder icon), on the maintainer's PC by `release/ready.ps1`.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`. The tool
   recognises the manifest, so `install bbport` replaces this folder and `uninstall bbport` removes it.
@@ -144,11 +145,11 @@ alone, with the default settings (6 bullets, default icon), on the maintainer's 
   next to the game folder (for a game in `D:\Games\CUSA03173`: `D:\Games\CUSA03173-mods`), **and** copy
   `RepairTool\repair-tool.json` into `<game>-mods\.repair-tool\` (create that folder). With that manifest the tool
   treats the files as its own shadPS4 install: `plan shadps4` reports it as installed and to be replaced, `install
-  shadps4` replaces it, and `uninstall shadps4` removes its 24 files, the `.repair-tool` folder and the folders left
+  shadps4` replaces it, and `uninstall shadps4` removes its 26 files, the `.repair-tool` folder and the folders left
   empty, and leaves other mods' files alone. Verified on a scratch game.
 
 Restart the game. It replaces the files above as a whole: it cannot be combined with another mod that replaces the
-same ones (for example Auto-refill from Storage's ready-to-use file, which replaces `gameparam`). Take the tool in that
+same ones (for example Auto-refill from Storage's ready-to-use file, which replaces `gameparam`; or a menu icon mod, since it replaces `menu/common.tpf.dcx`). Take the tool in that
 case: it stacks. Under shadPS4 the copy overwrites another mod's same files in `-mods`: they are lost, not kept. With
 other mods, use the tool, which builds on top of them and puts them back on uninstall. Without the tool, delete the
 copied files and `<game>-mods\.repair-tool`. One target per game: bbport also loads shadPS4's `<game>-mods`.
@@ -206,8 +207,9 @@ reads it when it builds the mod; the game never does. Without the file, or witho
 - **`bulletCost`**: Quicksilver Bullets consumed per use, an integer from 4 to 6 (default 6). Anything else stops the
   build with an error. The cost also appears in the item's texts.
 - **`icon`**: a PNG image, path relative to the settings file; `null` or absent keeps the Empty Phantasm Shell's icon.
-  The image is **not provided**: the shipped file names `repair-powder.png`, and the tool warns that it is missing and
-  keeps the default icon until you put your own beside the file. The image is framed and fitted into the game's icon
+  The release ships `config/repair-powder.png` (Dark Souls III's Repair Powder), and the shipped file names it: replace
+  that file or point `icon` to another PNG. If the file `icon` names is missing, the tool warns and keeps the shell's
+  icon. The image is framed and fitted into the game's icon
   sizes.
 - **Errors**: broken JSON, or a value out of range, stop the build; the defaults never silently replace a file you
   wrote.
@@ -289,11 +291,14 @@ Thanks to the FromSoftware modding community, whose tools and documentation (Smi
 Paramdex) map these formats. The tool reads the param definitions shipped with the game itself (PARAMDEF) and depends
 on no third-party modding library.
 
+Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki (Fandom); not covered by the MIT license. Source: <https://static.wikia.nocookie.net/darksouls/images/0/0e/Repair_Powder_%28DSIII%29.png>.
+
 ## Legal
 
 Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne
 is a trademark of Sony Interactive Entertainment. This repository and its GitHub releases contain **no game file**:
-the tool generates the mod on your machine from your own copy of the game. Only the Nexus Mods page offers the mod
+the tool generates the mod on your machine from your own copy of the game; they do contain one image of another
+FromSoftware game, the Repair Powder icon (see Credits). Only the Nexus Mods page offers the mod
 ready-built for patch 1.09. The generated files (`out/`, `*.dcx`) contain FromSoftware data — do not redistribute
 them.
 

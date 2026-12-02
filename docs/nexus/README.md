@@ -31,16 +31,16 @@ construit et s'envoie depuis le poste du mainteneur, qui a le jeu.
    `raw.githubusercontent.com/.../main/docs/images/*.png` et renvoie vers le dépôt. Si le dépôt porte un autre nom que
    `LINDECKER-Charles/bloodborne-mod-auto-repair-weapon`, remplacer l'URL partout
    (`git grep -l LINDECKER-Charles/bloodborne-mod-auto-repair-weapon`).
-2. **Release GitHub** : `<Version>` 1.0.0 arrivée sur `main` → le job `release` du workflow `CI` publie
-   `bb-repair-tool-1.0.0-win-x64.zip`, son `.sha256` et son attestation sous le tag `v1.0.0`. Le fichier de Nexus se
+2. **Release GitHub** : `<Version>` 1.0.1 arrivée sur `main` → le job `release` du workflow `CI` publie
+   `bb-repair-tool-1.0.1-win-x64.zip`, son `.sha256` et son attestation sous le tag `v1.0.1`. Le fichier de Nexus se
    construit à partir de **cette release**.
 3. **Construire le fichier prêt à l'emploi** depuis le poste (voir [Fichier prêt à l'emploi](#fichier-prêt-à-lemploi)) :
-   `.\release\ready.ps1 -Version 1.0.0 -Game <dossier du jeu dumpé>`.
-4. **Vérifier son contenu** : 26 entrées (24 fichiers du jeu, `repair-tool.json`, `README.txt`), séparateurs `/`,
+   `.\release\ready.ps1 -Version 1.0.1 -Game <dossier du jeu dumpé>`.
+4. **Vérifier son contenu** : 28 entrées (26 fichiers du jeu, `repair-tool.json`, `README.txt`), séparateurs `/`,
    **aucun exécutable** (ni `.exe`, ni `.cmd`, ni `.dll`). Par exemple :
 
    ```sh
-   unzip -l artifacts/bb-repair-tool-1.0.0-ready-1.09.zip
+   unzip -l artifacts/bb-repair-tool-1.0.1-ready-1.09.zip
    ```
 
 ## Créer la page
@@ -53,7 +53,7 @@ Formulaire « Add a mod » sur la page du jeu :
 | Brief overview | contenu de `summary.txt` |
 | Category | *Gameplay* (sinon *Items* ou *Utilities*, selon les catégories proposées pour Bloodborne) |
 | Language | English |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Author | ton pseudo Nexus |
 | Description | contenu de `description.bbcode` (passer l'éditeur en BBCode avant de coller) |
 
@@ -76,10 +76,10 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 
 | Champ | Valeur |
 |---|---|
-| File | `artifacts/bb-repair-tool-1.0.0-ready-1.09.zip` (`release/ready.ps1`) |
-| Display name | `Repair Tool 1.0.0 (game 1.09)` (`displayName` du fichier `ready`) |
+| File | `artifacts/bb-repair-tool-1.0.1-ready-1.09.zip` (`release/ready.ps1`) |
+| Display name | `Repair Tool 1.0.1 (game 1.09)` (`displayName` du fichier `ready`) |
 | File category | Main |
-| File version | `1.0.0`, saisie à la main (jamais `1`) |
+| File version | `1.0.1`, saisie à la main (jamais `1`) |
 | Description | contenu de `ready-description.txt` |
 | Set as primary file for download | coché : le bouton *Manual* de la page donne ce fichier |
 | Mod manager download | **désactivé** : l'installation se fait à la main (extraction pour bbport, copie pour shadPS4) |
@@ -101,8 +101,8 @@ Ordre de la galerie ; `cover.png` en image principale (vignette des listes, reca
 `legendary-run.png` n'entre **pas** dans la galerie : elle illustre la section *My other mods and projects* au bas de
 la description (cliquable vers <https://bloodborne-legendary-run.com/en/download>).
 
-Les planches montrent l'icône réelle de l'objet en jeu (celle de la Carapace de fantasme vide, extraite des fichiers de
-menu du jeu) et ses vrais textes ; les captures et illustrations viennent de bloodborne-wiki.com.
+Les planches montrent l'icône de la Poudre de réparation telle que l'outil la dessine en jeu (l'image `menu_knowledge_00184`
+d'une construction avec l'image livrée) et ses vrais textes ; les captures et illustrations viennent de bloodborne-wiki.com.
 
 Captures en jeu que tu peux ajouter plus tard, **réelles uniquement** (rien n'est simulé ici) : la boutique des
 Messagers du bain avec la Poudre de réparation en vente, l'objet dans l'inventaire, le halo sur une arme. Masquer les
@@ -161,8 +161,8 @@ n'emploie que la bibliothèque standard de Python.
 
 ## Fichier prêt à l'emploi
 
-Le mod déjà construit pour Bloodborne 1.09 (CUSA03173), avec les réglages par défaut (6 balles, pas d'icône
-personnalisée : l'objet garde celle de la Carapace de fantasme vide) : le fichier `ready` de `release/nexus.json`. Il
+Le mod déjà construit pour Bloodborne 1.09 (CUSA03173), avec les réglages de la release tels que livrés (6 balles,
+icône de la Poudre de réparation) : le fichier `ready` de `release/nexus.json`. Il
 contient des fichiers du jeu modifiés : la CI n'a pas de fichiers du jeu, et l'archive ne va ni dans git ni dans la
 release GitHub.
 
@@ -175,7 +175,7 @@ Une fois la release GitHub `v<version>` publiée par la CI :
 ```
 
 Le script télécharge l'outil de la release, vérifie son attestation, le construit depuis le jeu seul (commande `build`,
-sans couches bbport) avec les réglages par défaut, et refuse toute source qui n'est pas l'un des 24 fichiers de la
+sans couches bbport) avec les réglages livrés, et refuse toute source qui n'est pas l'un des 26 fichiers de la
 1.09 listés dans `release/ready/sources-1.09.json`. Il produit `artifacts/bb-repair-tool-<version>-ready-1.09.zip` et
 son `.sha256` :
 
@@ -183,11 +183,13 @@ son `.sha256` :
 |---|---|
 | `RepairTool/dvdroot_ps4/param/gameparam/gameparam.parambnd.dcx` | Les params (objet, effets, boutique) |
 | `RepairTool/dvdroot_ps4/event/common.emevd.dcx` | Les événements communs |
-| `RepairTool/dvdroot_ps4/msg/<langue>/item.msgbnd.dcx` | Les textes de l'objet, 22 langues (24 fichiers du jeu au total) |
+| `RepairTool/dvdroot_ps4/menu/menu_knowledge_00184.tpf.dcx` | L'image 400×400 de l'objet (détail et emplacement d'objet rapide) |
+| `RepairTool/dvdroot_ps4/menu/common.tpf.dcx` | L'atlas du menu, case 184 (listes d'inventaire et de boutique) : il ne se cumule pas avec un autre mod d'icônes de menu |
+| `RepairTool/dvdroot_ps4/msg/<langue>/item.msgbnd.dcx` | Les textes de l'objet, 22 langues (26 fichiers du jeu au total) |
 | `RepairTool/repair-tool.json` | Le manifeste de l'outil, sans chemin local : `install` et `uninstall` (bbport et shadPS4) reconnaissent ce mod et peuvent le remplacer ou le retirer. Sous shadPS4, à copier dans `<jeu>-mods\.repair-tool\` |
 | `RepairTool/README.txt` | Installation, désinstallation, compatibilité (anglais et français) : `release/ready/README.txt` |
 
-Aucun exécutable. Archive vérifiée sur la vraie construction de la 1.0.0 : 3,3 Mo. Elle n'a pas d'attestation propre :
+Aucun exécutable. Sa taille n'est pas encore mesurée. Elle n'a pas d'attestation propre :
 seul l'outil qui la construit en a une.
 
 ### Installer le fichier (rappel)

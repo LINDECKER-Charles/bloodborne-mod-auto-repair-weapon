@@ -11,7 +11,7 @@
 | **Objet** | Poudre de réparation (Repair Powder dans les autres langues), objet 1340, outil de chasseur, 3000 échos chez les Messagers du bain |
 | **Effet** | effet 1330 du jeu (répare les deux armes de main droite) + un halo de 2 secondes |
 | **Coût** | 4 à 6 Balles de vif-argent par usage, 6 par défaut (`bulletCost`) |
-| **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône perso, aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` |
+| **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône (par défaut), aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` : 26 fichiers, 24 avec `icon: null` |
 | **Outil** | `bb-repair-tool`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
 | **Téléchargements** | l'outil (releases GitHub uniquement), et un fichier prêt à l'emploi pour la version 1.09 (Nexus Mods, seul fichier de sa page ; page bientôt publiée) |
 | **Fichiers du jeu distribués** | aucun sur GitHub ; seul le fichier prêt à l'emploi de Nexus Mods porte des fichiers modifiés, et aucun exécutable |
@@ -43,7 +43,9 @@ qui s'exécute à chaque chargement de carte) attend le marqueur, donne l'effet 
 main droite du jeu) et le halo, attend la fin du marqueur, puis recommence. Le patcher refuse un `common.emevd` dont
 l'évènement 0 peut se terminer avant la ligne ajoutée, ou qui contient déjà l'évènement.
 
-**L'icône.** Par défaut l'objet prend celle de la Carapace de fantasme vide. Avec un PNG (`icon`), l'outil le dessine,
+**L'icône.** Le fichier de réglages livré nomme `repair-powder.png`, l'icône de la Poudre de réparation de Dark Souls III :
+c'est le défaut. Avec `icon: null`, l'objet garde celle de la Carapace de fantasme vide, son modèle. Avec un PNG (`icon`),
+l'outil le dessine,
 en BC7 avec le tiling PS4, à deux endroits : l'image utilisée par le détail de l'objet et l'emplacement d'objet rapide
 (`menu/menu_knowledge_00184.tpf.dcx`, une icône du jeu qu'aucun objet n'utilise), et la case 184 de l'atlas de petites
 icônes `menu/common.tpf.dcx`, utilisée par les listes d'inventaire et de boutique. Il refuse de dessiner dans une case
@@ -135,10 +137,11 @@ est **un overlay commun à tous les mods** : l'outil y écrit fichier par fichie
 
 Le fichier `bb-repair-tool-<version>-ready-1.09.zip` est le seul fichier de la page Nexus Mods : l'analyse antivirus de
 Nexus a mis en quarantaine l'exécutable de l'outil pour un autre mod du même auteur, donc l'outil n'est que sur GitHub.
-L'archive contient un dossier, `RepairTool`, et aucun exécutable : `dvdroot_ps4/...` (24 fichiers du jeu :
-`param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour 22 langues),
+L'archive contient un dossier, `RepairTool`, et aucun exécutable : `dvdroot_ps4/...` (26 fichiers du jeu :
+`param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour 22 langues, et
+les 2 fichiers de menu `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx`),
 `repair-tool.json` (le manifeste de l'outil, sans chemin local) et un README. Il est construit depuis la version 1.09
-seule, avec les réglages par défaut (6 balles, icône par défaut), sur le poste du mainteneur par `release/ready.ps1`.
+seule, avec les réglages tels que livrés (6 balles, icône de la Poudre de réparation), sur le poste du mainteneur par `release/ready.ps1`.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`. L'outil
   reconnaît le manifeste : `install bbport` remplace ce dossier et `uninstall bbport` le retire.
@@ -146,11 +149,11 @@ seule, avec les réglages par défaut (6 balles, icône par défaut), sur le pos
   voisin du dossier du jeu (pour un jeu dans `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`), **et** copier
   `RepairTool\repair-tool.json` dans `<jeu>-mods\.repair-tool\` (créer ce dossier). Avec ce manifeste, l'outil
   traite les fichiers comme sa propre installation shadPS4 : `plan shadps4` la signale comme installée et à remplacer,
-  `install shadps4` la remplace, et `uninstall shadps4` retire ses 24 fichiers, le dossier `.repair-tool` et les
+  `install shadps4` la remplace, et `uninstall shadps4` retire ses 26 fichiers, le dossier `.repair-tool` et les
   dossiers laissés vides, sans toucher aux fichiers des autres mods. Vérifié sur un jeu de travail.
 
 Puis relancer le jeu. Il remplace les fichiers ci-dessus en entier : impossible de le combiner avec un autre mod qui
-remplace les mêmes (par exemple le fichier prêt à l'emploi d'Auto-refill from Storage, qui remplace `gameparam`).
+remplace les mêmes (par exemple le fichier prêt à l'emploi d'Auto-refill from Storage, qui remplace `gameparam`, ou un mod d'icônes de menu, puisqu'il remplace `menu/common.tpf.dcx`).
 Prendre alors l'outil : il cumule. Sous shadPS4, la copie écrase les mêmes fichiers d'un autre mod dans `-mods` : ils
 sont perdus, pas conservés. Avec d'autres mods, utiliser l'outil, qui construit par-dessus et les remet en place à la
 désinstallation. Sans l'outil, supprimer les fichiers copiés et `<jeu>-mods\.repair-tool`. Une seule cible par jeu :
@@ -213,8 +216,9 @@ s'applique.
 - **`bulletCost`** : Balles de vif-argent consommées par usage, un entier de 4 à 6 (6 par défaut). Toute autre valeur
   arrête la génération avec une erreur. Le coût figure aussi dans les textes de l'objet.
 - **`icon`** : une image PNG, chemin relatif au fichier de réglages ; `null` ou absent garde l'icône de la Carapace de
-  fantasme vide. L'image **n'est pas fournie** : le fichier livré nomme `repair-powder.png`, et l'outil prévient
-  qu'elle est absente et garde l'icône par défaut tant que tu n'as pas déposé la tienne à côté. L'image est cadrée et
+  fantasme vide. La release livre `config/repair-powder.png` (la Poudre de réparation de Dark Souls III) et le fichier
+  livré la nomme : remplace ce fichier ou pointe `icon` vers un autre PNG. Si le fichier que nomme `icon` est absent,
+  l'outil prévient et garde l'icône de la Carapace. L'image est cadrée et
   ajustée aux tailles d'icônes du jeu.
 - **Erreurs** : un JSON cassé, ou une valeur hors limites, arrêtent la génération ; les valeurs par défaut ne
   remplacent jamais en silence un fichier que tu as écrit.
@@ -301,11 +305,14 @@ Merci à la communauté du modding FromSoftware, dont les outils et la documenta
 Paramdex) cartographient ces formats. L'outil lit les définitions de params livrées avec le jeu lui-même (PARAMDEF) et
 ne dépend d'aucune bibliothèque de modding tierce.
 
+Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark Souls Wiki (Fandom) ; elle ne relève pas de la licence MIT. Source : <https://static.wikia.nocookie.net/darksouls/images/0/0e/Repair_Powder_%28DSIII%29.png>.
+
 ## Mentions légales
 
 Projet de fan non officiel, sans lien avec FromSoftware ni Sony Interactive Entertainment, ni approuvé par eux.
 Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et ses releases GitHub ne contiennent **aucun
-fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu. Seule la page Nexus Mods propose
+fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu ; ils contiennent en revanche une image d'un autre
+jeu de FromSoftware, l'icône de la Poudre de réparation (voir Remerciements). Seule la page Nexus Mods propose
 le mod déjà construit pour la version 1.09. Les fichiers générés (`out/`, `*.dcx`) contiennent des données de
 FromSoftware : ne pas les redistribuer.
 
