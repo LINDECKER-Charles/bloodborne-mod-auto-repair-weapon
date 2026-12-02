@@ -40,6 +40,7 @@ function New-ReleaseArchive {
     }
 
     $hash = (Get-FileHash -LiteralPath $Zip -Algorithm SHA256).Hash.ToLowerInvariant()
-    Set-Content -LiteralPath "$Zip.sha256" -Value "$hash  $(Split-Path -Leaf $Zip)" -Encoding Ascii
+    # LF, as sha256sum writes it: with Set-Content's CRLF, `sha256sum -c` looks for a file name ending in CR.
+    [System.IO.File]::WriteAllText("$Zip.sha256", "$hash  $(Split-Path -Leaf $Zip)`n", [System.Text.Encoding]::ASCII)
     $Zip
 }
