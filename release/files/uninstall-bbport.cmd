@@ -1,0 +1,13 @@
+@echo off
+rem Removes the mod from bbport's mods folder (only the RepairTool folder this tool created).
+rem Double-click: finds bbport by itself, near the game its launcher plays.
+rem Elsewhere? Drop your bbport folder (the one holding Bloodborne.exe) on this file, or set "bbportDir" in local.settings.json.
+setlocal
+if "%~1"=="" goto :configured
+"%~dp0bb-repair-tool.exe" uninstall bbport --bbport "%~1"
+goto :done
+:configured
+"%~dp0bb-repair-tool.exe" uninstall bbport
+:done
+echo.
+pause

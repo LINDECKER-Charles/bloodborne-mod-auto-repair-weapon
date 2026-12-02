@@ -1,6 +1,6 @@
 {
   // Balles de vif-argent consommées par usage de l'outil : 4, 5 ou 6.
-  // Après modification, relancer « bb-repair-tool install » puis le jeu.
+  // Après modification, relancer install-bbport.cmd (ou install-shadps4.cmd) puis le jeu.
   "bulletCost": 6,
   // Icône de l'outil : une image PNG, chemin relatif à ce fichier. Absente ou null : l'icône de la Carapace de fantasme vide.
   // L'image n'est pas fournie avec l'outil : déposez-la à côté de ce fichier.

@@ -4,10 +4,13 @@ using RepairTool.Patching;
 namespace RepairTool.Layering;
 
 /// <summary>One folder holding a <c>dvdroot_ps4</c>: the game, its update, or an overlay (bbport layer, mod).</summary>
-internal sealed record Layer(string Name, string Root)
+/// <param name="Hidden">Game paths this layer does not provide, though its folder has them (this tool's own files).</param>
+internal sealed record Layer(string Name, string Root, IReadOnlySet<string>? Hidden = null)
 {
     public string File(string gamePath) =>
         Path.Combine(Root, GamePaths.DataFolder, gamePath.Replace('/', Path.DirectorySeparatorChar));
+
+    public bool Holds(string gamePath) => Hidden?.Contains(gamePath) != true && System.IO.File.Exists(File(gamePath));
 }
 
 /// <summary>Game files read through a stack of layers, bottom first: the last layer holding a file wins, as in bbport.</summary>
@@ -47,5 +50,5 @@ internal sealed class LayeredFiles : IBaseFiles
         File.ReadAllBytes(Source(gamePath)?.File(gamePath) ?? throw new FileNotFoundException($"{gamePath} is in no layer."));
 
     /// <summary>The layer the game loads <paramref name="gamePath"/> from, if any.</summary>
-    public Layer? Source(string gamePath) => _layers.LastOrDefault(l => File.Exists(l.File(gamePath)));
+    public Layer? Source(string gamePath) => _layers.LastOrDefault(l => l.Holds(gamePath));
 }

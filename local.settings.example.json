@@ -1,0 +1,13 @@
+{
+  // Facultatif : à copier en local.settings.json (non versionné), à côté de bb-repair-tool.exe, quand la détection ne
+  // trouve pas un dossier, ou en trouve plusieurs. Chaque valeur peut aussi être passée en ligne de commande.
+  // bbport : dossier du jeu dumpé à lire (contient dvdroot_ps4), ex. "D:\Jeux\Bloodborne\CUSA03173".
+  // Absent : le jeu du launcher bbport, sinon <bbport>\rom.
+  "gameDir": null,
+  // Dossier de bbport (contient Bloodborne.exe et mods\), ex. "D:\Jeux\bbport". Absent : cherché près du jeu de son
+  // launcher, puis au-dessus de l'outil.
+  "bbportDir": null,
+  // shadPS4 : dossier du jeu qu'il lance (contient eboot.bin), ex. "D:\Jeux\shadPS4\CUSA03173". Absent : cherché dans
+  // les dossiers de jeux de shadPS4, jamais déduit de gameDir (bbport charge aussi <jeu>-mods).
+  "shadps4GameDir": null
+}
