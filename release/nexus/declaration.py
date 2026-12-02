@@ -3,10 +3,11 @@
 `modId` and each `fileId` are the numeric identifiers the file's *Advanced* tab shows: `modId` is not the number in the
 page address. Until the mod page is created, `page` and `modId` are both `null`, and so is every `fileId`: everything
 else is checked, nothing is published. `ready` is the page's main file: the mod already built for the game's last
-patch, the only form Nexus takes (it refuses the tool's executable). It is built and published from the maintainer's
-machine, which has the game; CI has no game files. A file whose first version has not been uploaded by hand yet has no
-`fileId` (`null`): it is checked, never published. The templates only know `{version}`. Each `description` names,
-relative to the repository, the text of the file's manual upload, so that both never drift apart."""
+patch, the only form Nexus takes (it refuses the tool's executable). It is built on the maintainer's machine, which has
+the game (CI has no game files), added to the GitHub release, and sent from there by the workflow `nexus.yml`. A file
+whose first version has not been uploaded by hand yet has no `fileId` (`null`): it is checked, never published. The
+templates only know `{version}`. Each `description` names, relative to the repository, the text of the file's manual
+upload, so that both never drift apart."""
 
 import json
 import re
