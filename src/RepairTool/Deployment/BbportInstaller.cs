@@ -1,4 +1,3 @@
-using System.Reflection;
 using Bloodborne.Formats;
 using RepairTool.Imaging;
 using RepairTool.Layering;
@@ -20,6 +19,7 @@ internal static class BbportInstaller
     public static InstallResult Install(Bbport bbport, ToolConfig config, RgbaImage? icon)
     {
         ArgumentNullException.ThrowIfNull(bbport);
+        EnsureNotInOverlay(bbport);
         var target = Path.Combine(bbport.ModsFolder, FolderName);
         var shipped = Write(target, bbport.BaseFiles(FolderName), config, icon);
         var missing = bbport.MissingLayers(FolderName).Select(n => $"« {n} » était chargé au dernier lancement mais son dossier n'existe plus : ignoré.");
@@ -55,6 +55,22 @@ internal static class BbportInstaller
         return target;
     }
 
+    /// <summary>
+    /// bbport loads the game's <c>-mods</c> overlay under its mods: a shadPS4 install of this tool there is already active
+    /// in bbport, and building again on top of it would add the tool twice.
+    /// </summary>
+    /// <exception cref="ModException">The overlay holds this tool's install.</exception>
+    public static void EnsureNotInOverlay(Bbport bbport)
+    {
+        ArgumentNullException.ThrowIfNull(bbport);
+        if (Shadps4Installer.IsInstalled(bbport.Game.ModsRoot))
+        {
+            throw new ModException(
+                $"Le mod est installé pour shadPS4 dans {bbport.Game.ModsRoot}, que bbport charge aussi : il y est déjà actif. " +
+                $"Pour l'installer dans les mods de bbport, retire-le d'abord de là (uninstall shadps4 --game \"{bbport.Game.Root}\").");
+        }
+    }
+
     /// <summary>Builds the mod on <paramref name="files"/> and puts it, with its manifest, in place of <paramref name="target"/>.</summary>
     /// <returns>The game paths of the mod's files.</returns>
     private static IReadOnlyCollection<string> Write(string target, LayeredFiles files, ToolConfig config, RgbaImage? icon)
@@ -65,12 +81,7 @@ internal static class BbportInstaller
         }
 
         var mod = ModPatcher.Build(files, config, icon);
-        var manifest = new ModManifest(ModManifest.ToolName, Version(), DateTimeOffset.Now,
-        [
-            .. mod.OrderBy(f => f.Key, StringComparer.Ordinal).Select(f => files.Source(f.Key) is { } layer
-                ? new ManifestFile(f.Key, ModManifest.Hash(f.Value), layer.Name, ModManifest.Hash(files.Read(f.Key)))
-                : new ManifestFile(f.Key, ModManifest.Hash(f.Value), null, null)),
-        ]);
+        var manifest = ModManifest.Describe(mod, files);
 
         var staging = target + ".installing";
         if (Directory.Exists(staging))
@@ -112,7 +123,4 @@ internal static class BbportInstaller
             .Where(x => x.layer is not null && after.Contains(x.layer))
             .Select(x => $"{x.path} : « {x.layer} » est chargé après ce mod et le remplace. Place {FolderName} en dernier dans « Mods & patches ».")];
     }
-
-    private static string Version() =>
-        typeof(BbportInstaller).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "?";
 }

@@ -31,6 +31,9 @@ internal sealed partial class Bbport
     public static string LauncherSettingsPath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "bbport-launcher", "settings.json");
 
+    /// <summary>The game bbport's launcher plays, if it has one.</summary>
+    public static string? LauncherGameDir() => LauncherPaths(LauncherSettingsPath).GetValueOrDefault("game_dir");
+
     /// <param name="root">bbport's folder (Bloodborne.exe, scripts\mods.py).</param>
     /// <param name="gameDir">The game, by default the launcher's, else <c>&lt;bbport&gt;\rom</c>.</param>
     public static Bbport Open(string root, string? gameDir) => Open(root, gameDir, LauncherPaths(LauncherSettingsPath));
