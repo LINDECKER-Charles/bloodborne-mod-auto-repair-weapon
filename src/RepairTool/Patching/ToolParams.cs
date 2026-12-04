@@ -3,7 +3,7 @@ using Bloodborne.Formats;
 namespace RepairTool.Patching;
 
 /// <summary>
-/// The tool's rows in gameparam: the tool itself, its marker and halo, and its lines in the Bath Messengers' shop. Each is a
+/// The tool's rows in gameparam: the tool itself, its marker, repair and halo, and its lines in the Bath Messengers' shop. Each is a
 /// clone of a vanilla row with a few fields changed; every other row stays byte-identical.
 /// </summary>
 internal static class ToolParams
@@ -17,6 +17,11 @@ internal static class ToolParams
     private const int NoCategory = 0;
     private const float HaloSeconds = 2f;
     private const float MarkerSeconds = 1f;
+    private const int GrindstoneEffectType = 26;
+    private const int RightHandWeapon = 1;
+
+    /// <summary>Wear removed per use: 1330's value.</summary>
+    private const int RepairPoints = 150;
 
     /// <summary>The item icon fields: the tool's icon slot must be free in all of them.</summary>
     private static readonly (string Table, string Field)[] ItemIconFields =
@@ -42,7 +47,7 @@ internal static class ToolParams
         {
             ["EquipParamGoods.param"] = Clone(archive, defs, "EquipParamGoods.param", [(ModIds.Tool, ModIds.ToolTemplate, row => Tool(row, config, iconId))]),
             ["SpEffectParam.param"] = Clone(archive, defs, "SpEffectParam.param",
-                [(ModIds.Halo, ModIds.HaloTemplate, Halo), (ModIds.Marker, ModIds.MarkerTemplate, Marker)]),
+                [(ModIds.Halo, ModIds.HaloTemplate, Halo), (ModIds.Marker, ModIds.MarkerTemplate, Marker), (ModIds.Repair, ModIds.RepairTemplate, Repair)]),
             ["ShopLineupParam.param"] = Clone(archive, defs, "ShopLineupParam.param",
                 [.. ModIds.ShopLineups.Select(l => (l + ModIds.ShopRowOffset, l + ModIds.ShopTemplateOffset, (Action<ParamRow>)ShopLine))]),
         };
@@ -87,6 +92,17 @@ internal static class ToolParams
         row.SetInteger("magicAttackPower", 0);
         row.SetInteger("bAdjustMagicAblity", 0);
         row.SetInteger("bAdjustFaithAblity", 0);
+    }
+
+    /// <summary>
+    /// The template's target (effect type and weapon restriction), with 1330's amount: the tool repairs as much as
+    /// before, on the held weapon only.
+    /// </summary>
+    private static void Repair(ParamRow row)
+    {
+        Expect(row, "stateInfo", GrindstoneEffectType);
+        Expect(row, "wepParamChange", RightHandWeapon);
+        row.SetInteger("insideDurability", -RepairPoints);
     }
 
     private static void ShopLine(ParamRow row)

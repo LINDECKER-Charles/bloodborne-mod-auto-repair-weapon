@@ -16,12 +16,12 @@ internal static class ToolTexts
         {
             [ItemTextIds.GoodsNames] = One(ModIds.Tool, fr ? "Poudre de réparation" : "Repair Powder"),
             [ItemTextIds.GoodsInfo] = One(ModIds.Tool, fr
-                ? $"Répare les armes de main droite. Consomme {bullets} balles de vif-argent."
-                : $"Repairs right-hand weapons. Consumes {bullets} Quicksilver Bullets."),
+                ? $"Répare l'arme en main. Consomme {bullets} balles de vif-argent."
+                : $"Repairs the weapon in hand. Consumes {bullets} Quicksilver Bullets."),
             [ItemTextIds.GoodsCaptions] = One(ModIds.Tool, fr
-                ? "Outil de chasseur qui répare les deux armes de main droite.\n\n" +
+                ? "Outil de chasseur qui répare l'arme de main droite tenue en main.\n\n" +
                   $"Fonctionne avec toute arme. Chaque usage consomme {bullets} balles de vif-argent, et remplace l'effet d'un papier sur l'arme."
-                : "Hunter tool that repairs both right-hand weapons.\n\n" +
+                : "Hunter tool that repairs the right-hand weapon in hand.\n\n" +
                   $"Works with any weapon. Each use consumes {bullets} Quicksilver Bullets, and replaces a paper's effect on the weapon."),
         };
     }

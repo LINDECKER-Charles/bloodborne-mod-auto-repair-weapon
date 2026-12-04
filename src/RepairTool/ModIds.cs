@@ -30,8 +30,14 @@ internal static class ModIds
     /// <summary>Halo n°5 (stateInfo 64), the user's pick.</summary>
     public const int HaloTemplate = 1080;
 
-    /// <summary>Repairs both melee weapons (vanilla).</summary>
-    public const int Repair = 1330;
+    /// <summary>The repair the event gives: <see cref="RepairTemplate"/>, the held right-hand weapon only.</summary>
+    public const int Repair = 7210092;
+
+    /// <summary>
+    /// « Weapon Repair » (vanilla, unused): effect type 26, Demon's Souls' grindstone, which repairs the right-hand
+    /// weapon; 1330 (« Weapon and Armor Repair ») repairs both right-hand weapons.
+    /// </summary>
+    public const int RepairTemplate = 3969;
 
     /// <summary>
     /// The Bath Messengers' lineups (t210691): the script opens one of these five 10000-row ranges, picked by the game's

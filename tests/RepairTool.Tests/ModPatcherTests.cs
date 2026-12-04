@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using Bloodborne.Formats;
 using Bloodborne.Tests;
 using RepairTool.Imaging;
@@ -26,6 +27,8 @@ public class ModPatcherTests
         var halo = effects.Find(ModIds.Halo)!;
         Assert.Equal((10000L, 0L), (halo.GetInteger("spCategory"), halo.GetInteger("magicAttackPower")));
         Assert.Equal(0L, effects.Find(ModIds.Marker)!.GetInteger("spCategory"));
+        var repair = effects.Find(ModIds.Repair)!;
+        Assert.Equal((26L, 1L, -150L, 0L), (repair.GetInteger("stateInfo"), repair.GetInteger("wepParamChange"), repair.GetInteger("insideDurability"), repair.GetInteger("spCategory")));
         var shop = gameParam.Open("ShopLineupParam.param", defs);
         Assert.All(ModIds.ShopLineups, lineup =>
         {
@@ -34,7 +37,7 @@ public class ModPatcherTests
         });
 
         var events = Emevd.Read(Dcx.Decompress(mod[GamePaths.CommonEvents]).Body);
-        Assert.NotNull(events.Find(ModIds.RepairEvent));
+        Assert.Contains(events.Find(ModIds.RepairEvent)!.Instructions, i => i.Is(2004, 8) && BinaryPrimitives.ReadInt32LittleEndian(i.Arguments.Span[4..]) == ModIds.Repair);
         Assert.True(events.Find(0)!.Instructions[^1].Is(2000, 0));
 
         Assert.Equal("Poudre de réparation", ReadText(mod[GamePaths.ItemTexts("frafr")], ItemTextIds.GoodsNames, ModIds.Tool));
