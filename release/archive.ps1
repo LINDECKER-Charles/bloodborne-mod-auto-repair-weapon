@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     New-ReleaseArchive: zips a staged folder, once it holds exactly the expected files, and writes its SHA-256 next to
     the zip. Get-ToolArchiveName and Get-ReadyArchiveName: the names of the assets of a GitHub release, the tool (built
