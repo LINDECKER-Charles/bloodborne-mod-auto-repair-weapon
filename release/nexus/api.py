@@ -1,4 +1,4 @@
-"""The only Nexus Mods API v3 calls that adding a version needs."""
+"""The only Nexus Mods API v3 calls that adding a version, or creating a file once, needs."""
 
 import re
 from xml.sax.saxutils import escape
@@ -76,6 +76,17 @@ class NexusApi:
 
     def create_version(self, file_id, request):
         return data_of(self._session.call("POST", f"/mod-files/{nexus_id(file_id)}/versions", request), dict)
+
+    def mod_files(self, mod_id):
+        data = data_of(self._session.call("GET", f"/mods/{nexus_id(mod_id)}/files"), dict)
+        files = data.get("mod_files")
+        if not isinstance(files, list) or not all(isinstance(f, dict) for f in files):
+            raise ValueError("Nexus Mods a rendu une liste de fichiers illisible.")
+        return files
+
+    def create_file(self, request):
+        """The file created, as the API returns it: its identifiers are checked by whoever uses them, once reported."""
+        return data_of(self._session.call("POST", "/mod-files", request), dict)
 
     def add_changelog(self, mod_id, version, changelog):
         self._session.call("POST", f"/mods/{nexus_id(mod_id)}/changelogs",

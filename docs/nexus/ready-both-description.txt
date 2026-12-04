@@ -1,0 +1,1 @@
+Same mod, but one use repairs both right-hand weapons (as in 1.0.1). Patch 1.09, 6 bullets, Repair Powder icon. Install it instead of the main file, never both: bbport, extract into its mods folder; shadPS4, see README.

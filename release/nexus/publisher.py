@@ -1,9 +1,10 @@
 """Adds the archive of a release to the declared Nexus file, once per version.
 
 A version the file already carries is never sent again: a rerun, a later push or a version uploaded by hand leaves
-Nexus as it is. The changelog is likewise only added to a version that has none yet, as the API only appends. The
-version sent archives the previous one and becomes the version of the mod; installation through mod managers follows
-the choice of the latest version uploaded. A quarantine by the antivirus scan is reported without failing: only the
+Nexus as it is. The changelog, one per version of the mod, is likewise only added to a version that has none yet, as the
+API only appends: the second file of a version finds it there. The version sent archives the previous one of its file;
+only the main file's sets the version of the mod. Installation through mod managers follows the choice of the latest
+version uploaded. A quarantine by the antivirus scan is reported without failing: only the
 support of Nexus lifts it."""
 
 import time
@@ -13,11 +14,10 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .changelog import changelog_since
-from .declaration import NexusDeclaration
+from .declaration import MAIN_CATEGORY, NexusDeclaration
 from .upload import upload_archive
 from .versions import version_key
 
-MAIN_CATEGORY = "main"
 SCAN_REPORTS = {
     "cleared": "Analyse antivirus de Nexus Mods : version {version} validée.",
     "pending": "::notice::Analyse antivirus de Nexus Mods en cours pour la version {version}.",
@@ -47,9 +47,7 @@ def publish(api, plan, report, wait=time.sleep):
     else:
         report(f"::notice::La version {version} est déjà sur Nexus Mods : rien à envoyer.")
     publish_changelog(api, plan, previous_version(versions, version), report)
-    report(SCAN_REPORTS.get(published.get("security_scan_status"),
-                            "::notice::État de l'analyse antivirus de la version {version} inconnu.")
-           .format(version=version))
+    report_scan(published, version, report)
 
 
 def find_version(versions, version):
@@ -79,17 +77,26 @@ def previous_version(versions, version):
 def version_request(plan, versions, upload):
     declaration, version = plan.declaration, plan.version
     request = {"upload_id": upload, "name": declaration.display_name_of(version),
-               "description": declaration.description, "version": version, "file_category": MAIN_CATEGORY,
-               "archive_existing_file": True, "update_mod_version": True}
+               "description": declaration.description, "version": version, "file_category": declaration.category,
+               "archive_existing_file": True, "update_mod_version": declaration.category == MAIN_CATEGORY}
+    return request | mod_manager_download(versions)
+
+
+def mod_manager_download(versions):
+    """The mod-manager download of the latest version, when Nexus states it."""
     latest = latest_version(versions)
     if latest is not None and isinstance(latest.get("supports_mod_managers"), bool):
-        request["allow_mod_manager_download"] = latest["supports_mod_managers"]
-    return request
+        return {"allow_mod_manager_download": latest["supports_mod_managers"]}
+    return {}
 
 
 def confirmed_version(api, plan):
+    return confirmed_in(api.versions(plan.declaration.file_id), plan)
+
+
+def confirmed_in(versions, plan):
     """The created version, read again: it must carry exactly the archive sent."""
-    created = find_version(api.versions(plan.declaration.file_id), plan.version)
+    created = find_version(versions, plan.version)
     if created is None:
         raise ValueError(f"Nexus Mods ne liste pas la version {plan.version} créée.")
     if created.get("size_in_bytes") != plan.archive.stat().st_size:
@@ -105,3 +112,9 @@ def publish_changelog(api, plan, previous, report):
     changelog = changelog_since(plan.changes, previous, version)
     api.add_changelog(declaration.mod_id, version, changelog)
     report(f"Nouveautés de la {version} ajoutées sur Nexus Mods ({len(changelog.splitlines())} ligne(s)).")
+
+
+def report_scan(published, version, report):
+    report(SCAN_REPORTS.get(published.get("security_scan_status"),
+                            "::notice::État de l'analyse antivirus de la version {version} inconnu.")
+           .format(version=version))

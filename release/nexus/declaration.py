@@ -2,23 +2,28 @@
 
 `modId` and each `fileId` are the numeric identifiers the file's *Advanced* tab shows: `modId` is not the number in the
 page address. Until the mod page is created, `page` and `modId` are both `null`, and so is every `fileId`: everything
-else is checked, nothing is published. `ready` is the page's main file: the mod already built for the game's last
-patch, the only form Nexus takes (it refuses the tool's executable). It is built on the maintainer's machine, which has
-the game (CI has no game files), added to the GitHub release, and sent from there by the workflow `nexus.yml`. A file
-whose first version has not been uploaded by hand yet has no `fileId` (`null`): it is checked, never published. The
-templates only know `{version}`. Each `description` names, relative to the repository, the text of the file's manual
-upload, so that both never drift apart."""
+else is checked, nothing is published. `ready` is the page's only `main` file: the mod already built for the game's last
+patch, the only form Nexus takes (it refuses the tool's executable); the other files are `optional` or
+`miscellaneous`. Every archive is built on the maintainer's machine, which has the game (CI has no game files), added
+to the GitHub release, and sent from there by the workflow `nexus.yml`. A file that does not exist on Nexus yet has no
+`fileId` (`null`): it is checked, never published, until the `create` command makes it once and its identifier is
+reported here. The templates only know `{version}`. Each `description` names, relative to the repository, the text of
+the file on Nexus, so that both never drift apart."""
 
 import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .versions import VERSION_TEXT
+
 ROOT = Path(__file__).resolve().parents[2]
 DECLARATION = ROOT / "release/nexus.json"
 MAIN = "ready"
+MAIN_CATEGORY = "main"
+CATEGORIES = frozenset({MAIN_CATEGORY, "optional", "miscellaneous"})
 FIELDS = frozenset({"page", "modId", "files"})
-FILE_FIELDS = frozenset({"fileId", "displayName", "archiveName", "description"})
+FILE_FIELDS = frozenset({"fileId", "category", "displayName", "archiveName", "description"})
 FILE_KEY = re.compile(r"[a-z][a-z0-9-]*")
 NEXUS_ID = re.compile(r"[1-9][0-9]{0,19}")
 PAGE = re.compile(r"https://www\.nexusmods\.com/[a-z0-9]+/mods/[1-9][0-9]*")
@@ -28,6 +33,7 @@ ARCHIVE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*\.zip")
 MAX_DESCRIPTION_LENGTH = 255
 MAX_DISPLAY_NAME_LENGTH = 50
 DISPLAY_NAME = re.compile(r"[A-Za-z0-9 _'().-]+")
+VERSION_FIELD = "{version}"
 # A version of the usual shape, to try the templates as soon as they are read.
 SAMPLE_VERSION = "1.0.0"
 
@@ -37,6 +43,7 @@ class NexusDeclaration:
     page: str | None
     mod_id: str | None
     file_id: str | None
+    category: str
     display_name: str
     archive_name: str
     description: str
@@ -46,6 +53,12 @@ class NexusDeclaration:
         if not DISPLAY_NAME.fullmatch(name):
             raise ValueError(f"Nom de fichier Nexus refusé : {name} (lettres, chiffres, espaces et _ ' ( ) . -).")
         return name
+
+    def display_name_pattern(self):
+        """The name the template gives to any version Nexus accepts, one uploaded by hand included."""
+        parts = re.split(f"({re.escape(VERSION_FIELD)})", self.display_name)
+        return re.compile("".join(f"(?:{VERSION_TEXT.pattern})" if part == VERSION_FIELD else re.escape(part)
+                                  for part in parts))
 
     def archive_name_of(self, version):
         name = self.archive_name.format(version=version)
@@ -62,6 +75,17 @@ def bounded(text, limit, label):
 
 def read_declaration(file=MAIN, path=DECLARATION, root=ROOT):
     """The declaration of `file`, once every declared file is valid: a broken one fails whichever is asked."""
+    return declared_file(read_declarations(path, root), file)
+
+
+def declared_file(declarations, file):
+    if file not in declarations:
+        raise ValueError(f"Fichier Nexus inconnu : {file} (déclarés : {', '.join(sorted(declarations))}).")
+    return declarations[file]
+
+
+def read_declarations(path=DECLARATION, root=ROOT):
+    """Every declared file by key, in the order of the declaration, once all of them are valid."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict) or set(data) != FIELDS:
         raise ValueError(f"La fiche Nexus déclare exactement : {', '.join(sorted(FIELDS))}.")
@@ -75,9 +99,9 @@ def read_declaration(file=MAIN, path=DECLARATION, root=ROOT):
     declarations = {key: file_declaration(page, mod_id, key, entry, Path(root))
                     for key, entry in files.items()}
     distinct(declarations)
-    if file not in declarations:
-        raise ValueError(f"Fichier Nexus inconnu : {file} (déclarés : {', '.join(sorted(declarations))}).")
-    return declarations[file]
+    if [key for key, declaration in declarations.items() if declaration.category == MAIN_CATEGORY] != [MAIN]:
+        raise ValueError(f"Le fichier « {MAIN} », et lui seul, est de catégorie {MAIN_CATEGORY}.")
+    return declarations
 
 
 def file_declaration(page, mod_id, key, entry, root):
@@ -85,10 +109,13 @@ def file_declaration(page, mod_id, key, entry, root):
         raise ValueError(f"Le fichier Nexus « {key} » déclare exactement : {', '.join(sorted(FILE_FIELDS))}.")
     if (entry["fileId"] is not None and not isinstance(entry["fileId"], str)) \
             or not all(isinstance(entry[field], str) for field in FILE_FIELDS - {"fileId"}):
-        raise ValueError(f"Le fichier Nexus « {key} » ne porte que des textes (fileId : null avant son premier envoi).")
+        raise ValueError(f"Le fichier Nexus « {key} » ne porte que des textes (fileId : null avant sa création).")
+    if entry["category"] not in CATEGORIES:
+        raise ValueError(f"La catégorie du fichier Nexus « {key} » est l'une de : {', '.join(sorted(CATEGORIES))}.")
     text = bounded(description_file(root, entry["description"]).read_text(encoding="utf-8").strip(),
                    MAX_DESCRIPTION_LENGTH, "La description")
-    return validated(NexusDeclaration(page, mod_id, entry["fileId"], entry["displayName"], entry["archiveName"], text))
+    return validated(NexusDeclaration(page, mod_id, entry["fileId"], entry["category"], entry["displayName"],
+                                      entry["archiveName"], text))
 
 
 def description_file(root, relative):
