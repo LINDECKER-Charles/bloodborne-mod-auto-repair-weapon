@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
     New-ReleaseArchive: zips a staged folder, once it holds exactly the expected files, and writes its SHA-256 next to
-    the zip. Get-ToolArchiveName and Get-ReadyArchiveName: the names of the two assets of a GitHub release, the tool
-    (built by CI) and the mod ready to use (built by ready.ps1, also the "ready" file of release/nexus.json).
-    Dot-sourced by package.ps1, ready.ps1 and notes.ps1.
+    the zip. Get-ToolArchiveName and Get-ReadyArchiveName: the names of the assets of a GitHub release, the tool (built
+    by CI) and each mod ready to use (built by ready.ps1, each a file of release/nexus.json). Get-ReadyVariants: the
+    ready-to-use archives, main one first. Dot-sourced by package.ps1, ready.ps1 and notes.ps1.
 #>
 
 function Get-ToolArchiveName {
@@ -11,10 +11,33 @@ function Get-ToolArchiveName {
     "bb-repair-tool-$Version-win-x64.zip"
 }
 
+<#
+    One ready-to-use archive per file of release/nexus.json, built with its "repair" setting (config/repair-tool.json),
+    with what one use repairs, in English and French, for its README and the release notes.
+#>
+function Get-ReadyVariants {
+    $variants = @(
+        [pscustomobject]@{
+            File = 'ready'; Repair = 'held'
+            RepairsEn = 'the right-hand weapon in your hand'; RepairsFr = "l'arme de main droite tenue en main"
+        }
+        [pscustomobject]@{
+            File = 'ready-both'; Repair = 'both'
+            RepairsEn = 'both your right-hand weapons'; RepairsFr = 'les deux armes de main droite'
+        }
+    )
+    $declared = @((Get-Content -LiteralPath (Join-Path $PSScriptRoot 'nexus.json') -Raw | ConvertFrom-Json).files.PSObject.Properties.Name)
+    if (Compare-Object $declared @($variants.File)) {
+        throw "release/nexus.json déclare $($declared -join ', ') : une variante prête à l'emploi par fichier est attendue."
+    }
+    $variants
+}
+
 function Get-ReadyArchiveName {
-    param([Parameter(Mandatory)] [string] $Version)
-    $declaration = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'nexus.json') -Raw | ConvertFrom-Json
-    $declaration.files.ready.archiveName.Replace('{version}', $Version)
+    param([Parameter(Mandatory)] [string] $Version, [string] $File = 'ready')
+    $entry = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'nexus.json') -Raw | ConvertFrom-Json).files.PSObject.Properties[$File]
+    if (-not $entry) { throw "release/nexus.json ne déclare pas le fichier $File." }
+    $entry.Value.archiveName.Replace('{version}', $Version)
 }
 
 function New-ReleaseArchive {

@@ -4,7 +4,7 @@ https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon
 === ENGLISH ===
 
 Repair Powder: a hunter tool sold by the Bath Messengers in the Hunter's Dream (3000 echoes), always available. One use
-repairs both your right-hand weapons, with a 2-second halo on the weapon, for 6 Quicksilver Bullets. Any weapon,
+repairs {REPAIRS_EN}, with a 2-second halo on the weapon, for 6 Quicksilver Bullets. Any weapon,
 elemental gems included.
 
 This is the mod already built, for Bloodborne PS4 CUSA03173 at patch 1.09, with the default settings (6 bullets,
@@ -14,6 +14,12 @@ menu\menu_knowledge_00184.tpf.dcx and menu\common.tpf.dcx (26 files in all).
 
 Confirmed in game on bbport. shadPS4 uses the same game files but has not been tested in game yet: please report what
 you see.
+
+TWO VERSIONS
+  Main version, one use repairs the weapon in your hand:   {MAIN_ARCHIVE}
+  Alternative, one use repairs both right-hand weapons:    {BOTH_ARCHIVE}
+  This archive: {THIS_ARCHIVE}
+  Install only one: both go to the same folder, and the second replaces the first.
 
 INSTALL
   bbport  : extract this archive into bbport's mods folder, so that you get mods\RepairTool\dvdroot_ps4.
@@ -37,7 +43,8 @@ COMPATIBILITY
   Auto-refill from Storage, which replaces gameparam, or a menu/UI icon mod, which replaces menu\common.tpf.dcx), the
   last one loaded wins and the other's changes are lost. Under
   shadPS4, the copy overwrites the other mod's same files in "-mods".
-  To choose your own bullet cost or icon, play another version of the game, or keep other mods, use the tool instead
+  To choose your own bullet cost, icon or repaired weapons, play another version of the game, or keep other mods, use
+  the tool instead
   (bb-repair-tool, Windows, from GitHub: https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest):
   it builds the mod on top of what the game loads (bbport or shadPS4), keeping the other mods' files, and can replace
   or remove this one under bbport and shadPS4.
@@ -49,7 +56,7 @@ not covered by the MIT license.
 === FRANÇAIS ===
 
 Poudre de réparation : un outil de chasseur vendu par les Messagers du bain, dans le Rêve du chasseur (3000 échos),
-toujours disponible. Un usage répare les deux armes de main droite, avec un halo de 2 secondes sur l'arme, contre 6
+toujours disponible. Un usage répare {REPAIRS_FR}, avec un halo de 2 secondes sur l'arme, contre 6
 Balles de vif-argent. Toute arme, gemmes élémentaires comprises.
 
 C'est le mod déjà construit, pour Bloodborne PS4 CUSA03173 en version 1.09, avec les réglages par défaut (6 balles,
@@ -59,6 +66,12 @@ fichiers d'icône menu\menu_knowledge_00184.tpf.dcx et menu\common.tpf.dcx (26 f
 
 Confirmé en jeu sous bbport. shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu : dis-nous
 ce que tu constates.
+
+DEUX VERSIONS
+  Version principale, un usage répare l'arme tenue en main :   {MAIN_ARCHIVE}
+  Variante, un usage répare les deux armes de main droite :    {BOTH_ARCHIVE}
+  Cette archive : {THIS_ARCHIVE}
+  N'en installe qu'une : les deux vont dans le même dossier, et la seconde remplace la première.
 
 INSTALLER
   bbport  : extrais cette archive dans le dossier mods de bbport, pour obtenir mods\RepairTool\dvdroot_ps4.
@@ -83,7 +96,8 @@ COMPATIBILITÉ
   d'Auto-refill from Storage, qui remplace gameparam, ou un mod d'icônes de menu, qui remplace menu\common.tpf.dcx), le
   dernier chargé gagne et les changements de l'autre sont
   perdus. Sous shadPS4, la copie écrase les mêmes fichiers de l'autre mod dans « -mods ».
-  Pour choisir ton coût en balles ou ton icône, jouer une autre version du jeu ou garder d'autres mods, prends
+  Pour choisir ton coût en balles, ton icône ou les armes réparées, jouer une autre version du jeu ou garder d'autres
+  mods, prends
   plutôt l'outil (bb-repair-tool, Windows, sur GitHub : https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) :
   il construit le mod par-dessus ce que le jeu charge (bbport ou shadPS4), en gardant les fichiers des autres mods, et
   peut remplacer ou retirer celui-ci sous bbport et shadPS4.
