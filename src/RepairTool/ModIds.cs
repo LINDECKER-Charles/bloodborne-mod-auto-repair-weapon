@@ -30,14 +30,22 @@ internal static class ModIds
     /// <summary>Halo n°5 (stateInfo 64), the user's pick.</summary>
     public const int HaloTemplate = 1080;
 
-    /// <summary>The repair the event gives: <see cref="RepairTemplate"/>, the held right-hand weapon only.</summary>
-    public const int Repair = 7210092;
+    /// <summary>Repairs the right-hand weapon in hand only (verified in game): a clone of <see cref="HeldWeaponRepairTemplate"/>.</summary>
+    public const int HeldWeaponRepair = 7210092;
 
-    /// <summary>
-    /// « Weapon Repair » (vanilla, unused): effect type 26, Demon's Souls' grindstone, which repairs the right-hand
-    /// weapon; 1330 (« Weapon and Armor Repair ») repairs both right-hand weapons.
-    /// </summary>
-    public const int RepairTemplate = 3969;
+    /// <summary>« Weapon Repair » (vanilla, unused): effect type 26, Demon's Souls' grindstone.</summary>
+    public const int HeldWeaponRepairTemplate = 3969;
+
+    /// <summary>« Weapon and Armor Repair » (vanilla, unused): repairs both right-hand weapons (verified in game).</summary>
+    public const int BothWeaponsRepair = 1330;
+
+    /// <summary>The effect the repair event gives.</summary>
+    public static int Repair(RepairScope scope) => scope switch
+    {
+        RepairScope.HeldWeapon => HeldWeaponRepair,
+        RepairScope.BothWeapons => BothWeaponsRepair,
+        _ => throw new ArgumentOutOfRangeException(nameof(scope), scope, null),
+    };
 
     /// <summary>
     /// The Bath Messengers' lineups (t210691): the script opens one of these five 10000-row ranges, picked by the game's

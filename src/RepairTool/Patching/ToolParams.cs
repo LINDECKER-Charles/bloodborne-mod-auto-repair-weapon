@@ -3,8 +3,8 @@ using Bloodborne.Formats;
 namespace RepairTool.Patching;
 
 /// <summary>
-/// The tool's rows in gameparam: the tool itself, its marker, repair and halo, and its lines in the Bath Messengers' shop. Each is a
-/// clone of a vanilla row with a few fields changed; every other row stays byte-identical.
+/// The tool's rows in gameparam: the tool itself, its marker and halo, the held weapon's repair, and its lines in the Bath
+/// Messengers' shop. Each is a clone of a vanilla row with a few fields changed; every other row stays byte-identical.
 /// </summary>
 internal static class ToolParams
 {
@@ -20,7 +20,7 @@ internal static class ToolParams
     private const int GrindstoneEffectType = 26;
     private const int RightHandWeapon = 1;
 
-    /// <summary>Wear removed per use: 1330's value.</summary>
+    /// <summary>Wear removed per use: the value of <see cref="ModIds.BothWeaponsRepair"/>.</summary>
     private const int RepairPoints = 150;
 
     /// <summary>The item icon fields: the tool's icon slot must be free in all of them.</summary>
@@ -46,13 +46,20 @@ internal static class ToolParams
         var tables = new Dictionary<string, byte[]>
         {
             ["EquipParamGoods.param"] = Clone(archive, defs, "EquipParamGoods.param", [(ModIds.Tool, ModIds.ToolTemplate, row => Tool(row, config, iconId))]),
-            ["SpEffectParam.param"] = Clone(archive, defs, "SpEffectParam.param",
-                [(ModIds.Halo, ModIds.HaloTemplate, Halo), (ModIds.Marker, ModIds.MarkerTemplate, Marker), (ModIds.Repair, ModIds.RepairTemplate, Repair)]),
+            ["SpEffectParam.param"] = Clone(archive, defs, "SpEffectParam.param", Effects(config.Repair)),
             ["ShopLineupParam.param"] = Clone(archive, defs, "ShopLineupParam.param",
                 [.. ModIds.ShopLineups.Select(l => (l + ModIds.ShopRowOffset, l + ModIds.ShopTemplateOffset, (Action<ParamRow>)ShopLine))]),
         };
         return archive.Write(tables);
     }
+
+    /// <summary>The halo and the marker; the held weapon's repair too, as the game only has the one for both weapons.</summary>
+    private static IReadOnlyList<(int Id, int Template, Action<ParamRow> Edit)> Effects(RepairScope scope) =>
+    [
+        (ModIds.Halo, ModIds.HaloTemplate, Halo),
+        (ModIds.Marker, ModIds.MarkerTemplate, Marker),
+        .. scope == RepairScope.HeldWeapon ? [(ModIds.HeldWeaponRepair, ModIds.HeldWeaponRepairTemplate, HeldWeaponRepair)] : Array.Empty<(int, int, Action<ParamRow>)>(),
+    ];
 
     /// <summary>
     /// The shell's paper animation and bullet cost, but its effect on the player instead of an enchantment, and without
@@ -95,10 +102,10 @@ internal static class ToolParams
     }
 
     /// <summary>
-    /// The template's target (effect type and weapon restriction), with 1330's amount: the tool repairs as much as
-    /// before, on the held weapon only.
+    /// The template's target (effect type and weapon restriction), with the amount of the repair of both weapons: the
+    /// held weapon is repaired as much.
     /// </summary>
-    private static void Repair(ParamRow row)
+    private static void HeldWeaponRepair(ParamRow row)
     {
         Expect(row, "stateInfo", GrindstoneEffectType);
         Expect(row, "wepParamChange", RightHandWeapon);

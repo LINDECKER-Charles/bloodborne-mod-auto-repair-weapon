@@ -29,7 +29,7 @@ internal static class ModPatcher
         var output = new Dictionary<string, byte[]>(StringComparer.Ordinal)
         {
             [GamePaths.GameParam] = ToolParams.Patch(files.Read(GamePaths.GameParam), defs, config, icon is null ? null : ModIds.Icon),
-            [GamePaths.CommonEvents] = PatchDcx(files.Read(GamePaths.CommonEvents), body => CommonEvents.Patch(body)),
+            [GamePaths.CommonEvents] = PatchDcx(files.Read(GamePaths.CommonEvents), body => CommonEvents.Patch(body, config.Repair)),
         };
 
         if (icon is not null)
