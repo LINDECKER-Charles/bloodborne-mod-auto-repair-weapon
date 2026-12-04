@@ -10,8 +10,9 @@ namespace RepairTool.Patching;
 internal static class CommonEvents
 {
     /// <param name="emevd">common.emevd, decompressed.</param>
+    /// <param name="scope">The weapons the repair given covers.</param>
     /// <exception cref="InvalidOperationException">The file already has the mod's event, or its event 0 can end early.</exception>
-    public static byte[] Patch(ReadOnlySpan<byte> emevd)
+    public static byte[] Patch(ReadOnlySpan<byte> emevd, RepairScope scope)
     {
         var file = Emevd.Read(emevd);
         if (file.Find(ModIds.RepairEvent) is not null)
@@ -29,7 +30,7 @@ internal static class CommonEvents
         file.Events.Add(new EmevdEvent(ModIds.RepairEvent, 0,
         [
             WaitPlayerEffect(ModIds.Marker, present: true),
-            GiveEffect(ModIds.Repair),
+            GiveEffect(ModIds.Repair(scope)),
             GiveEffect(ModIds.Halo),
             WaitPlayerEffect(ModIds.Marker, present: false),
             Restart,

@@ -4,9 +4,17 @@
   "files": {
     "ready": {
       "fileId": "8509605",
-      "displayName": "Repair Tool {version} (game 1.09)",
+      "category": "main",
+      "displayName": "Repair Tool {version} - held weapon (game 1.09)",
       "archiveName": "bb-repair-tool-{version}-ready-1.09.zip",
       "description": "docs/nexus/ready-description.txt"
+    },
+    "ready-both": {
+      "fileId": null,
+      "category": "optional",
+      "displayName": "Repair Tool {version} - both weapons (game 1.09)",
+      "archiveName": "bb-repair-tool-{version}-ready-both-1.09.zip",
+      "description": "docs/nexus/ready-both-description.txt"
     }
   }
 }

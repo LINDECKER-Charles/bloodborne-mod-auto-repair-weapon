@@ -4,6 +4,8 @@ import re
 
 # Semantic Versioning, without build metadata: the version also names the archive and the Nexus version.
 RELEASE_VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?")
+# Any version Nexus accepts, one typed by hand included.
+VERSION_TEXT = re.compile(r"[A-Za-z0-9.-]+")
 
 
 def release_version(text):

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from release.nexus.declaration import DECLARATION, ROOT, read_declaration
+from release.nexus.declaration import DECLARATION, ROOT, read_declaration, read_declarations
 
 
 def published(data):
@@ -40,13 +40,42 @@ class DeclarationTests(unittest.TestCase):
         data["files"][file].update(changes)
         return data
 
-    def test_the_shipped_declaration_names_the_archive_of_ready_ps1_and_nothing_else(self):
-        ready = read_declaration()
-        self.assertEqual(json.loads(DECLARATION.read_text(encoding="utf-8"))["files"].keys(), {"ready"})
+    def test_the_shipped_declaration_names_the_archives_of_ready_ps1_and_nothing_else(self):
+        declarations = read_declarations()
+        self.assertEqual(list(declarations), ["ready", "ready-both"])
+        ready, both = declarations["ready"], declarations["ready-both"]
+        self.assertEqual((ready.category, both.category), ("main", "optional"))
         self.assertEqual(ready.archive_name_of("1.2.0"), "bb-repair-tool-1.2.0-ready-1.09.zip")
-        self.assertEqual(ready.display_name_of("1.2.0"), "Repair Tool 1.2.0 (game 1.09)")
-        self.assertEqual(ready.description,
-                         (ROOT / "docs/nexus/ready-description.txt").read_text(encoding="utf-8").strip())
+        self.assertEqual(both.archive_name_of("1.2.0"), "bb-repair-tool-1.2.0-ready-both-1.09.zip")
+        self.assertEqual(ready.display_name_of("1.2.0"), "Repair Tool 1.2.0 - held weapon (game 1.09)")
+        self.assertEqual(both.display_name_of("1.2.0"), "Repair Tool 1.2.0 - both weapons (game 1.09)")
+        for key, declaration in declarations.items():
+            self.assertEqual(declaration, read_declaration(key))
+            self.assertEqual(declaration.description,
+                             (ROOT / f"docs/nexus/{key}-description.txt").read_text(encoding="utf-8").strip())
+
+    def test_each_file_has_a_nexus_category_and_ready_alone_is_the_main_one(self):
+        missing = self.changed()
+        del missing["files"]["ready"]["category"]
+        for data in (missing, self.changed(category="update"), self.changed(category=None),
+                     self.changed(category="optional"), self.changed("ready-both", category="main")):
+            with self.assertRaises(ValueError):
+                self.declare(data)
+        swapped = self.changed(category="optional")
+        swapped["files"]["ready-both"]["category"] = "main"
+        with self.assertRaises(ValueError):
+            self.declare(swapped, "ready-both")
+        self.assertEqual(self.declare(self.changed("ready-both", category="miscellaneous"), "ready-both").category,
+                         "miscellaneous")
+
+    def test_the_name_pattern_recognises_any_version_of_the_file_and_only_it(self):
+        pattern = self.declare(self.shipped, "ready-both").display_name_pattern()
+        for name in ("Repair Tool 1.0.1 - both weapons (game 1.09)", "Repair Tool 1.1 - both weapons (game 1.09)",
+                     "Repair Tool 2.0.0-beta.1 - both weapons (game 1.09)"):
+            self.assertIsNotNone(pattern.fullmatch(name), name)
+        for name in ("Repair Tool 1.0.1 - held weapon (game 1.09)", "Repair Tool 1.0.1 - both weapons (game 1x09)",
+                     "Repair Tool  - both weapons (game 1.09)", "Repair Tool 1.0.1 - both weapons (game 1.09) v2"):
+            self.assertIsNone(pattern.fullmatch(name), name)
 
     def test_refuses_what_nexus_would_refuse_once_the_archive_is_sent(self):
         description = self.folder / self.shipped["files"]["ready"]["description"]
@@ -82,7 +111,7 @@ class DeclarationTests(unittest.TestCase):
     def with_another_file(self, **changes):
         """The shipped declaration plus a second file, a copy of the main one with its own identifiers."""
         data = copy.deepcopy(self.shipped)
-        data["files"]["ready-next"] = {**data["files"]["ready"], "fileId": "33",
+        data["files"]["ready-next"] = {**data["files"]["ready"], "fileId": "33", "category": "optional",
                                        "archiveName": "bb-repair-tool-{version}-ready-next.zip", **changes}
         return data
 

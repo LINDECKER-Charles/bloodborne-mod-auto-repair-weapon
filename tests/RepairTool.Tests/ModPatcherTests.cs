@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using Bloodborne.Formats;
 using Bloodborne.Tests;
 using RepairTool.Imaging;
@@ -26,6 +27,8 @@ public class ModPatcherTests
         var halo = effects.Find(ModIds.Halo)!;
         Assert.Equal((10000L, 0L), (halo.GetInteger("spCategory"), halo.GetInteger("magicAttackPower")));
         Assert.Equal(0L, effects.Find(ModIds.Marker)!.GetInteger("spCategory"));
+        var repair = effects.Find(ModIds.HeldWeaponRepair)!;
+        Assert.Equal((26L, 1L, -150L, 0L), (repair.GetInteger("stateInfo"), repair.GetInteger("wepParamChange"), repair.GetInteger("insideDurability"), repair.GetInteger("spCategory")));
         var shop = gameParam.Open("ShopLineupParam.param", defs);
         Assert.All(ModIds.ShopLineups, lineup =>
         {
@@ -33,13 +36,35 @@ public class ModPatcherTests
             Assert.Equal((ModIds.Tool, ToolParams.ShopPrice, -1L), (line.GetInteger("equipId"), line.GetInteger("value"), line.GetInteger("qwcId")));
         });
 
-        var events = Emevd.Read(Dcx.Decompress(mod[GamePaths.CommonEvents]).Body);
-        Assert.NotNull(events.Find(ModIds.RepairEvent));
-        Assert.True(events.Find(0)!.Instructions[^1].Is(2000, 0));
+        Assert.Equal(ModIds.HeldWeaponRepair, GivenRepair(mod));
+        Assert.True(Emevd.Read(Dcx.Decompress(mod[GamePaths.CommonEvents]).Body).Find(0)!.Instructions[^1].Is(2000, 0));
 
         Assert.Equal("Poudre de réparation", ReadText(mod[GamePaths.ItemTexts("frafr")], ItemTextIds.GoodsNames, ModIds.Tool));
-        Assert.Contains("5 Quicksilver Bullets", ReadText(mod[GamePaths.ItemTexts("engus")], ItemTextIds.GoodsInfo, ModIds.Tool), StringComparison.Ordinal);
+        Assert.Equal("Repairs the weapon in hand. Consumes 5 Quicksilver Bullets.", ReadText(mod[GamePaths.ItemTexts("engus")], ItemTextIds.GoodsInfo, ModIds.Tool));
     }
+
+    [Fact]
+    public void The_both_weapons_variant_gives_the_game_s_repair_without_a_row_of_its_own()
+    {
+        var files = LayeredFiles.Game(TestGame.Require());
+
+        var mod = ModPatcher.Build(files, ToolConfig.Default with { Repair = RepairScope.BothWeapons });
+
+        var defs = ParamDefCatalog.Read(files.Read(GamePaths.ParamDefs));
+        var effects = GameParamArchive.Read(mod[GamePaths.GameParam]).Open("SpEffectParam.param", defs);
+        Assert.Null(effects.Find(ModIds.HeldWeaponRepair));
+        Assert.NotNull(effects.Find(ModIds.Halo));
+        Assert.Equal(ModIds.BothWeaponsRepair, GivenRepair(mod));
+        Assert.StartsWith("Outil de chasseur qui répare les deux armes de main droite.", ReadText(mod[GamePaths.ItemTexts("frafr")], ItemTextIds.GoodsCaptions, ModIds.Tool), StringComparison.Ordinal);
+        Assert.Equal("Repairs right-hand weapons. Consumes 6 Quicksilver Bullets.", ReadText(mod[GamePaths.ItemTexts("engus")], ItemTextIds.GoodsInfo, ModIds.Tool));
+    }
+
+    /// <summary>The effect the repair event gives (2004:8, player, effect).</summary>
+    private static int GivenRepair(IReadOnlyDictionary<string, byte[]> mod) =>
+        Emevd.Read(Dcx.Decompress(mod[GamePaths.CommonEvents]).Body).Find(ModIds.RepairEvent)!.Instructions
+            .Where(i => i.Is(2004, 8))
+            .Select(i => BinaryPrimitives.ReadInt32LittleEndian(i.Arguments.Span[4..]))
+            .First(effect => effect != ModIds.Halo);
 
     [Fact]
     public void An_icon_image_becomes_the_tool_s_picture_and_its_small_icon()

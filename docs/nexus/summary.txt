@@ -1,1 +1,1 @@
-Repair Powder: a hunter tool sold by the Bath Messengers. One use repairs both right-hand weapons for 4 to 6 Quicksilver Bullets. Ready to use for bbport (tested) and shadPS4 (not tested yet), patch 1.09. The tool that builds it on top of your other mods is on GitHub.
+Repair Powder: a hunter tool sold by the Bath Messengers. One use repairs the right-hand weapon in your hand for 4 to 6 Quicksilver Bullets (an optional file repairs both). Ready to use for bbport (tested) and shadPS4 (not tested yet), patch 1.09. The tool that builds it on top of your other mods is on GitHub.

@@ -21,8 +21,8 @@
 <p align="center"><img src="docs/images/banner.png" alt="Repair Tool — un outil de chasseur qui répare les armes contre des Balles de vif-argent" width="100%"></p>
 
 <p align="center">
-  Un outil de chasseur, la <b>Poudre de réparation</b>, vendue par les Messagers du bain : un usage répare les deux armes<br>
-  de main droite contre quelques Balles de vif-argent.<br>
+  Un outil de chasseur, la <b>Poudre de réparation</b>, vendue par les Messagers du bain : un usage répare l'arme de main droite<br>
+  tenue en main contre quelques Balles de vif-argent.<br>
   <b>Plus besoin de retourner à l'atelier avec une arme usée.</b>
 </p>
 
@@ -36,17 +36,19 @@
 
 <p align="center"><img src="docs/images/item.png" alt="La fiche de la Poudre de réparation : icône, nom et textes, et sa ligne dans la boutique des Messagers du bain" width="100%"></p>
 
-<p align="center"><img src="docs/images/how-it-works.png" alt="Acheter la Poudre de réparation aux Messagers du bain, l'utiliser, les deux armes de main droite sont réparées" width="100%"></p>
+<p align="center"><img src="docs/images/how-it-works.png" alt="Acheter la Poudre de réparation aux Messagers du bain, l'utiliser, l'arme tenue en main est réparée" width="100%"></p>
 
 La **Poudre de réparation** (**Repair Powder** dans le jeu en anglais) est en vente chez les Messagers du bain, dans le
 Rêve du chasseur, pour 3000 échos, dans leurs cinq assortiments : elle est toujours disponible. Équipée comme outil de
-chasseur, elle s'utilise comme un papier : un halo de 2 secondes apparaît sur l'arme, et **les deux armes de main
-droite sont réparées** — l'effet de réparation du jeu lui-même. Confirmé en jeu sous bbport : achat, réparation et
-icône. **shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu.** Ça ne marche pas chez toi ?
+chasseur, elle s'utilise comme un papier : un halo de 2 secondes apparaît sur l'arme, et **l'arme de main droite
+tenue en main est réparée**. Confirmé en jeu sous bbport : achat, réparation et icône. **shadPS4 utilise les mêmes fichiers du jeu mais n'a pas encore été testé en jeu.** Ça ne marche pas chez toi ?
 [Ouvre une issue](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/issues/new?template=bug_report.yml).
 
 - **Coût** : chaque usage consomme **4 à 6 Balles de vif-argent**, 6 par défaut. Se règle dans
   [`config/repair-tool.json`](config/repair-tool.json) (`bulletCost`).
+- **Arme réparée** : l'arme de main droite tenue en main, par défaut. Pour réparer plutôt **les deux armes de main
+  droite**, comme en 1.0.1, mettre `repair` à `"both"` dans le même fichier, ou prendre l'autre fichier prêt à
+  l'emploi (voir Installation).
 - **Toute arme**, gemmes élémentaires comprises : les limites d'usage des papiers sont retirées. Les armes à feu ne
   s'usent pas.
 - **Remplace l'effet d'un papier actif** sur l'arme, comme le ferait un autre papier.
@@ -63,10 +65,16 @@ façons :
 
 ### 1. Prêt à l'emploi, depuis GitHub ou Nexus Mods
 
-Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Poudre de réparation) :
-`bb-repair-tool-<version>-ready-1.09.zip` dans la
+Le mod déjà construit pour la version 1.09, avec les réglages par défaut (6 balles, icône de la Poudre de réparation),
+qui répare l'arme tenue en main : `bb-repair-tool-<version>-ready-1.09.zip` dans la
 [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), ou le même
 fichier sur [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858). C'est une simple archive, sans exécutable.
+
+**Variante : les deux armes de main droite.** `bb-repair-tool-<version>-ready-both-1.09.zip` est le même mod, mais un
+usage répare les deux armes de main droite, comme en 1.0.1. Il est dans la même release, et sur Nexus Mods comme
+fichier facultatif. N'installer **qu'un seul des deux fichiers** : ils s'extraient dans le même dossier (`mods\RepairTool`
+sous bbport) ou sur les mêmes fichiers de `<jeu>-mods` (shadPS4), donc le second remplace le premier. Les étapes
+ci-dessous sont les mêmes.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`, puis relancer
   le jeu : bbport active de lui-même le nouveau dossier.
@@ -89,7 +97,8 @@ a chargé à son dernier lancement.
 1. **Extraire** `bb-repair-tool-<version>-win-x64.zip` depuis la
    [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) où tu
    veux — **pas** dans le dossier `mods` de bbport.
-2. *(Facultatif)* Modifier `config\repair-tool.json` : le coût en balles, et ta propre icône.
+2. *(Facultatif)* Modifier `config\repair-tool.json` : le coût en balles, les armes réparées (`repair` : `"held"` ou
+   `"both"`), et ta propre icône.
 3. **Double-cliquer** le script de ta cible ; il affiche le dossier retenu avant d'installer. Introuvable, ou
    plusieurs candidats ? Glisser plutôt le dossier sur le script.
    - **bbport** : `install-bbport.cmd`. Il trouve bbport à côté du jeu que lance son launcher. Glisser ton dossier

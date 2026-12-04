@@ -1,7 +1,8 @@
 # Bloodborne — Repair tool
 
-Mod Bloodborne (PS4 1.09, bbport en ligne et shadPS4) : un outil de chasseur qui répare les armes de mêlée contre des
-balles de vif-argent (4 à 6, `config/repair-tool.json`). Généré par un patcher C# depuis les fichiers que le jeu charge :
+Mod Bloodborne (PS4 1.09, bbport en ligne et shadPS4) : un outil de chasseur qui répare l'arme de main droite tenue en
+main (`repair` : `held`, par défaut) ou les deux armes de main droite (`both`) contre des balles de vif-argent (4 à 6,
+`config/repair-tool.json`). Deux fichiers prêts à l'emploi par release, un par réglage `repair`. Généré par un patcher C# depuis les fichiers que le jeu charge :
 pour bbport, les couches de son dernier lancement (jeu, couches générées, autres mods) ; pour shadPS4, le jeu, sa mise
 à jour et les fichiers des autres mods de `<jeu>-mods`.
 

@@ -3,6 +3,21 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-04
+
+### Changed
+
+- One use of the Repair Powder now repairs only the right-hand weapon in your hand, not both right-hand weapons.
+  Confirmed in game on bbport. The item's description says so in every language.
+
+### Added
+
+- `repair` in `config/repair-tool.json`: `"held"` (default) repairs the weapon in hand, `"both"` repairs both
+  right-hand weapons, as in 1.0.1 (that variant builds the same files as the 1.0.1 ready-to-use file).
+- A second ready-to-use file for patch 1.09, `bb-repair-tool-<version>-ready-both-1.09.zip`, which repairs both
+  right-hand weapons; the main one, `bb-repair-tool-<version>-ready-1.09.zip`, repairs the weapon in hand. Both are on
+  the GitHub release and on Nexus Mods (the second as an optional file). Install only one.
+
 ## [1.0.1] - 2026-12-02
 
 ### Fixed

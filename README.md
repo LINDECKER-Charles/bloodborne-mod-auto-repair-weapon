@@ -21,7 +21,7 @@
 <p align="center"><img src="docs/images/banner.png" alt="Repair Tool — a hunter tool that repairs your weapons for Quicksilver Bullets" width="100%"></p>
 
 <p align="center">
-  A hunter tool, <b>Repair Powder</b>, sold by the Bath Messengers: one use repairs both of your right-hand weapons<br>
+  A hunter tool, <b>Repair Powder</b>, sold by the Bath Messengers: one use repairs the right-hand weapon in your hand<br>
   for a few Quicksilver Bullets.<br>
   <b>No more running back to the workshop with a worn weapon.</b>
 </p>
@@ -34,17 +34,19 @@
 
 <p align="center"><img src="docs/images/item.png" alt="The Repair Powder item card: icon, name and texts, and its line in the Bath Messengers' shop" width="100%"></p>
 
-<p align="center"><img src="docs/images/how-it-works.png" alt="Buy Repair Powder from the Bath Messengers, use it, both right-hand weapons are repaired" width="100%"></p>
+<p align="center"><img src="docs/images/how-it-works.png" alt="Buy Repair Powder from the Bath Messengers, use it, the weapon in your hand is repaired" width="100%"></p>
 
 **Repair Powder** (**Poudre de réparation** in the French game) goes on sale at the Bath Messengers in the Hunter's
 Dream, for 3000 Blood Echoes, in all five of their lineups: it is always available. Equip it as a hunter tool and use
-it like a paper: a 2-second halo shows on your weapon, and **both right-hand weapons are repaired** — the game's own
-repair effect. Confirmed in game on bbport: purchase, repair and icon. **shadPS4 uses the same game files but has not been tested in
+it like a paper: a 2-second halo shows on your weapon, and **the right-hand weapon in your hand is repaired**.
+Confirmed in game on bbport: purchase, repair and icon. **shadPS4 uses the same game files but has not been tested in
 game yet.** Didn't work for you?
 [Open an issue](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/issues/new?template=bug_report.yml).
 
 - **Cost**: each use consumes **4 to 6 Quicksilver Bullets**, 6 by default. Set it in
   [`config/repair-tool.json`](config/repair-tool.json) (`bulletCost`).
+- **Weapon repaired**: the right-hand weapon in your hand, by default. To repair **both right-hand weapons** instead, as
+  in 1.0.1, set `repair` to `"both"` in the same file, or take the alternative ready-to-use file (see Install).
 - **Any weapon**, elemental gems included: the papers' use limits are removed. Firearms do not wear out.
 - **Replaces the effect of an active paper** on the weapon, like another paper would.
 - **Icon**: Dark Souls III's Repair Powder, shipped with the tool (`config/repair-powder.png`). Use your own PNG image
@@ -59,10 +61,15 @@ also loads shadPS4's `<game>-mods` folder, so installing for both would add the 
 
 ### 1. Ready to use, from GitHub or Nexus Mods
 
-The mod already built for patch 1.09, with the default settings (6 bullets, the Repair Powder icon):
-`bb-repair-tool-<version>-ready-1.09.zip` from the
+The mod already built for patch 1.09, with the default settings (6 bullets, the Repair Powder icon), which repairs the
+weapon in your hand: `bb-repair-tool-<version>-ready-1.09.zip` from the
 [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), or the same
 file on [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858). It is a plain archive, no executable.
+
+**Alternative: both right-hand weapons.** `bb-repair-tool-<version>-ready-both-1.09.zip` is the same mod, but one use
+repairs both right-hand weapons, as in 1.0.1. It is on the same release, and on Nexus Mods as an optional file. Install
+**only one of the two files**: both extract to the same folder (`mods\RepairTool` under bbport) or the same files in
+`<game>-mods` (shadPS4), so the second replaces the first. The steps below are the same.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`, then restart the
   game: bbport enables the new folder by itself.
@@ -84,7 +91,8 @@ last start.
 1. **Extract** `bb-repair-tool-<version>-win-x64.zip` from the
    [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest) anywhere —
    **not** into bbport's `mods` folder.
-2. *(Optional)* Edit `config\repair-tool.json`: the bullet cost, and your own icon.
+2. *(Optional)* Edit `config\repair-tool.json`: the bullet cost, the weapons repaired (`repair`: `"held"` or
+   `"both"`), and your own icon.
 3. **Double-click** the script for your target; it shows the folder it uses before installing. Not found, or more than
    one? Drop the folder onto the script instead.
    - **bbport**: `install-bbport.cmd`. It finds bbport next to the game its launcher plays. Drop your bbport folder

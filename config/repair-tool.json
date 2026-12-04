@@ -2,6 +2,8 @@
   // Balles de vif-argent consommées par usage de l'outil : 4, 5 ou 6.
   // Après modification, relancer install-bbport.cmd (ou install-shadps4.cmd) puis le jeu.
   "bulletCost": 6,
+  // Armes réparées par usage : "held" l'arme de main droite tenue en main, "both" les deux armes de main droite.
+  "repair": "held",
   // Icône de l'outil : une image PNG, chemin relatif à ce fichier. La Poudre de réparation est fournie à côté ;
   // remplacez-la par votre image, ou mettez null pour l'icône de la Carapace de fantasme vide.
   "icon": "repair-powder.png"

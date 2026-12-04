@@ -8,8 +8,8 @@ where it is sold).
 - **No game files, ever.** Do not commit, attach or paste `.dcx`, `.bnd`, `.param`, `.fmg`, `.emevd`, `.tpf` files or
   the tool's output (`out/`). The repository and the tool's archive contain code and one icon image (Dark Souls III's
   Repair Powder, `assets/repair-powder.png`); the mod is built on each player's machine from their own files. The one
-  exception is the ready-to-use file (no executable), built by the maintainer outside the repository
-  (`release/ready.ps1`) and published on the GitHub release and on Nexus Mods (the only file of its page).
+  exception is the ready-to-use files (no executable), built by the maintainer outside the repository
+  (`release/ready.ps1`) and published on the GitHub release and on Nexus Mods (the only files of its page).
 - Tests that need the game read it from `BB_GAME_DIR` and are skipped without it, so CI never needs game files.
 - **Security issues are reported privately**, never in a public issue: see [SECURITY.md](SECURITY.md).
 
@@ -58,8 +58,8 @@ CI cannot build the file Nexus Mods offers (it has no game files, and the tool i
 `python -m release.nexus check --version <version>` offline on every build. Then:
 
 3. the maintainer builds the mod ready to use for patch 1.09 from that release, on their PC, and adds it to it with
-   `release/ready.ps1 -Upload` ([build](docs/nexus/README.md#construire)): the release then has both archives, the
-   tool and the ready-to-use file, and its notes say which is which;
+   `release/ready.ps1 -Upload` ([build](docs/nexus/README.md#construire)): the release then has the tool and the two
+   ready-to-use files (the weapon in hand, and both right-hand weapons), and its notes say which is which;
 4. `ready.ps1 -Upload` starts the `Nexus Mods` workflow (`.github/workflows/nexus.yml`) on `main`, which sends that
    release asset, byte for byte, to the Nexus Mods file of `release/nexus.json`, with the CHANGELOG lines as its
    changelog ([upload](docs/nexus/README.md#versions-suivantes)). `CI` also calls it after every push to `main`: a

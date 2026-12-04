@@ -4,8 +4,8 @@ https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon
 === ENGLISH ===
 
 Repair Powder: a hunter tool sold by the Bath Messengers in the Hunter's Dream (3000 echoes), always available. One use
-repairs both your right-hand weapons, with a 2-second halo on the weapon, for 4 to 6 Quicksilver Bullets (6 by
-default). Any weapon, elemental gems included.
+repairs the right-hand weapon in your hand (or both right-hand weapons, see SETTINGS), with a 2-second halo on the
+weapon, for 4 to 6 Quicksilver Bullets (6 by default). Any weapon, elemental gems included.
 
 This archive holds a tool and an icon image, not game files. It builds the mod on your machine from YOUR OWN copy of
 Bloodborne (PS4 CUSA03173, patch 1.09), on top of what the game loads, for bbport or shadPS4 (Windows). Confirmed in
@@ -44,6 +44,8 @@ UNINSTALL
 SETTINGS
   Edit config\repair-tool.json, then run the install again.
     bulletCost  Quicksilver Bullets per use: 4, 5 or 6 (default 6).
+    repair      Weapons one use repairs: "held", the right-hand weapon in your hand (default), or "both", both
+                right-hand weapons.
     icon        PNG image for the item, path relative to that file. Shipped: config\repair-powder.png, Dark Souls III's
                 Repair Powder. Replace that file or point icon to your own PNG; null gives the Empty Phantasm Shell's
                 icon. If the file icon names is missing, the tool warns and keeps the shell's icon.
@@ -63,8 +65,9 @@ Full documentation, troubleshooting and source code: see the GitHub page above.
 === FRANÇAIS ===
 
 Poudre de réparation : un outil de chasseur vendu par les Messagers du bain, dans le Rêve du chasseur (3000 échos),
-toujours disponible. Un usage répare les deux armes de main droite, avec un halo de 2 secondes sur l'arme, contre 4 à
-6 Balles de vif-argent (6 par défaut). Toute arme, gemmes élémentaires comprises.
+toujours disponible. Un usage répare l'arme de main droite tenue en main (ou les deux armes de main droite, voir
+RÉGLAGES), avec un halo de 2 secondes sur l'arme, contre 4 à 6 Balles de vif-argent (6 par défaut). Toute arme,
+gemmes élémentaires comprises.
 
 Cette archive contient un outil et une image d'icône, pas de fichier du jeu. Il génère le mod sur ta machine depuis TA
 PROPRE copie de Bloodborne (PS4 CUSA03173, version 1.09), par-dessus ce que le jeu charge, pour bbport ou shadPS4
@@ -107,6 +110,8 @@ DÉSINSTALLER
 RÉGLAGES
   Modifie config\repair-tool.json, puis relance l'installation.
     bulletCost  Balles de vif-argent par usage : 4, 5 ou 6 (6 par défaut).
+    repair      Armes réparées par usage : "held", l'arme de main droite tenue en main (par défaut), ou "both", les
+                deux armes de main droite.
     icon        Image PNG de l'objet, chemin relatif à ce fichier. Livrée : config\repair-powder.png, la Poudre de
                 réparation de Dark Souls III. Remplace ce fichier ou pointe icon vers ton PNG ; null donne l'icône de
                 la Carapace de fantasme vide. Si le fichier que nomme icon est absent, l'outil prévient et garde

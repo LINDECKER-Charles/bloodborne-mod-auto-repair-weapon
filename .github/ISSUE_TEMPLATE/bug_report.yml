@@ -38,7 +38,7 @@ body:
     id: what
     attributes:
       label: What happened, and what did you expect?
-      description: For an in-game issue, say what you did (buying, using the Repair Powder) and with which weapons.
+      description: For an in-game issue, say what you did (buying, using the Repair Powder), with which weapons, and which variant (weapon in hand or both: `repair` setting, or ready-to-use file).
     validations:
       required: true
   - type: textarea
