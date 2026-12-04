@@ -27,14 +27,14 @@
   .tool .slot { width: 330px; height: 330px; padding: 14px; border-color: rgba(201, 162, 94, 0.95);
     background: radial-gradient(circle at 50% 45%, #3a2f22, #110d0a 74%);
     box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.8), 0 0 90px rgba(201, 162, 94, 0.5), var(--shadow-deep); }
-  .tool .tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #131718; background: var(--gold-sheen); padding: 5px 14px 4px; white-space: nowrap; }
+  .group .tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #131718; background: var(--gold-sheen); padding: 5px 14px 4px; white-space: nowrap; }
   .tool h2 { font-size: 40px; color: var(--bone); }
 
   .bullets { left: 400px; top: 520px; transform: translateX(-50%); }
   .bullets .slot { width: 190px; height: 190px; padding: 14px; }
+  /* L'arme en main, symétrique des balles par rapport à l'objet. */
   .weapons { left: 1520px; top: 520px; transform: translateX(-50%); }
-  .weapons .slots { display: flex; gap: 14px; }
-  .weapons .slot { width: 160px; height: 160px; margin: 15px 0; padding: 10px; border-color: rgba(201, 162, 94, 0.75);
+  .weapons .slot { width: 190px; height: 190px; padding: 14px; border-color: rgba(201, 162, 94, 0.75);
     box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 40px rgba(201, 162, 94, 0.3), var(--shadow-panel); }
 
   .arrows { position: absolute; inset: 0; width: 1920px; height: 1080px; }
@@ -61,7 +61,7 @@
         </filter>
       </defs>
       <path d="M530,615 C600,585 680,585 744,610" fill="none" stroke="#d9822b" stroke-width="11" stroke-linecap="round" marker-end="url(#head)" filter="url(#glow)"/>
-      <path d="M1176,610 C1230,585 1280,585 1322,606" fill="none" stroke="#d9822b" stroke-width="11" stroke-linecap="round" marker-end="url(#head)" filter="url(#glow)"/>
+      <path d="M1176,610 C1240,585 1320,585 1390,615" fill="none" stroke="#d9822b" stroke-width="11" stroke-linecap="round" marker-end="url(#head)" filter="url(#glow)"/>
     </svg>
 
     <div class="group bullets">
@@ -75,10 +75,7 @@
     </div>
 
     <div class="group weapons">
-      <div class="slots">
-        <div class="slot"><img src="captures/weapons/saw-cleaver.png" alt=""></div>
-        <div class="slot"><img src="captures/weapons/kirkhammer.png" alt=""></div>
-      </div>
+      <div class="slot"><img src="captures/weapons/saw-cleaver.png" alt=""><span class="tag">In hand</span></div>
       <h2>Repaired</h2>
     </div>
   </div>
