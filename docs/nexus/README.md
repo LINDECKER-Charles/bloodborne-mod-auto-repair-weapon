@@ -4,15 +4,18 @@ Page du mod : <https://www.nexusmods.com/bloodborne/mods/858>, publiée le 2026-
 Ce fichier garde ce qui a été mis dans chaque champ du formulaire, et dit comment les versions suivantes partent
 d'elles-mêmes. Tout le texte destiné aux joueurs est dans ce dossier.
 
-**Un seul fichier sur Nexus : le mod déjà construit pour la 1.09.** Nexus n'accueille aucun exécutable : l'analyse
+**Deux fichiers sur Nexus, le mod déjà construit pour la 1.09 dans ses deux réglages `repair`** : `ready` (fichier
+principal, un usage répare l'arme tenue en main) et `ready-both` (fichier optionnel, un usage répare les deux armes de
+main droite, comme la 1.0.1). Nexus n'accueille aucun exécutable : l'analyse
 antivirus de Nexus a mis en quarantaine l'archive de l'outil (un `.exe`) d'un autre mod du même auteur (Auto-refill
 from Storage, <https://www.nexusmods.com/bloodborne/mods/856>, VirusTotal 0/58) ; seul le support de Nexus peut lever
 cette quarantaine, et cette page n'offre plus que son mod construit. L'outil (`bb-repair-tool-<version>-win-x64.zip`)
 n'est distribué que sur les
 [releases GitHub](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest), avec son
-SHA-256 et son attestation de provenance (`gh attestation verify`). Chaque release GitHub porte aussi le fichier
-prêt à l'emploi, identique à l'octet à celui de Nexus : il se construit sur le poste du mainteneur, qui a le jeu,
-s'ajoute à la release GitHub, et le workflow `Nexus Mods` (`.github/workflows/nexus.yml`) l'envoie de là sur Nexus.
+SHA-256 et son attestation de provenance (`gh attestation verify`). Chaque release GitHub porte aussi les deux
+fichiers prêts à l'emploi, identiques à l'octet à ceux de Nexus : ils se construisent sur le poste du mainteneur, qui a
+le jeu, s'ajoutent à la release GitHub, et le workflow `Nexus Mods` (`.github/workflows/nexus.yml`) les envoie de là
+sur Nexus.
 
 > Les noms de champs, catégories et tags du formulaire « Add a mod » sont indicatifs : reprendre ceux que propose le
 > formulaire, et prévisualiser la description dans l'éditeur Nexus avant de publier (balises BBCode `[line]`,
@@ -22,7 +25,8 @@ s'ajoute à la release GitHub, et le workflow `Nexus Mods` (`.github/workflows/n
 |---|---|
 | `summary.txt` | *Short description* (limite : 350 caractères) |
 | `description.bbcode` | *Full description* (bouton *View source* de l'éditeur, puis coller) |
-| `ready-description.txt` | Description du fichier prêt à l'emploi (255 caractères au plus) |
+| `ready-description.txt` | Description du fichier principal `ready` (255 caractères au plus) |
+| `ready-both-description.txt` | Description du fichier optionnel `ready-both` (255 caractères au plus) |
 | `../../CHANGELOG.md` | *Changelogs* (section de la version) |
 | `../images/*.png` | *Images* (1920 × 1080, 16:9) |
 
@@ -38,7 +42,7 @@ s'ajoute à la release GitHub, et le workflow `Nexus Mods` (`.github/workflows/n
 3. **Construire le fichier prêt à l'emploi** depuis le poste et l'ajouter à la release (voir
    [Fichier prêt à l'emploi](#fichier-prêt-à-lemploi)) :
    `.\release\ready.ps1 -Version 1.0.1 -Game <dossier du jeu dumpé> -Upload`. Pour la 1.0.1, c'est fait : la release
-   porte déjà `bb-repair-tool-1.0.1-ready-1.09.zip`, et le script s'arrête avant de construire. Envoyer à Nexus ce
+   porte déjà `bb-repair-tool-1.0.1-ready-1.09.zip` (la 1.0.1 n'a que ce fichier). Envoyer à Nexus ce
    même fichier (`gh release download v1.0.1 --pattern "*-ready-1.09.zip*" --dir artifacts`), pas une reconstruction :
    une archive reconstruite n'a pas les mêmes octets.
 4. **Vérifier son contenu** : 28 entrées (26 fichiers du jeu, `repair-tool.json`, `README.txt`), séparateurs `/`,
@@ -68,15 +72,16 @@ Une fois la page créée et le fichier envoyé à la main ([Fichiers](#fichiers)
 
 ## Fichiers
 
-**Un seul fichier**, le principal : le mod déjà construit pour la 1.09. Pourquoi pas l'outil : voir le début de ce
-fichier. L'outil se télécharge sur GitHub : la description de la page renvoie vers sa
-[dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest).
+**Deux fichiers**, déclarés dans `release/nexus.json` : `ready` (catégorie *Main*, l'arme en main) et `ready-both`
+(catégorie *Optional*, les deux armes de main droite). Le joueur n'en installe qu'un : ils vont dans le même dossier.
+Pourquoi pas l'outil : voir le début de ce fichier. L'outil se télécharge sur GitHub : la description de la page renvoie
+vers sa [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest).
 
 Sur le formulaire d'envoi (Manage → Files), le nom d'un fichier tient en **50 caractères**, faits de lettres, chiffres,
 espaces et `_ ' ( ) . -` : `python -m release.nexus check` refuse un `displayName` qui en sortirait. La version
 proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`.
 
-**Premier envoi, à la main** (*Add file*) :
+**Premier envoi du fichier `ready`, à la main** (*Add file*, 1.0.1) :
 
 | Champ | Valeur |
 |---|---|
@@ -92,6 +97,20 @@ Puis reporter `page`, `modId` et `fileId` dans `release/nexus.json` : `modId` (*
 ID*) sont les identifiants de l'onglet *Advanced* du fichier (Manage → Files → ⋮ → Advanced) ; `modId` n'est pas le
 numéro de l'URL. Pour ce mod : page 858, `modId` `11630771438426`, `fileId` `8509605`. Vérifier avec
 `python -m release.nexus check --version <version>`.
+
+**Premier envoi du fichier `ready-both`, par l'API** (1.1.0) : une fois son archive sur la release GitHub, le workflow
+le crée sur Nexus, une seule fois, avec la clé de l'environnement `nexus-mods` :
+
+```sh
+gh workflow run nexus.yml --ref main -f version=<version> -f create=ready-both
+```
+
+Il vérifie l'archive contre son SHA-256, refuse si un fichier de la page porte déjà ce nom (quelle que soit la
+version), l'envoie (catégorie *Optional*, téléchargement par gestionnaire de mods comme le fichier principal), relit
+la version créée et donne l'identifiant à reporter : `"fileId"` de `ready-both` dans `release/nexus.json`, par une PR.
+Tant qu'il vaut `null`, le workflow ne publie que `ready` et rappelle cette commande. À la main, si besoin
+(`NEXUS_API_KEY` dans l'environnement) :
+`python -m release.nexus create --file ready-both --version <version> --archive <archive>`.
 
 ## Images
 
@@ -148,19 +167,21 @@ Le workflow `Nexus Mods` ne part que de `main` et seulement si :
 1. Nouvelle version dans `Directory.Build.props` et `CHANGELOG.md`, poussée sur `main` : la CI vérifie hors ligne la
    déclaration et le changelog (`python -m release.nexus check`), construit, teste et publie la release GitHub
    (l'outil, son SHA-256, son attestation), puis appelle le workflow `Nexus Mods`, qui constate que la release ne
-   porte pas encore le fichier prêt à l'emploi et n'envoie rien.
-2. Une fois la release GitHub `v<version>` publiée, construire le fichier prêt à l'emploi et l'ajouter à la
-   release ([Construire](#construire)) : elle porte alors les deux archives, l'outil et le fichier prêt à l'emploi.
-3. `ready.ps1 -Upload` lance alors le workflow `Nexus Mods` sur `main`. Il télécharge l'archive de la release, la
-   vérifie contre le SHA-256 publié à côté, puis la publie :
-   `python -m release.nexus publish --version <version> --archive <archive>`, avec la clé de l'environnement
-   `nexus-mods`. À la main, si besoin : `gh workflow run nexus.yml --ref main -f version=<version>`. Chaque push sur
-   `main` le relance aussi, pour une version qui n'aurait pas abouti.
+   porte pas encore les fichiers prêts à l'emploi et n'envoie rien.
+2. Une fois la release GitHub `v<version>` publiée, construire les fichiers prêts à l'emploi et les ajouter à la
+   release ([Construire](#construire)) : elle porte alors trois archives, l'outil et les deux fichiers prêts à
+   l'emploi.
+3. `ready.ps1 -Upload` lance alors le workflow `Nexus Mods` sur `main`. Pour chaque fichier déclaré avec son `fileId`,
+   il télécharge l'archive de la release, la vérifie contre le SHA-256 publié à côté, puis la publie :
+   `python -m release.nexus publish --file <fichier> --version <version> --archive <archive>`, avec la clé de
+   l'environnement `nexus-mods`. À la main, si besoin : `gh workflow run nexus.yml --ref main -f version=<version>`.
+   Chaque push sur `main` le relance aussi, pour une version qui n'aurait pas abouti.
 
    `--file` vaut `ready` par défaut. Le publieur envoie l'archive en plusieurs parties (adresses présignées, la clé
    d'API n'y part jamais), attend qu'elle soit disponible, passe la version précédente aux archives, met à jour la
    version du mod, relit le fichier (il doit peser exactement l'archive), ajoute les puces du `CHANGELOG.md` comme
-   changelog Nexus et dit l'état de l'analyse antivirus. Une version déjà présente sur Nexus ne repart pas.
+   changelog Nexus (une fois par version : le second fichier le trouve déjà) et dit l'état de l'analyse antivirus.
+   Une version déjà présente sur Nexus ne repart pas. Seul le fichier principal met à jour la version du mod.
 
 Limites : republier sous la même version ne rafraîchit pas Nexus (relever `<Version>`) ; la description de la page, son
 résumé et ses images ne sont pas gérés (seuls le fichier et son changelog suivent) ; une version éditée à la main sur
@@ -171,7 +192,9 @@ n'emploie que la bibliothèque standard de Python.
 ## Fichier prêt à l'emploi
 
 Le mod déjà construit pour Bloodborne 1.09 (CUSA03173), avec les réglages de la release tels que livrés (6 balles,
-icône de la Poudre de réparation) : le fichier `ready` de `release/nexus.json`. Il
+icône de la Poudre de réparation), une fois par réglage `repair` : `held` donne le fichier `ready` de
+`release/nexus.json` (`bb-repair-tool-<version>-ready-1.09.zip`), `both` le fichier `ready-both`
+(`bb-repair-tool-<version>-ready-both-1.09.zip`). Chacun
 contient des fichiers du jeu modifiés : la CI n'a pas de fichiers du jeu, et l'archive ne va jamais dans git. Elle va,
 identique à l'octet, dans la release GitHub `v<version>` (à côté de l'outil) et sur Nexus.
 
@@ -183,12 +206,13 @@ Une fois la release GitHub `v<version>` publiée par la CI :
 .\release\ready.ps1 -Version <version> -Game <dossier du jeu dumpé> -Upload
 ```
 
-Le script télécharge l'outil de la release, vérifie son attestation, le construit depuis le jeu seul (commande `build`,
-sans couches bbport) avec les réglages livrés, et refuse toute source qui n'est pas l'un des 26 fichiers de la
-1.09 listés dans `release/ready/sources-1.09.json`. Il produit `artifacts/bb-repair-tool-<version>-ready-1.09.zip` et
-son `.sha256`, et avec `-Upload` les ajoute à la release `v<version>`. Un fichier publié n'est jamais remplacé : si la
-release porte déjà l'archive, le script s'arrête avant de construire. Sans `-Upload`, il affiche la commande
-`gh release upload` à lancer après avoir vérifié l'archive :
+Le script télécharge l'outil de la release, vérifie son attestation, construit le mod depuis le jeu seul (commande
+`build`, sans couches bbport) avec les réglages livrés (dont `repair` : `held`, qu'il vérifie), une fois par fichier
+déclaré, `repair` changé seul pour `ready-both`, et refuse toute source qui n'est pas l'un des 26 fichiers de la 1.09
+listés dans `release/ready/sources-1.09.json`. Il produit les deux archives dans `artifacts/`, chacune avec son
+`.sha256`, et avec `-Upload` les ajoute à la release `v<version>`. Un fichier publié n'est jamais remplacé : une
+archive que la release porte déjà n'est pas reconstruite, et le script s'arrête si elle les porte toutes. Sans
+`-Upload`, il affiche la commande `gh release upload` à lancer après avoir vérifié les archives. Contenu de chacune :
 
 | Contenu | Rôle |
 |---|---|
@@ -198,12 +222,14 @@ release porte déjà l'archive, le script s'arrête avant de construire. Sans `-
 | `RepairTool/dvdroot_ps4/menu/common.tpf.dcx` | L'atlas du menu, case 184 (listes d'inventaire et de boutique) : il ne se cumule pas avec un autre mod d'icônes de menu |
 | `RepairTool/dvdroot_ps4/msg/<langue>/item.msgbnd.dcx` | Les textes de l'objet, 22 langues (26 fichiers du jeu au total) |
 | `RepairTool/repair-tool.json` | Le manifeste de l'outil, sans chemin local : `install` et `uninstall` (bbport et shadPS4) reconnaissent ce mod et peuvent le remplacer ou le retirer. Sous shadPS4, à copier dans `<jeu>-mods\.repair-tool\` |
-| `RepairTool/README.txt` | Installation, désinstallation, compatibilité (anglais et français) : `release/ready/README.txt` |
+| `RepairTool/README.txt` | Installation, désinstallation, compatibilité (anglais et français) : `release/ready/README.txt`, rempli pour la variante |
 
 Aucun exécutable. Elle n'a pas d'attestation propre (`gh attestation verify` ne s'y applique pas) : seul l'outil
 qui la construit en a une ; son SHA-256 l'accompagne dans la release.
 
 ### Installer le fichier (rappel)
+
+Un seul des deux fichiers : ils occupent le même dossier, le second remplace le premier.
 
 - **bbport** : extraire dans le dossier `mods` de bbport → `mods\RepairTool\dvdroot_ps4`, relancer le jeu.
   Sans l'outil, supprimer `mods\RepairTool`.

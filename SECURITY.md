@@ -45,9 +45,10 @@ gh attestation verify bb-repair-tool-<version>-win-x64.zip --repo LINDECKER-Char
 ```
 
 The attestation is for the tool's archive on the GitHub release, and works on any byte-identical copy of it. The
-ready-to-use file (`bb-repair-tool-<version>-ready-1.09.zip`, on the GitHub release and on Nexus Mods) has no
-attestation of its own, so `gh attestation verify` does not apply to it: the maintainer builds it from patch 1.09 with
-the attested tool of the same release and uploads it with its SHA-256; it contains no executable.
+ready-to-use files (`bb-repair-tool-<version>-ready-1.09.zip` and `bb-repair-tool-<version>-ready-both-1.09.zip`, on the
+GitHub release and on Nexus Mods) have no attestation of their own, so `gh attestation verify` does not apply to them:
+the maintainer builds them from patch 1.09 with the attested tool of the same release and uploads them with their
+SHA-256; they contain no executable.
 
 ## How the repository protects itself
 

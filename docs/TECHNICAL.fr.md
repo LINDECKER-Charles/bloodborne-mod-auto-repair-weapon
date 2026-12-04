@@ -9,12 +9,12 @@
 | **Jeu** | Bloodborne (PS4), CUSA03173 — version 1.09 |
 | **Tourne sur** | bbport (confirmé en jeu), shadPS4 (mêmes fichiers du jeu, pas encore testé en jeu) — Windows |
 | **Objet** | Poudre de réparation (Repair Powder dans les autres langues), objet 1340, outil de chasseur, 3000 échos chez les Messagers du bain |
-| **Effet** | effet 1330 du jeu (répare les deux armes de main droite) + un halo de 2 secondes |
+| **Effet** | par défaut l'effet 7210092 du mod, un clone de l'effet 3969 du jeu, « Weapon Repair » (nom Paramdex), inutilisé : répare l'arme de main droite tenue en main ; avec `repair: "both"`, l'effet 1330 du jeu, qui répare les deux armes de main droite ; plus un halo de 2 secondes |
 | **Coût** | 4 à 6 Balles de vif-argent par usage, 6 par défaut (`bulletCost`) |
 | **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône (par défaut), aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` : 26 fichiers, 24 avec `icon: null` |
 | **Outil** | `bb-repair-tool`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
-| **Téléchargements** | chaque release GitHub : l'outil et un fichier prêt à l'emploi pour la version 1.09 ; [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858) : le fichier prêt à l'emploi seul |
-| **Fichiers du jeu distribués** | aucun dans le dépôt ni dans l'archive de l'outil (qui livre une image d'icône de Dark Souls III, `config/repair-powder.png`) ; seul le fichier prêt à l'emploi (releases GitHub, Nexus Mods) porte des fichiers modifiés, et aucun exécutable |
+| **Téléchargements** | chaque release GitHub : l'outil et deux fichiers prêts à l'emploi pour la version 1.09 (l'arme tenue en main, ou les deux armes de main droite) ; [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858) : les fichiers prêts à l'emploi seuls (le principal, et la variante comme fichier facultatif) |
+| **Fichiers du jeu distribués** | aucun dans le dépôt ni dans l'archive de l'outil (qui livre une image d'icône de Dark Souls III, `config/repair-powder.png`) ; seuls les fichiers prêts à l'emploi (releases GitHub, Nexus Mods) portent des fichiers modifiés, et aucun exécutable |
 
 **Sommaire** — [Principe](#principe) · [Prérequis](#prérequis) · [Installation](#installation) ·
 [Ligne de commande](#ligne-de-commande) · [Configuration](#configuration) · [Compatibilité](#compatibilité) ·
@@ -31,17 +31,21 @@ L'outil ajoute un objet au jeu et l'évènement qui lui donne son effet. Tout es
 | Objet (`EquipParamGoods`) | 1340 | 1310, Carapace de fantasme vide | l'animation de papier et le coût en balles sont conservés ; son effet vise le marqueur (7210091) au lieu d'un enchantement ; aucune catégorie de limite d'usage, donc toute arme l'accepte, gemmes élémentaires comprises ; aucune exigence de caractéristique ; pas un outil de chasseur du trophée ; icône si tu fournis une image ; `bulletConsumeNum` tiré des réglages |
 | Halo (`SpEffectParam`) | 7210090 | 1080, un buff d'arme de la famille des papiers | dure 2 secondes, sans son bonus de dégâts magiques ; étant un buff d'arme, il remplace l'effet d'un papier actif |
 | Marqueur (`SpEffectParam`) | 7210091 | 13101, un effet neutre sur soi | aucune catégorie, dure 1 seconde : il ne remplace rien sur le joueur |
+| Réparation (`SpEffectParam`), `repair: "held"` seulement | 7210092 | 3969, « Weapon Repair » (nom Paramdex), inutilisé dans le jeu | type d'effet `stateInfo` 26 (le type de la pierre à aiguiser de Demon's Souls), `wepParamChange` 1 (arme de main droite) ; seul `insideDurability` est réglé, à −150, la valeur de 1330. Vérifié en jeu : seule l'arme tenue en main est réparée |
 | Lignes de boutique (`ShopLineupParam`) | 100018, 110018, 120018, 130018, 140018 | la ligne du Galet de chaque assortiment (x0003), toujours en vente | objet 1340, prix 3000, stock illimité, aucun drapeau de déblocage |
 | Évènement (`common.emevd`) | 72100900 | — | lancé par l'évènement 0 |
-| Textes (`item.msgbnd`, toutes les langues) | 1340 | — | nom, description courte et légende : français pour le jeu en français, anglais pour toute autre langue |
+| Textes (`item.msgbnd`, toutes les langues) | 1340 | — | nom, description courte et légende : français pour le jeu en français, anglais pour toute autre langue ; ils disent quelles armes sont réparées, selon `repair` |
 
 Le script des Messagers du bain ouvre l'un des cinq assortiments de 10000 lignes, selon la progression du jeu :
 l'outil a une ligne dans chacun, donc l'objet est toujours disponible.
 
 **L'évènement.** Utiliser l'outil pose le marqueur sur le joueur. L'évènement 72100900 (ajouté à l'évènement 0 du jeu,
-qui s'exécute à chaque chargement de carte) attend le marqueur, donne l'effet 1330 (la réparation des deux armes de
-main droite du jeu) et le halo, attend la fin du marqueur, puis recommence. Le patcher refuse un `common.emevd` dont
-l'évènement 0 peut se terminer avant la ligne ajoutée, ou qui contient déjà l'évènement.
+qui s'exécute à chaque chargement de carte) attend le marqueur, donne l'effet de réparation et le halo, attend la fin du
+marqueur, puis recommence. L'effet de réparation est le 7210092 du mod (l'arme tenue en main) par défaut, ou, avec
+`repair: "both"`, le 1330 du jeu (« Weapon and Armor Repair » dans Paramdex, `insideDurability` −150, `stateInfo` 146),
+sans ligne propre : cette construction est identique à l'octet près au fichier prêt à l'emploi de la 1.0.1, textes de
+l'objet compris. Le patcher refuse un `common.emevd` dont l'évènement 0 peut se terminer avant la ligne ajoutée, ou qui
+contient déjà l'évènement.
 
 **L'icône.** Le fichier de réglages livré nomme `repair-powder.png`, l'icône de la Poudre de réparation de Dark Souls III :
 c'est le défaut. Avec `icon: null`, l'objet garde celle de la Carapace de fantasme vide, son modèle. Avec un PNG (`icon`),
@@ -135,14 +139,21 @@ est **un overlay commun à tous les mods** : l'outil y écrit fichier par fichie
 
 ### Prêt à l'emploi
 
-Le fichier `bb-repair-tool-<version>-ready-1.09.zip` est dans chaque release GitHub, à côté de l'outil, et c'est le
-seul fichier de la page Nexus Mods : l'analyse antivirus de Nexus a mis en quarantaine l'exécutable de l'outil pour un
-autre mod du même auteur, donc l'outil n'est que sur GitHub.
+Deux fichiers, `bb-repair-tool-<version>-ready-1.09.zip` (répare l'arme tenue en main) et
+`bb-repair-tool-<version>-ready-both-1.09.zip` (répare les deux armes de main droite), sont dans chaque release GitHub, à
+côté de l'outil, et ce sont les seuls fichiers de la page Nexus Mods (le premier comme fichier principal, le second
+comme fichier facultatif) : l'analyse antivirus de Nexus a mis en quarantaine l'exécutable de l'outil pour un autre mod
+du même auteur, donc l'outil n'est que sur GitHub. N'installer **qu'un seul** des deux : ils s'extraient dans le même
+dossier `mods\RepairTool` (bbport) ou sur les mêmes fichiers de `<jeu>-mods` (shadPS4), donc le second remplace le
+premier. Ils remplacent les mêmes 26 fichiers du jeu et diffèrent par les textes de l'objet, l'évènement et l'effet de
+réparation (voir [Principe](#principe)) ; chaque archive compte 28 entrées : les 26 fichiers,
+`repair-tool.json` et `README.txt`.
 L'archive contient un dossier, `RepairTool`, et aucun exécutable : `dvdroot_ps4/...` (26 fichiers du jeu :
 `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour 22 langues, et
 les 2 fichiers de menu `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx`),
 `repair-tool.json` (le manifeste de l'outil, sans chemin local) et un README. Il est construit depuis la version 1.09
-seule, avec les réglages tels que livrés (6 balles, icône de la Poudre de réparation), sur le poste du mainteneur par `release/ready.ps1`.
+seule, avec les réglages tels que livrés (6 balles, icône de la Poudre de réparation ; `repair` vaut `"held"`, ou
+`"both"` pour le second fichier), sur le poste du mainteneur par `release/ready.ps1`.
 
 - **bbport** : l'extraire dans le dossier `mods` de bbport pour obtenir `mods\RepairTool\dvdroot_ps4`. L'outil
   reconnaît le manifeste : `install bbport` remplace ce dossier et `uninstall bbport` le retire.
@@ -210,12 +221,16 @@ s'applique.
 ```json
 {
   "bulletCost": 6,
+  "repair": "held",
   "icon": "repair-powder.png"
 }
 ```
 
 - **`bulletCost`** : Balles de vif-argent consommées par usage, un entier de 4 à 6 (6 par défaut). Toute autre valeur
   arrête la génération avec une erreur. Le coût figure aussi dans les textes de l'objet.
+- **`repair`** : les armes qu'un usage répare. `"held"` (défaut) : l'arme de main droite tenue en main. `"both"` : les
+  deux armes de main droite, comme en 1.0.1. Les textes de l'objet le disent. Relancer l'installation
+  (`install-bbport.cmd` / `install-shadps4.cmd`) après l'avoir changé.
 - **`icon`** : une image PNG, chemin relatif au fichier de réglages ; `null` ou absent garde l'icône de la Carapace de
   fantasme vide. La release livre `config/repair-powder.png` (la Poudre de réparation de Dark Souls III) et le fichier
   livré la nomme : remplace ce fichier ou pointe `icon` vers un autre PNG. Si le fichier que nomme `icon` est absent,
@@ -265,10 +280,10 @@ s'applique.
 1. Lancer le jeu sous bbport ou shadPS4, aller au Rêve du chasseur et regarder la liste des Messagers du bain : **Poudre de
    réparation** (Repair Powder dans les autres langues) à 3000 échos. L'acheter et la mettre dans un emplacement
    d'objet rapide.
-2. Prendre une arme de main droite usée, et garder au moins 6 Balles de vif-argent (ou le coût que tu as réglé).
+2. Prendre une arme de main droite usée (deux, pour `repair: "both"`), et garder au moins 6 Balles de vif-argent (ou le coût que tu as réglé).
 3. Utiliser l'outil.
-4. Attendu : un halo d'environ 2 secondes sur l'arme, la solidité revenue au maximum sur **les deux** armes de main
-   droite, et les balles diminuées du coût réglé.
+4. Attendu : un halo d'environ 2 secondes sur l'arme, la solidité rendue à l'arme tenue en main (et à elle seule ;
+   avec `repair: "both"`, aux **deux** armes de main droite), et les balles diminuées du coût réglé.
 
 Fait sous bbport (achat, réparation, icône). Pas encore fait sous shadPS4 : si tu le lances là, partage le résultat.
 
@@ -296,9 +311,9 @@ Pour lancer les tests sur ton dump : `BB_GAME_DIR=<dossier du jeu> dotnet test B
 | `docs/` | Cette fiche, illustrations, page Nexus Mods. |
 
 Une nouvelle `<Version>` de `Directory.Build.props` arrivée sur `main` est publiée par la CI en release GitHub (l'outil,
-son SHA-256 et son attestation). Le mainteneur construit ensuite, sur son poste (la CI n'a pas les fichiers du jeu), le
-fichier prêt à l'emploi pour la version 1.09 avec `release/ready.ps1 -Upload`, qui l'ajoute à cette release et lance le
-workflow `Nexus Mods` : celui-ci envoie ce même fichier sur Nexus Mods. Voir
+son SHA-256 et son attestation). Le mainteneur construit ensuite, sur son poste (la CI n'a pas les fichiers du jeu), les
+fichiers prêts à l'emploi pour la version 1.09 avec `release/ready.ps1 -Upload` (les deux), qui les ajoute à cette
+release et lance le workflow `Nexus Mods` : celui-ci envoie ces mêmes fichiers sur Nexus Mods. Voir
 [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Remerciements
@@ -314,8 +329,8 @@ Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Ba
 Projet de fan non officiel, sans lien avec FromSoftware ni Sony Interactive Entertainment, ni approuvé par eux.
 Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et l'archive de l'outil ne contiennent **aucun
 fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu ; ils contiennent en revanche une
-image d'un autre jeu de FromSoftware, l'icône de la Poudre de réparation (voir Remerciements). Le fichier prêt à
-l'emploi, dans les releases GitHub et sur Nexus Mods, est le mod déjà construit pour la version 1.09 : des fichiers de
+image d'un autre jeu de FromSoftware, l'icône de la Poudre de réparation (voir Remerciements). Les fichiers prêts à
+l'emploi, dans les releases GitHub et sur Nexus Mods, sont le mod déjà construit pour la version 1.09 : des fichiers de
 FromSoftware modifiés. Les fichiers que tu génères (`out/`, `*.dcx`) contiennent des données de FromSoftware : ne pas
 les redistribuer.
 

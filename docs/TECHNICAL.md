@@ -9,12 +9,12 @@
 | **Game** | Bloodborne (PS4), CUSA03173 — patch 1.09 |
 | **Runs on** | bbport (confirmed in game), shadPS4 (same game files, not tested in game yet) — Windows |
 | **Item** | Repair Powder (French game: Poudre de réparation), goods 1340, hunter tool, 3000 echoes at the Bath Messengers |
-| **Effect** | game effect 1330 (repairs both right-hand weapons) + a 2-second halo |
+| **Effect** | by default the mod's own effect 7210092, a clone of the game's unused « Weapon Repair » (3969): repairs the right-hand weapon in hand; with `repair: "both"`, the game's effect 1330, which repairs both right-hand weapons; plus a 2-second halo |
 | **Cost** | 4 to 6 Quicksilver Bullets per use, 6 by default (`bulletCost`) |
 | **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with an icon (the default), also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`: 26 files, 24 with `icon: null` |
 | **Tool** | `bb-repair-tool`, self-contained Windows x64 executable, offline, built with .NET 10 |
-| **Downloads** | each GitHub release: the tool and a ready-to-use file for patch 1.09; [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858): the ready-to-use file only |
-| **Shipped game files** | none in the repository nor in the tool's archive (which ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use file (GitHub releases, Nexus Mods) carries modified game files, and no executable |
+| **Downloads** | each GitHub release: the tool and two ready-to-use files for patch 1.09 (the weapon in hand, or both right-hand weapons); [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858): the ready-to-use files only (the main one, and the alternative as an optional file) |
+| **Shipped game files** | none in the repository nor in the tool's archive (which ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use files (GitHub releases, Nexus Mods) carry modified game files, and no executable |
 
 **Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
 [Command line](#command-line) · [Configuration](#configuration) · [Compatibility](#compatibility) ·
@@ -30,17 +30,20 @@ the game already has; no existing row is edited.
 | Item (`EquipParamGoods`) | 1340 | 1310, Empty Phantasm Shell | the paper animation and bullet cost are kept; its effect points to the marker (7210091) instead of an enchantment; no use-limit categories, so any weapon accepts it, elemental gems included; no stat requirement; not a hunter tool of the trophy; icon if you give an image; `bulletConsumeNum` from the settings |
 | Halo (`SpEffectParam`) | 7210090 | 1080, a weapon buff of the papers' family | lasts 2 seconds, without its magic damage bonus; being a weapon buff, it replaces the effect of an active paper |
 | Marker (`SpEffectParam`) | 7210091 | 13101, a neutral effect on self | no category, lasts 1 second: it replaces nothing on the player |
+| Repair (`SpEffectParam`), `repair: "held"` only | 7210092 | 3969, « Weapon Repair », unused in the game | effect type `stateInfo` 26 (Demon's Souls' grindstone type), `wepParamChange` 1 (right-hand weapon); only `insideDurability` is set, to −150, the value of 1330. Verified in game: only the weapon in hand is repaired |
 | Shop rows (`ShopLineupParam`) | 100018, 110018, 120018, 130018, 140018 | the Pebble row of each lineup (x0003), always on sale | item 1340, price 3000, unlimited stock, no unlock flag |
 | Event (`common.emevd`) | 72100900 | — | started by event 0 |
-| Texts (`item.msgbnd`, every language) | 1340 | — | name, short description and caption: French for the French game, English for every other language |
+| Texts (`item.msgbnd`, every language) | 1340 | — | name, short description and caption: French for the French game, English for every other language; they say which weapons are repaired, per `repair` |
 
 The Bath Messengers' script opens one of five 10000-row lineups, picked by the game's progress: the tool has a row in
 each, so it is always available.
 
-**The event.** Using the tool puts the marker on the player. Event 72100900 (appended to the game's event 0, which
-runs at each map load) waits for the marker, gives effect 1330 (the game's repair of both right-hand weapons) and the
-halo, waits for the marker to end, then starts over. The patcher refuses a `common.emevd` whose event 0 can end before
-the line it appends, or that already holds the event.
+**The event.** Using the tool puts the marker on the player. Event 72100900 (appended to the game's event 0, which runs
+at each map load) waits for the marker, gives the repair effect and the halo, waits for the marker to end, then starts
+over. The repair effect is the mod's own 7210092 (the weapon in hand) by default, or, with `repair: "both"`, the game's
+1330 « Weapon and Armor Repair » (`insideDurability` −150, `stateInfo` 146), with no row of its own: that build is
+byte-identical to the 1.0.1 ready-to-use file, item texts included. The patcher refuses a `common.emevd` whose event 0
+can end before the line it appends, or that already holds the event.
 
 **The icon.** The shipped settings name `repair-powder.png`, Dark Souls III's Repair Powder icon: that is the default. With
 `icon: null` the item keeps the Empty Phantasm Shell's, its template's. With a PNG (`icon`), the tool draws it, in BC7
@@ -132,12 +135,18 @@ is **one overlay shared by every mod**, so the tool writes into it file by file 
 
 ### Ready to use
 
-The file `bb-repair-tool-<version>-ready-1.09.zip` is on each GitHub release, next to the tool, and is the only file
-of the Nexus Mods page: Nexus's antivirus scan held the tool's executable in quarantine for another mod of the same
-author, so the tool is on GitHub only. The archive holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (26 game files:
+Two files, `bb-repair-tool-<version>-ready-1.09.zip` (repairs the weapon in hand) and
+`bb-repair-tool-<version>-ready-both-1.09.zip` (repairs both right-hand weapons), are on each GitHub release, next to
+the tool, and are the only files of the Nexus Mods page (the first as the main file, the second as an optional file):
+Nexus's antivirus scan held the tool's executable in quarantine for another mod of the same author, so the tool is on
+GitHub only. Install **only one** of them: both extract to the same `mods\RepairTool` folder (bbport) or the same
+`<game>-mods` files (shadPS4), so the second replaces the first. They replace the same 26 game files and differ by the
+item's texts, the event and the repair effect (see [How it works](#how-it-works)); each archive has 28 entries: the 26
+files, `repair-tool.json` and `README.txt`. The archive holds one folder, `RepairTool`, and no executable: `dvdroot_ps4/...` (26 game files:
 `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for 22
 languages, and the 2 menu files `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`), `repair-tool.json` (the tool's manifest, with no local path) and a README. It is built from patch 1.09
-alone, with the settings as shipped (6 bullets, Repair Powder icon), on the maintainer's PC by `release/ready.ps1`.
+alone, with the settings as shipped (6 bullets, Repair Powder icon; `repair` is `"held"`, or `"both"` for the second
+file), on the maintainer's PC by `release/ready.ps1`.
 
 - **bbport**: extract it into bbport's `mods` folder so that you get `mods\RepairTool\dvdroot_ps4`. The tool
   recognises the manifest, so `install bbport` replaces this folder and `uninstall bbport` removes it.
@@ -200,12 +209,16 @@ reads it when it builds the mod; the game never does. Without the file, or witho
 ```json
 {
   "bulletCost": 6,
+  "repair": "held",
   "icon": "repair-powder.png"
 }
 ```
 
 - **`bulletCost`**: Quicksilver Bullets consumed per use, an integer from 4 to 6 (default 6). Anything else stops the
   build with an error. The cost also appears in the item's texts.
+- **`repair`**: the weapons one use repairs. `"held"` (default): the right-hand weapon in your hand. `"both"`: both
+  right-hand weapons, as in 1.0.1. The item's texts say which. Run the install again (`install-bbport.cmd` /
+  `install-shadps4.cmd`) after changing it.
 - **`icon`**: a PNG image, path relative to the settings file; `null` or absent keeps the Empty Phantasm Shell's icon.
   The release ships `config/repair-powder.png` (Dark Souls III's Repair Powder), and the shipped file names it: replace
   that file or point `icon` to another PNG. If the file `icon` names is missing, the tool warns and keeps the shell's
@@ -250,10 +263,10 @@ Beside the executable (from a clone: beside the built one, in `bin`), optional, 
 
 1. Start the game under bbport or shadPS4, go to the Hunter's Dream and check the Bath Messengers' list: **Repair
    Powder** (Poudre de réparation in French) for 3000 echoes. Buy it, and put it in a quick item slot.
-2. Take a worn right-hand weapon, and keep at least 6 Quicksilver Bullets (or your configured cost).
+2. Take a worn right-hand weapon (two, for `repair: "both"`), and keep at least 6 Quicksilver Bullets (or your configured cost).
 3. Use the tool.
-4. Expected: a halo of about 2 seconds on the weapon, durability back to full on **both** right-hand weapons, and the
-   bullets reduced by the configured cost.
+4. Expected: a halo of about 2 seconds on the weapon, durability restored on the weapon in your hand (and only that
+   one; with `repair: "both"`, on **both** right-hand weapons), and the bullets reduced by the configured cost.
 
 Done on bbport (purchase, repair, icon). Not done yet on shadPS4: if you run it there, please report the result.
 
@@ -282,8 +295,8 @@ To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test B
 
 A new `<Version>` in `Directory.Build.props` reaching `main` is published by CI as a GitHub release (the tool, its
 SHA-256 and its attestation). The maintainer then builds, on their PC (CI has no game files), the ready-to-use file for
-patch 1.09 with `release/ready.ps1 -Upload`, which adds it to that release and starts the `Nexus Mods` workflow: it
-sends that same file to Nexus Mods. See [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+patch 1.09 with `release/ready.ps1 -Upload` (both files), which adds them to that release and starts the `Nexus Mods`
+workflow: it sends those same files to Nexus Mods. See [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Credits
 
@@ -298,8 +311,8 @@ Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainm
 Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne
 is a trademark of Sony Interactive Entertainment. This repository and the tool's archive contain **no game file**:
 the tool generates the mod on your machine from your own copy of the game; they do contain one image of another
-FromSoftware game, the Repair Powder icon (see Credits). The ready-to-use file, on the GitHub releases and on Nexus
-Mods, is the mod ready-built for patch 1.09: modified FromSoftware files. The files you generate (`out/`, `*.dcx`)
+FromSoftware game, the Repair Powder icon (see Credits). The ready-to-use files, on the GitHub releases and on Nexus
+Mods, are the mod ready-built for patch 1.09: modified FromSoftware files. The files you generate (`out/`, `*.dcx`)
 contain FromSoftware data — do not redistribute them.
 
 Code under the [MIT license](../LICENSE). The illustrations in `docs/images` show game imagery © FromSoftware / Sony
