@@ -31,6 +31,22 @@ public sealed class ToolConfigTests : IDisposable
     }
 
     [Fact]
+    public void The_repair_is_the_held_weapon_s_unless_both_is_asked()
+    {
+        Assert.Equal(RepairScope.HeldWeapon, ToolConfig.Load(Write("{}")).Repair);
+        Assert.Equal(RepairScope.HeldWeapon, ToolConfig.Load(Write("{ \"repair\": \"held\" }")).Repair);
+        Assert.Equal(RepairScope.BothWeapons, ToolConfig.Load(Write("{ \"repair\": \"both\" }")).Repair);
+    }
+
+    [Theory]
+    [InlineData("\"Both\"")]
+    [InlineData("\"all\"")]
+    [InlineData("true")]
+    [InlineData("null")]
+    public void Any_other_repair_is_refused(string value) =>
+        Assert.Throws<ModException>(() => ToolConfig.Load(Write($"{{ \"repair\": {value} }}")));
+
+    [Fact]
     public void Invalid_json_is_refused() => Assert.Throws<ModException>(() => ToolConfig.Load(Write("{ bulletCost: 5 ")));
 
     [Fact]
@@ -42,7 +58,7 @@ public sealed class ToolConfigTests : IDisposable
     {
         Assert.True(File.Exists(ToolConfig.DefaultPath));
         var shipped = ToolConfig.Load(ToolConfig.DefaultPath);
-        Assert.Equal(6, shipped.BulletCost);
+        Assert.Equal((6, RepairScope.HeldWeapon), (shipped.BulletCost, shipped.Repair));
         Assert.Equal(Path.Combine(Path.GetDirectoryName(ToolConfig.DefaultPath)!, "repair-powder.png"), shipped.IconPath);
         Assert.True(File.Exists(shipped.IconPath), "the icon the shipped settings name is shipped beside them");
     }

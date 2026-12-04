@@ -2,10 +2,21 @@ using System.Text.Json;
 
 namespace RepairTool;
 
+/// <summary>Which weapons one use repairs.</summary>
+internal enum RepairScope
+{
+    /// <summary>The right-hand weapon in hand.</summary>
+    HeldWeapon,
+
+    /// <summary>Both right-hand weapons, held or not.</summary>
+    BothWeapons,
+}
+
 /// <summary>The player's settings (<c>config/repair-tool.json</c>, beside the tool).</summary>
 /// <param name="BulletCost">Quicksilver Bullets per use.</param>
 /// <param name="IconPath">The tool's icon (PNG), absolute; null keeps the template's icon.</param>
-internal sealed record ToolConfig(int BulletCost, string? IconPath = null)
+/// <param name="Repair">The weapons one use repairs.</param>
+internal sealed record ToolConfig(int BulletCost, string? IconPath = null, RepairScope Repair = RepairScope.HeldWeapon)
 {
     public const int MinBullets = 4;
     public const int MaxBullets = 6;
@@ -28,7 +39,7 @@ internal sealed record ToolConfig(int BulletCost, string? IconPath = null)
         try
         {
             using var json = JsonDocument.Parse(File.ReadAllText(path), Options);
-            return new ToolConfig(Bullets(json.RootElement, path), Icon(json.RootElement, path));
+            return new ToolConfig(Bullets(json.RootElement, path), Icon(json.RootElement, path), Scope(json.RootElement, path));
         }
         catch (JsonException e)
         {
@@ -58,5 +69,20 @@ internal sealed record ToolConfig(int BulletCost, string? IconPath = null)
         return icon.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(icon.GetString())
             ? Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, icon.GetString()!))
             : throw new ModException($"{path} : icon vaut {icon}, il faut le chemin d'une image PNG (ou null).");
+    }
+
+    private static RepairScope Scope(JsonElement root, string path)
+    {
+        if (!root.TryGetProperty("repair", out var repair))
+        {
+            return Default.Repair;
+        }
+
+        return (repair.ValueKind == JsonValueKind.String ? repair.GetString() : null) switch
+        {
+            "held" => RepairScope.HeldWeapon,
+            "both" => RepairScope.BothWeapons,
+            _ => throw new ModException($"{path} : repair vaut {repair}, il faut \"held\" (l'arme en main) ou \"both\" (les deux armes de main droite)."),
+        };
     }
 }
