@@ -95,22 +95,25 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 
 Puis reporter `page`, `modId` et `fileId` dans `release/nexus.json` : `modId` (*Unique Mod ID*) et `fileId` (*File
 ID*) sont les identifiants de l'onglet *Advanced* du fichier (Manage → Files → ⋮ → Advanced) ; `modId` n'est pas le
-numéro de l'URL. Pour ce mod : page 858, `modId` `11630771438426`, `fileId` `8509605`. Vérifier avec
-`python -m release.nexus check --version <version>`.
+numéro de l'URL. Pour ce mod : page 858, `modId` `11630771438426`, `fileId` `8509605` (`ready`) et `8521524`
+(`ready-both`). Vérifier avec `python -m release.nexus check --version <version>`.
 
-**Premier envoi du fichier `ready-both`, par l'API** (1.1.0) : une fois son archive sur la release GitHub, le workflow
-le crée sur Nexus, une seule fois, avec la clé de l'environnement `nexus-mods` :
+**Premier envoi du fichier `ready-both`, par l'API** : fait le 2026-12-04 avec la 1.1.0. Le workflow l'a créé sur
+Nexus, une seule fois, avec la clé de l'environnement `nexus-mods` :
 
 ```sh
-gh workflow run nexus.yml --ref main -f version=<version> -f create=ready-both
+gh workflow run nexus.yml --ref main -f version=1.1.0 -f create=ready-both
 ```
 
 Il vérifie l'archive contre son SHA-256, refuse si un fichier de la page porte déjà ce nom (quelle que soit la
-version), l'envoie (catégorie *Optional*, téléchargement par gestionnaire de mods comme le fichier principal), relit
-la version créée et donne l'identifiant à reporter : `"fileId"` de `ready-both` dans `release/nexus.json`, par une PR.
-Tant qu'il vaut `null`, le workflow ne publie que `ready` et rappelle cette commande. À la main, si besoin
-(`NEXUS_API_KEY` dans l'environnement) :
-`python -m release.nexus create --file ready-both --version <version> --archive <archive>`.
+version) et l'envoie (catégorie *Optional*, téléchargement par gestionnaire de mods comme le fichier principal). L'API
+de création renvoie deux identifiants (`id` 11630771441446, `game_scoped_id` 3878, le numéro du fichier dans le
+code de la page) mais pas le *File ID* que prennent les versions : la relecture échoue (HTTP 404) et le job finit en
+erreur, fichier créé. Le *File ID* se relève dans l'onglet *Advanced* du fichier (`8521524`) et se reporte dans
+`"fileId"` de `ready-both` (`release/nexus.json`), par une PR : le push qui suit doit trouver la version déjà sur
+Nexus. Ne jamais relancer `create` pour un fichier déjà créé. Pour un fichier futur, même commande avec sa clé ; à la
+main, si besoin (`NEXUS_API_KEY` dans l'environnement) :
+`python -m release.nexus create --file <clé> --version <version> --archive <archive>`.
 
 ## Images
 

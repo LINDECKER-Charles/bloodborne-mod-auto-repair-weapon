@@ -2,9 +2,11 @@
 
 The API creates a file without looking for an existing one: the files of the mod are listed first, and one whose name
 follows the declared template, whatever its version, stops the creation before anything is sent. The API returns two
-identifiers for the file created; the one that reads its version back, with the weight of the archive, is the `fileId`
-to report in `release/nexus.json`, by hand. Installation through mod managers follows the latest version of the main
-file. Past the creation, any failure says so: running `create` again would be refused by the listing anyway."""
+identifiers for the file created (`id`, `game_scoped_id`); either is tried to read its version back. Neither is the
+*File ID* of the file's Advanced tab, the one `/mod-files/{id}/versions` takes: when neither reads back, as on the
+first creation (2026-12-04, HTTP 404 for both), that File ID is reported in `release/nexus.json` by hand. Installation
+through mod managers follows the latest version of the main file. Past the creation, any failure says so: running
+`create` again would be refused by the listing anyway."""
 
 import re
 import time
@@ -36,8 +38,8 @@ def create(api, plan, file, main, report, wait=time.sleep):
         report_scan(published, version, report)
     except ValueError as error:
         raise ValueError(f"{error} Le fichier « {file} » existe pourtant sur Nexus Mods : ne pas relancer create, "
-                         "reporter dans release/nexus.json celui de ses identifiants que montre son onglet "
-                         "Advanced.") from None
+                         "reporter dans release/nexus.json le File ID de son onglet Advanced (Manage, Files, "
+                         "Advanced), que l'API de création ne renvoie pas.") from None
 
 
 def matching_files(files, declaration):

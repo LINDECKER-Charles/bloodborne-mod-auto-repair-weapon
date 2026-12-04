@@ -10,7 +10,7 @@
       "description": "docs/nexus/ready-description.txt"
     },
     "ready-both": {
-      "fileId": null,
+      "fileId": "8521524",
       "category": "optional",
       "displayName": "Repair Tool {version} - both weapons (game 1.09)",
       "archiveName": "bb-repair-tool-{version}-ready-both-1.09.zip",
