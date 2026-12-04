@@ -119,11 +119,16 @@ main, si besoin (`NEXUS_API_KEY` dans l'environnement) :
 
 Ordre de la galerie ; `cover.png` en image principale (vignette des listes, recadrée au centre) :
 
-1. `cover.png` — vignette du mod : la Poudre de réparation au centre, des balles à l'objet aux armes réparées.
+1. `cover.png` — vignette du mod : la Poudre de réparation au centre, des balles à l'objet à l'arme tenue en main,
+   réparée.
 2. `item.png` — la fiche de l'objet (icône, nom, textes) et sa ligne dans la boutique des Messagers du bain.
 3. `how-it-works.png` — acheter, utiliser, réparer.
 4. `banner.png` — titre et promesse.
 5. `install.png` — les deux façons d'installer : « Ready to use » (GitHub ou Nexus Mods) et « With the tool » (GitHub).
+
+Le bandeau d'en-tête de la page (*Header*, 1300 × 372) est `cover.png` recadré par le formulaire *Media* sur la
+rangée balles, objet, arme, étiquettes comprises. Il ne suit pas la galerie : le refaire quand `cover.png` change (la
+1.1.0 l'a refait). Une image ajoutée se place en fin de galerie : pour réordonner, retirer puis renvoyer.
 
 `legendary-run.png` n'entre **pas** dans la galerie : elle illustre la section *My other mods and projects* au bas de
 la description (cliquable vers <https://bloodborne-legendary-run.com/en/download>).
