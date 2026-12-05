@@ -26,9 +26,9 @@ wiki page that shows it.
 ## Repair Powder icon
 
 The item's icon, `assets/repair-powder.png` in this repository (shipped with the tool as `config/repair-powder.png`),
-is the Repair Powder of **Dark Souls III, © FromSoftware / Bandai Namco Entertainment**, as published on the Dark Souls
-Wiki (Fandom): https://static.wikia.nocookie.net/darksouls/images/0/0e/Repair_Powder_%28DSIII%29.png. It is not covered
-by the MIT license of the code.
+is an original image made for this mod with generative AI (the image generation of OpenAI's Codex): a whetstone in its
+leather sheath beside a pouch of powder, on a transparent background, cropped to the object and reduced to 512×512. It
+comes from no game.
 
 ## Item icons
 

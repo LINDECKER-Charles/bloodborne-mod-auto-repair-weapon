@@ -6,8 +6,8 @@ where it is sold).
 ## Ground rules
 
 - **No game files, ever.** Do not commit, attach or paste `.dcx`, `.bnd`, `.param`, `.fmg`, `.emevd`, `.tpf` files or
-  the tool's output (`out/`). The repository and the tool's archive contain code and one icon image (Dark Souls III's
-  Repair Powder, `assets/repair-powder.png`); the mod is built on each player's machine from their own files. The one
+  the tool's output (`out/`). The repository and the tool's archive contain code and one icon image (the Repair Powder's,
+  made for this mod, `assets/repair-powder.png`); the mod is built on each player's machine from their own files. The one
   exception is the ready-to-use files (no executable), built by the maintainer outside the repository
   (`release/ready.ps1`) and published on the GitHub release and on Nexus Mods (the only files of its page).
 - Tests that need the game read it from `BB_GAME_DIR` and are skipped without it, so CI never needs game files.

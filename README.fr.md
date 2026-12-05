@@ -52,8 +52,9 @@ tenue en main est réparée**. Confirmé en jeu sous bbport : achat, réparation
 - **Toute arme**, gemmes élémentaires comprises : les limites d'usage des papiers sont retirées. Les armes à feu ne
   s'usent pas.
 - **Remplace l'effet d'un papier actif** sur l'arme, comme le ferait un autre papier.
-- **Icône** : la Poudre de réparation de Dark Souls III, livrée avec l'outil (`config/repair-powder.png`). Mets ta
-  propre image PNG (`icon` dans le même fichier), ou `null` pour celle de la Carapace de fantasme vide.
+- **Icône** : une pierre à aiguiser dans son étui de cuir, à côté d'un sachet de poudre, faite pour ce mod et livrée
+  avec l'outil (`config/repair-powder.png`). Mets ta propre image PNG (`icon` dans le même fichier), ou `null` pour
+  celle de la Carapace de fantasme vide.
 
 ## Installation
 
@@ -139,7 +140,7 @@ de jeu, un mod installé pour shadPS4 est aussi actif sous bbport : seul `uninst
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans l'outil (hors une image d'icône de Dark Souls III) : l'outil génère
+    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans l'outil : l'outil génère
     le mod depuis tes propres fichiers du jeu. Le fichier prêt à l'emploi (releases GitHub, Nexus Mods) porte les
     fichiers modifiés, construits de la même façon depuis la version 1.09, et aucun exécutable.</td>
     <td width="50%" valign="top"><b>En ligne</b><br>Seuls des fichiers de jeu locaux changent, rien n'est envoyé au
@@ -173,4 +174,4 @@ Fonctionnement interne, ligne de commande, configuration, compatibilité, test e
 Bloodborne est une marque de Sony Interactive Entertainment. Code sous [licence MIT](LICENSE). Les illustrations
 montrent des images du jeu © FromSoftware / Sony Interactive Entertainment, via bloodborne-wiki.com, et le logo
 Bloodborne Legendary Run appartient à son projet : ni les unes ni l'autre ne relèvent de la licence MIT
-([crédits](docs/images/CREDITS.md)). Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark Souls Wiki (Fandom) ; elle ne relève pas de la licence MIT.</sub>
+([crédits](docs/images/CREDITS.md)). L'icône de la Poudre de réparation est une image originale, faite pour ce mod avec une IA générative.</sub>

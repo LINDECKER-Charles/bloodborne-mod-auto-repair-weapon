@@ -14,7 +14,7 @@
 | **Files replaced** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<language>/item.msgbnd.dcx` for each language (22 in patch 1.09); with an icon (the default), also `menu/menu_knowledge_00184.tpf.dcx` and `menu/common.tpf.dcx`: 26 files, 24 with `icon: null` |
 | **Tool** | `bb-repair-tool`, self-contained Windows x64 executable, offline, built with .NET 10 |
 | **Downloads** | each GitHub release: the tool and two ready-to-use files for patch 1.09 (the weapon in hand, or both right-hand weapons); [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858): the ready-to-use files only (the main one, and the alternative as an optional file) |
-| **Shipped game files** | none in the repository nor in the tool's archive (which ships one icon image from Dark Souls III, `config/repair-powder.png`); only the ready-to-use files (GitHub releases, Nexus Mods) carry modified game files, and no executable |
+| **Shipped game files** | none in the repository nor in the tool's archive (which ships one icon image made for this mod, `config/repair-powder.png`); only the ready-to-use files (GitHub releases, Nexus Mods) carry modified game files, and no executable |
 
 **Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
 [Command line](#command-line) · [Configuration](#configuration) · [Compatibility](#compatibility) ·
@@ -45,7 +45,7 @@ over. The repair effect is the mod's own 7210092 (the weapon in hand) by default
 byte-identical to the 1.0.1 ready-to-use file, item texts included. The patcher refuses a `common.emevd` whose event 0
 can end before the line it appends, or that already holds the event.
 
-**The icon.** The shipped settings name `repair-powder.png`, Dark Souls III's Repair Powder icon: that is the default. With
+**The icon.** The shipped settings name `repair-powder.png`, the Repair Powder's icon made for this mod: that is the default. With
 `icon: null` the item keeps the Empty Phantasm Shell's, its template's. With a PNG (`icon`), the tool draws it, in BC7
 with PS4 tiling, into two places: the picture used by the item's details and the quick item slot
 (`menu/menu_knowledge_00184.tpf.dcx`, a game icon that no item uses), and cell 184 of the small-icon atlas
@@ -220,7 +220,7 @@ reads it when it builds the mod; the game never does. Without the file, or witho
   right-hand weapons, as in 1.0.1. The item's texts say which. Run the install again (`install-bbport.cmd` /
   `install-shadps4.cmd`) after changing it.
 - **`icon`**: a PNG image, path relative to the settings file; `null` or absent keeps the Empty Phantasm Shell's icon.
-  The release ships `config/repair-powder.png` (Dark Souls III's Repair Powder), and the shipped file names it: replace
+  The release ships `config/repair-powder.png` (the Repair Powder's icon), and the shipped file names it: replace
   that file or point `icon` to another PNG. If the file `icon` names is missing, the tool warns and keeps the shell's
   icon. The image is framed and fitted into the game's icon
   sizes.
@@ -304,14 +304,14 @@ Thanks to the FromSoftware modding community, whose tools and documentation (Smi
 Paramdex) map these formats. The tool reads the param definitions shipped with the game itself (PARAMDEF) and depends
 on no third-party modding library.
 
-Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki (Fandom); not covered by the MIT license. Source: <https://static.wikia.nocookie.net/darksouls/images/0/0e/Repair_Powder_%28DSIII%29.png>.
+The Repair Powder icon, a whetstone in its leather sheath beside a pouch of powder, is an original image made for this mod
+with generative AI ([image credits](images/CREDITS.md#repair-powder-icon)).
 
 ## Legal
 
 Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne
 is a trademark of Sony Interactive Entertainment. This repository and the tool's archive contain **no game file**:
-the tool generates the mod on your machine from your own copy of the game; they do contain one image of another
-FromSoftware game, the Repair Powder icon (see Credits). The ready-to-use files, on the GitHub releases and on Nexus
+the tool generates the mod on your machine from your own copy of the game. The ready-to-use files, on the GitHub releases and on Nexus
 Mods, are the mod ready-built for patch 1.09: modified FromSoftware files. The files you generate (`out/`, `*.dcx`)
 contain FromSoftware data — do not redistribute them.
 
