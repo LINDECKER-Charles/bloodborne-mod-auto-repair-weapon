@@ -8,7 +8,7 @@ repairs {REPAIRS_EN}, with a 2-second halo on the weapon, for 6 Quicksilver Bull
 elemental gems included.
 
 This is the mod already built, for Bloodborne PS4 CUSA03173 at patch 1.09, with the default settings (6 bullets,
-Repair Powder icon, from Dark Souls III). It replaces these game files: param\gameparam\gameparam.parambnd.dcx,
+Repair Powder icon). It replaces these game files: param\gameparam\gameparam.parambnd.dcx,
 event\common.emevd.dcx, msg\<language>\item.msgbnd.dcx for every language, and the icon files
 menu\menu_knowledge_00184.tpf.dcx and menu\common.tpf.dcx (26 files in all).
 
@@ -50,8 +50,7 @@ COMPATIBILITY
   or remove this one under bbport and shadPS4.
 
 This file contains FromSoftware data: please do not re-upload it. Link the mod page instead.
-Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki (Fandom);
-not covered by the MIT license.
+The Repair Powder icon is an original image made for this mod with generative AI.
 
 === FRANÇAIS ===
 
@@ -60,7 +59,7 @@ toujours disponible. Un usage répare {REPAIRS_FR}, avec un halo de 2 secondes s
 Balles de vif-argent. Toute arme, gemmes élémentaires comprises.
 
 C'est le mod déjà construit, pour Bloodborne PS4 CUSA03173 en version 1.09, avec les réglages par défaut (6 balles,
-icône de la Poudre de réparation, de Dark Souls III). Il remplace ces fichiers du jeu :
+icône de la Poudre de réparation). Il remplace ces fichiers du jeu :
 param\gameparam\gameparam.parambnd.dcx, event\common.emevd.dcx, msg\<langue>\item.msgbnd.dcx pour chaque langue, et les
 fichiers d'icône menu\menu_knowledge_00184.tpf.dcx et menu\common.tpf.dcx (26 fichiers au total).
 
@@ -103,5 +102,4 @@ COMPATIBILITÉ
   peut remplacer ou retirer celui-ci sous bbport et shadPS4.
 
 Ce fichier contient des données de FromSoftware : merci de ne pas le réuploader. Partage plutôt la page du mod.
-Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark Souls
-Wiki (Fandom) ; elle ne relève pas de la licence MIT.
+L'icône de la Poudre de réparation est une image originale, faite pour ce mod avec une IA générative.
