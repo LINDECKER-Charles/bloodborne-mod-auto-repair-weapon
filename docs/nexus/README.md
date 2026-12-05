@@ -128,8 +128,14 @@ Ordre de la galerie ; `cover.png` en image principale (vignette des listes, reca
    (GitHub) et « With Legendary Run » (page Modding de l'application Windows).
 
 Le bandeau d'en-tête de la page (*Header*, 1300 × 372) est `cover.png` recadré par le formulaire *Media* sur la
-rangée balles, objet, arme, étiquettes comprises. Il ne suit pas la galerie : le refaire quand `cover.png` change (la
-1.1.0 l'a refait). Une image ajoutée se place en fin de galerie : pour réordonner, retirer puis renvoyer.
+rangée balles, objet, arme, étiquettes comprises (x 5, y 334, 1910 × 546 sur la planche 1920 × 1080). Il ne suit pas
+la galerie : le refaire quand `cover.png` change (la 1.1.0 et la 1.2.0 l'ont refait). Son menu n'offre que *Delete* :
+le supprimer, puis envoyer l'image déjà recadrée à 1300 × 372, que le formulaire prend entière.
+
+La galerie se range par identifiant d'image, donc par ordre d'envoi, et la première image sert de vignette. Plusieurs
+images envoyées d'un coup partent en parallèle et reçoivent leurs identifiants dans le désordre : envoyer les images
+**une à une**, dans l'ordre ci-dessus, et attendre chacune. Pour remplacer une image, envoyer d'abord les nouvelles,
+puis retirer les anciennes ; une image gardée en tête de galerie le reste.
 
 `legendary-run.png` n'entre **pas** dans la galerie : elle illustre la section *My other mods and projects* au bas de
 la description (cliquable vers <https://bloodborne-legendary-run.com/en/download>).
