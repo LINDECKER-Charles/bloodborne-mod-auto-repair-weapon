@@ -54,10 +54,10 @@ game yet.** Didn't work for you?
 
 ## Install
 
-<p align="center"><img src="docs/images/install.png" alt="Two ways to install: ready to use from GitHub or Nexus Mods, or with the tool from GitHub" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Three ways to install: ready to use from GitHub or Nexus Mods, with the tool from GitHub, or with the Bloodborne Legendary Run Windows app" width="100%"></p>
 
 Requires **bbport** or **shadPS4** and Bloodborne PS4 (CUSA03173, patch 1.09). Pick **one target per game**: bbport
-also loads shadPS4's `<game>-mods` folder, so installing for both would add the mod twice. Two ways:
+also loads shadPS4's `<game>-mods` folder, so installing for both would add the mod twice. Three ways:
 
 ### 1. Ready to use, from GitHub or Nexus Mods
 
@@ -110,6 +110,23 @@ changing another mod, run the install again.
 > [build from source](docs/TECHNICAL.md#development). To check the download:
 > [verify a release](SECURITY.md#verify-a-release).
 
+### 3. With Bloodborne Legendary Run, Windows app
+
+The [Bloodborne Legendary Run](https://bloodborne-legendary-run.com/en/download) Windows app runs the tool for you: its
+**Modding** page downloads `bb-repair-tool-<version>-win-x64.zip` from the latest release and builds the mod from your
+own game, with the default settings (6 bullets, the weapon in hand, the Repair Powder icon).
+
+1. **Sign in** and open **Modding**. The app finds bbport (shown as "Bloodborne PC Port") and Bloodborne in
+   shadPS4 by itself.
+2. **Close** the game and bbport's launcher, then click **Install** next to your target. The build takes 1–2 min.
+3. **Launch the game.** The same page shows new versions (**Update**), and enables, disables or uninstalls the mod.
+
+Under bbport, launch the game once first, as for the tool; the mod builds on your other mods, so reinstall it from the
+page after changing them. For your own bullet cost, both weapons or your own icon, take the tool. Use one way at a time:
+if you installed the mod by hand, uninstall it first. With [Auto-refill from
+Storage](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage) as well, install Auto-refill first;
+under bbport, launch the game once before installing Repair Tool, so that it builds on top of Auto-refill.
+
 ## Uninstall
 
 1. **Sell or throw away every Repair Powder** you carry and keep in storage: without the mod, the game no longer
@@ -123,6 +140,7 @@ changing another mod, run the install again.
        manifest;
      - **shadPS4** — `uninstall-shadps4.cmd`: it removes the tool's files from `<game>-mods`, puts back the files of
        other mods it was built on, and removes the folders it leaves empty.
+   - **with Bloodborne Legendary Run**: click **Uninstall** on its **Modding** page.
 3. **Restart the game.**
 
 The tool removes only what it wrote, and stops without changing anything if a file is not its own (replaced by another

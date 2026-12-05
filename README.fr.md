@@ -57,10 +57,10 @@ tenue en main est réparée**. Confirmé en jeu sous bbport : achat, réparation
 
 ## Installation
 
-<p align="center"><img src="docs/images/install.png" alt="Deux façons d'installer : prêt à l'emploi depuis GitHub ou Nexus Mods, ou avec l'outil depuis GitHub" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Trois façons d'installer : prêt à l'emploi depuis GitHub ou Nexus Mods, avec l'outil depuis GitHub, ou avec l'application Windows Bloodborne Legendary Run" width="100%"></p>
 
 Demande **bbport** ou **shadPS4** et Bloodborne PS4 (CUSA03173, version 1.09). Choisis **une seule cible par jeu** :
-bbport charge aussi le dossier `<jeu>-mods` de shadPS4, donc installer pour les deux ajouterait le mod deux fois. Deux
+bbport charge aussi le dossier `<jeu>-mods` de shadPS4, donc installer pour les deux ajouterait le mod deux fois. Trois
 façons :
 
 ### 1. Prêt à l'emploi, depuis GitHub ou Nexus Mods
@@ -116,6 +116,27 @@ ou modifié un autre mod, relancer l'installation.
 > [compiler depuis les sources](docs/TECHNICAL.fr.md#développement). Pour vérifier le téléchargement :
 > [vérifier une release](SECURITY.md#verify-a-release) (en anglais).
 
+### 3. Avec Bloodborne Legendary Run, application Windows
+
+L'application Windows [Bloodborne Legendary Run](https://bloodborne-legendary-run.com/fr/download) lance l'outil pour
+toi : sa page **Modding** télécharge `bb-repair-tool-<version>-win-x64.zip` depuis la dernière release et construit le
+mod depuis ton propre jeu, avec les réglages par défaut (6 balles, l'arme tenue en main, l'icône de la Poudre de
+réparation).
+
+1. **Se connecter** et ouvrir **Modding**. L'application trouve seule bbport (affiché « Bloodborne PC Port ») et
+   Bloodborne dans shadPS4.
+2. **Fermer** le jeu et le lanceur de bbport, puis cliquer sur **Installer** à côté de ta cible. La construction
+   prend 1 à 2 min.
+3. **Lancer le jeu.** La même page signale les nouvelles versions (**Mettre à jour**), active, désactive et
+   désinstalle le mod.
+
+Sous bbport, lance d'abord le jeu une fois, comme pour l'outil ; le mod se construit sur tes autres mods, donc
+réinstalle-le depuis la page après les avoir changés. Pour ton coût en balles, les deux armes ou ta propre icône,
+prendre l'outil. Une seule façon à la fois : si tu as installé le mod à la main, désinstalle-le d'abord. Avec
+[Auto-refill from Storage](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage) aussi, installe
+d'abord Auto-refill ; sous bbport, lance le jeu une fois avant d'installer Repair Tool, pour qu'il se construise
+par-dessus.
+
 ## Désinstallation
 
 1. **Vendre ou jeter toutes les Poudres de réparation** portées et stockées : sans le mod, le jeu ne connaît plus
@@ -129,6 +150,7 @@ ou modifié un autre mod, relancer l'installation.
        manifeste de l'outil ;
      - **shadPS4** — `uninstall-shadps4.cmd` : il retire les fichiers de l'outil de `<jeu>-mods`, remet en place
        ceux des autres mods sur lesquels il était construit, et supprime les dossiers qu'il laisse vides.
+   - **avec Bloodborne Legendary Run** : cliquer sur **Désinstaller** dans sa page **Modding**.
 3. **Relancer le jeu.**
 
 L'outil ne retire que ce qu'il a posé, et s'arrête sans rien changer si un fichier n'est pas le sien (remplacé depuis

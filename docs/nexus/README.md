@@ -124,7 +124,8 @@ Ordre de la galerie ; `cover.png` en image principale (vignette des listes, reca
 2. `item.png` — la fiche de l'objet (icône, nom, textes) et sa ligne dans la boutique des Messagers du bain.
 3. `how-it-works.png` — acheter, utiliser, réparer.
 4. `banner.png` — titre et promesse.
-5. `install.png` — les deux façons d'installer : « Ready to use » (GitHub ou Nexus Mods) et « With the tool » (GitHub).
+5. `install.png` — les trois façons d'installer : « Ready to use » (GitHub ou Nexus Mods), « With the tool »
+   (GitHub) et « With Legendary Run » (page Modding de l'application Windows).
 
 Le bandeau d'en-tête de la page (*Header*, 1300 × 372) est `cover.png` recadré par le formulaire *Media* sur la
 rangée balles, objet, arme, étiquettes comprises. Il ne suit pas la galerie : le refaire quand `cover.png` change (la
