@@ -8,26 +8,47 @@
   .scene { background-image: url("captures/dream-graves.png"); background-position: center 40%; filter: saturate(0.45) sepia(0.12) brightness(0.42) blur(3px); transform: scale(1.04); }
   .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.88), rgba(12, 14, 15, 0.55) 50%, rgba(12, 14, 15, 0.92)); }
 
-  .ways { position: absolute; left: 150px; right: 150px; top: 290px; bottom: 170px; display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr); gap: 28px; }
-  .ways .panel { padding: 46px 52px 0; }
-  .ways h2 { margin-top: 12px; font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.05; letter-spacing: 0.01em; }
+  .plate-head { top: 64px; display: flex; align-items: baseline; justify-content: space-between; }
+  .plate-head .title { font-size: 84px; }
+  .plate-head .eyebrow { margin-bottom: 0; }
 
-  .steps { margin-top: 30px; display: flex; flex-direction: column; gap: 26px; list-style: none; }
-  .steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; }
-  .steps .n { font-family: var(--display); font-weight: 400; font-size: 58px; line-height: 0.82; color: var(--gold-sheen); text-shadow: 0 0 18px rgba(201, 162, 94, 0.3); }
-  .steps h3 { font-family: var(--display); font-weight: 500; font-size: 38px; line-height: 1.1; letter-spacing: 0.02em; }
-  .steps p { margin-top: 8px; font-size: 26px; font-weight: 300; color: var(--parchment); }
-  .steps code { display: inline-block; margin-top: 10px; font-size: 21px; white-space: nowrap; }
-  .steps .drop { margin-top: 12px; display: flex; flex-direction: column; gap: 14px; }
-  .steps .drop > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .steps .drop .row { display: flex; flex-direction: row; align-items: center; gap: 12px; }
-  .steps .drop .folder { min-width: 104px; text-align: center; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); padding: 6px 10px; border: 1px solid var(--hairline-strong); background: rgba(0, 0, 0, 0.4); white-space: nowrap; }
-  .steps .drop code { margin-top: 0; }
-  .steps .drop small { font-size: 22px; font-weight: 300; color: var(--parchment); line-height: 1.25; }
+  .panel { padding: 34px 46px 0; }
+  .panel h2 { margin-top: 8px; font-family: var(--display); font-weight: 500; font-size: 46px; line-height: 1.05; letter-spacing: 0.01em; }
 
-  .steps .drop .row.sub { margin-left: 116px; }
-  .steps .drop .to { font-size: 26px; color: var(--ash); }
-  .foot { position: absolute; left: 150px; right: 150px; bottom: 98px; font-size: 23px; font-weight: 300; color: var(--parchment); text-align: center; }
+  .steps { margin-top: 22px; display: flex; flex-direction: column; gap: 16px; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: start; }
+  .steps .n { font-family: var(--display); font-weight: 400; font-size: 50px; line-height: 0.82; color: var(--gold-sheen); text-shadow: 0 0 18px rgba(201, 162, 94, 0.3); }
+  .steps h3 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: 0.02em; }
+  .steps p { margin-top: 4px; font-size: 24px; font-weight: 300; color: var(--parchment); }
+
+  .drop { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+  .drop > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .drop .row, .row { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+  .row.sub { margin-left: 116px; }
+  .folder { min-width: 104px; text-align: center; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); padding: 6px 10px; border: 1px solid var(--hairline-strong); background: rgba(0, 0, 0, 0.4); white-space: nowrap; }
+  .drop code { font-size: 21px; white-space: nowrap; }
+  .to { font-size: 26px; color: var(--ash); }
+
+  /* The two manual ways, side by side. */
+  .ways { position: absolute; left: 150px; right: 150px; top: 196px; height: 458px; display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr); gap: 24px; }
+
+  /* The app: a full-width band, edged in brass. */
+  .app { position: absolute; left: 150px; right: 150px; top: 676px; height: 232px; display: grid; grid-template-columns: 590px minmax(0, 1fr); align-items: center; padding: 0 46px; border-color: rgba(201, 162, 94, 0.5); background: linear-gradient(100deg, rgba(26, 11, 6, 0.86), rgba(8, 9, 10, 0.78) 55%); }
+  .app .brand { display: flex; align-items: center; gap: 14px; }
+  /* The logo masked by its own luminance: its black ground melts into the band. */
+  .app .logo { flex: none; width: 104px; height: 104px; margin-left: -10px; -webkit-mask: url("../blr-logo.png") center / contain no-repeat; mask: url("../blr-logo.png") center / contain no-repeat luminance; filter: brightness(1.6); mix-blend-mode: screen; }
+  .app .eyebrow { white-space: nowrap; font-size: 20px; letter-spacing: 0.2em; }
+  .app h2 { margin-top: 8px; font-size: 42px; white-space: nowrap; }
+  .app h2 em { font-style: normal; color: var(--gold-sheen); }
+  .app .steps { margin-top: 0; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 28px; padding-left: 32px; border-left: 1px solid var(--hairline); }
+  .app .steps li { grid-template-columns: 66px minmax(0, 1fr); }
+  .app .steps .n { font-size: 46px; }
+  .app .steps h3 { font-size: 30px; white-space: nowrap; }
+  .app .steps p { font-size: 22px; }
+  .app .steps .row { margin-top: 12px; gap: 10px; }
+  .app .steps .folder { min-width: 0; }
+
+  .foot { position: absolute; left: 150px; right: 150px; bottom: 92px; font-size: 23px; font-weight: 300; color: var(--parchment); text-align: center; }
   .foot .nowrap { white-space: nowrap; }
 </style>
 </head>
@@ -37,6 +58,7 @@
   <div class="content">
     <header class="plate-head">
       <h1 class="title">Install</h1>
+      <div class="eyebrow">Three ways &middot; pick one</div>
     </header>
 
     <section class="ways">
@@ -92,6 +114,41 @@
         </ol>
       </div>
     </section>
+
+    <section class="panel app">
+      <div class="brand">
+        <img class="logo" src="../blr-logo.png" alt="">
+        <div>
+          <div class="eyebrow">Windows app &middot; your own dump</div>
+          <h2>With <em>Legendary Run</em></h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="n">I</div>
+          <div>
+            <h3>Open Modding</h3>
+            <p>Signed in</p>
+          </div>
+        </li>
+        <li>
+          <div class="n">II</div>
+          <div>
+            <h3>Install</h3>
+            <div class="row"><span class="folder">bbport</span><span class="folder">shadPS4</span></div>
+            <p>Game closed, 1&ndash;2 min</p>
+          </div>
+        </li>
+        <li>
+          <div class="n">III</div>
+          <div>
+            <h3>Play</h3>
+            <p>Update or uninstall in one click</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
     <p class="foot">Bloodborne PS4 CUSA03173 &middot; game files only, no executable patch &middot; one target per game: bbport also loads <span class="nowrap">&lt;game&gt;-mods</span></p>
   </div>
   <div class="grain"></div>

@@ -10,6 +10,7 @@
 [*][b]4 to 6 Quicksilver Bullets per use[/b], 6 by default, set in a settings file.
 [*][b]Any weapon[/b], elemental gems included: the papers' use limits are removed. Firearms do not wear out.
 [*][b]Ready to use[/b] from this page for patch 1.09, no executable. The [b]tool[/b] that builds it on top of your other mods is on GitHub.
+[*][b]Or let [url=https://bloodborne-legendary-run.com/en/download]Bloodborne Legendary Run[/url] install it[/b]: the Windows app builds it from your own game, then updates, disables or uninstalls it in one click.
 [/list]
 
 [center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/main/docs/images/item.png[/img][/center]
@@ -26,11 +27,12 @@ Buy Repair Powder from the Bath Messengers (it is called [b]Poudre de réparatio
 
 [line]
 
-[size=4][b]Ready to use or tool?[/b][/size]
+[size=4][b]Ready to use, tool or app?[/b][/size]
 
 [list]
 [*][b]This page, ready to use (game 1.09)[/b]: the mod already built, with the default settings (6 bullets, Repair Powder icon). The main file repairs the weapon in your hand; the optional file repairs both right-hand weapons. Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b] or [b]shadPS4[/b]. Nothing to run, no executable. It replaces whole game files (menu/common.tpf.dcx among them): do not combine it with another mod that replaces the same ones, a menu icon mod included.
 [*][b]bb-repair-tool, for Windows, on GitHub[/b]: the tool. Choose the bullet cost (4 to 6), the weapons repaired (the weapon in hand, or both) and your own icon, play with other mods that change the same files (it builds on top of them), or play another version of the game. Needs your own dump of Bloodborne (CUSA03173) and Windows 10/11 x64; it is self-contained, no .NET install needed. Download it from the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/releases/latest]latest GitHub release[/url]: it is not offered on Nexus Mods.
+[*][b]Bloodborne Legendary Run, Windows app[/b]: the same tool, run for you. Its [b]Modding[/b] page downloads the tool from the latest GitHub release, builds the mod from your own dump with the default settings and installs it; it then shows new versions, and updates, disables or uninstalls the mod in one click.
 [/list]
 
 [center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/main/docs/images/install.png[/img][/center]
@@ -60,11 +62,21 @@ Pick one target per game: bbport also loads shadPS4's -mods folder. Install [b]o
 
 [b]plan-bbport.cmd[/b] and [b]plan-shadps4.cmd[/b] show what the tool would build, without installing anything. After adding or changing another mod, run the install again.
 
+[size=4][b]Installation — Bloodborne Legendary Run (Windows app)[/b][/size]
+
+[list=1]
+[*]Install [url=https://bloodborne-legendary-run.com/en/download]Bloodborne Legendary Run[/url] for Windows, sign in and open the [b]Modding[/b] page. It finds bbport (shown as "Bloodborne PC Port") and Bloodborne in shadPS4 by itself.
+[*]Close the game and bbport's launcher, then click [b]Install[/b] next to the target you play. The app downloads the tool and builds the mod from your own game: 1–2 min.
+[*]Launch the game. The page then shows [b]Enabled[/b], and offers [b]Update[/b] when a new version is out.
+[/list]
+
+The app uses the default settings: 6 bullets, the weapon in hand, the Repair Powder icon. For your own bullet cost, both weapons or your own icon, use the tool. Under bbport, launch the game once first, as for the tool; the mod builds on your other mods, so reinstall it from the page after changing them (the page reminds you). Use one way at a time: if you installed the mod by hand, uninstall it first. With [url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url] as well, install Auto-refill first; under bbport, launch the game once before installing Repair Tool, so that it builds on top of Auto-refill.
+
 [size=4][b]Uninstall[/b][/size]
 
 [list=1]
 [*][b]Sell or throw away every Repair Powder[/b], carried and in storage: without the mod, the game no longer knows the item.
-[*]Ready to use: delete mods\RepairTool (bbport), or the copied files and <game>-mods\.repair-tool (shadPS4). Tool: double-click [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b] (or drop the same folder as for the install). bbport: it deletes mods\RepairTool, only if that folder holds the tool's manifest. shadPS4: it removes only the tool's files from <game>-mods, puts back the files of other mods it was built on, and stops without changing anything if one of its files was replaced since.
+[*]Ready to use: delete mods\RepairTool (bbport), or the copied files and <game>-mods\.repair-tool (shadPS4). Tool: double-click [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b] (or drop the same folder as for the install). bbport: it deletes mods\RepairTool, only if that folder holds the tool's manifest. shadPS4: it removes only the tool's files from <game>-mods, puts back the files of other mods it was built on, and stops without changing anything if one of its files was replaced since. Bloodborne Legendary Run: click [b]Uninstall[/b] on its Modding page.
 [*]Restart the game.
 [/list]
 
@@ -90,8 +102,8 @@ Only local game files change; nothing is sent to the server and the executable i
 [b]Does it touch my save?[/b]
 The mod only changes game data files and never touches saves. Sell or throw away your Repair Powder before uninstalling.
 
-[b]Ready to use or tool?[/b]
-The file on this page fits most players: patch 1.09, default settings, nothing to run. The tool, on GitHub, builds the mod from your own files instead, with your bullet cost and icon, on top of your other mods.
+[b]Ready to use, tool or app?[/b]
+The file on this page fits most players: patch 1.09, default settings, nothing to run. The tool, on GitHub, builds the mod from your own files instead, with your bullet cost and icon, on top of your other mods. Bloodborne Legendary Run's Windows app runs that tool for you, with the default settings, and updates the mod when a new version is out.
 
 [b]Why is the tool not on this page?[/b]
 Nexus Mods' antivirus scan held the tool's executable in quarantine on another of my mods, and only Nexus support can lift it. This page offers the mod already built; the tool is on GitHub, with its SHA-256 and a build attestation.
@@ -129,11 +141,13 @@ Pour [b]bbport[/b] et [b]shadPS4[/b]. Confirmé en jeu sous bbport ; [b]shadPS4 
 
 [b]Outil, installation[/b] : sous bbport, lancer le jeu une fois ; extraire l'archive de la release GitHub n'importe où (pas dans le dossier mods de bbport), puis double-cliquer install-bbport.cmd (bbport) ou install-shadps4.cmd (shadPS4) : l'outil trouve le dossier tout seul. Introuvable ? Glisser sur le script le dossier bbport, ou le dossier du jeu que lance shadPS4 (celui qui contient eboot.bin). Relancer le jeu, avec RepairTool en dernier dans « Mods & patches » sous bbport. Sous shadPS4, l'outil construit sur les fichiers des autres mods déjà présents dans <jeu>-mods et les remet en place à la désinstallation.
 
-[b]Désinstallation[/b] : vendre ou jeter toutes les Poudres de réparation, puis supprimer le mod prêt à l'emploi comme indiqué plus haut, ou double-cliquer uninstall-bbport.cmd ou uninstall-shadps4.cmd (outil), et relancer le jeu. Choisir une seule cible par jeu : bbport charge aussi le dossier -mods de shadPS4. Tes sauvegardes ne sont pas touchées.
+[b]Avec Bloodborne Legendary Run[/b] : l'[url=https://bloodborne-legendary-run.com/fr/download]application Windows[/url] installe le mod pour toi. Se connecter, ouvrir la page [b]Modding[/b], fermer le jeu et le lanceur de bbport, puis cliquer sur [b]Installer[/b] à côté de ta cible : elle télécharge l'outil depuis GitHub et construit le mod depuis ton propre jeu, réglages par défaut (1 à 2 min). La même page le met à jour, le désactive ou le désinstalle en un clic. Sous bbport, lancer d'abord le jeu une fois. Une seule façon à la fois : retirer d'abord une installation faite à la main. Avec Auto-refill from Storage aussi, installer d'abord Auto-refill ; sous bbport, lancer le jeu une fois avant d'installer Repair Tool, pour qu'il se construise par-dessus.
+
+[b]Désinstallation[/b] : vendre ou jeter toutes les Poudres de réparation, puis supprimer le mod prêt à l'emploi comme indiqué plus haut, ou double-cliquer uninstall-bbport.cmd ou uninstall-shadps4.cmd (outil), ou cliquer sur Désinstaller dans la page Modding de Bloodborne Legendary Run, et relancer le jeu. Choisir une seule cible par jeu : bbport charge aussi le dossier -mods de shadPS4. Tes sauvegardes ne sont pas touchées.
 
 Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
 
-[b]Du même auteur[/b] : [url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url], tes consommables choisis (Papier de feu, Pilules de sang de bête, Couteaux de lancer…) se réapprovisionnent depuis le stockage, comme les Fioles de sang et les Balles de vif-argent. Et [url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url], guide du jeu et suivi de ta chasse, succès après succès. Sur Windows, l'application lit ta partie sur PC (bbport ou shadPS4) et allume tes étoiles pendant que tu joues. Aussi sur le web et Android (bêta fermée) : [url=https://bloodborne-legendary-run.com/fr]bloodborne-legendary-run.com[/url].
+[b]Du même auteur[/b] : [url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url], tes consommables choisis (Papier de feu, Pilules de sang de bête, Couteaux de lancer…) se réapprovisionnent depuis le stockage, comme les Fioles de sang et les Balles de vif-argent. Et [url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url], guide du jeu et suivi de ta chasse, succès après succès. Sur Windows, l'application lit ta partie sur PC (bbport ou shadPS4) et allume tes étoiles pendant que tu joues ; sa page Modding installe et met à jour ce mod comme Auto-refill from Storage. Aussi sur le web et Android (bêta fermée) : [url=https://bloodborne-legendary-run.com/fr]bloodborne-legendary-run.com[/url].
 [/spoiler]
 
 [line]
@@ -144,5 +158,5 @@ Documentation complète en français : [url=https://github.com/LINDECKER-Charles
 
 [list]
 [*][b][url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url][/b]: your chosen consumables (Fire Paper, Beast Blood Pellets, Throwing Knives...) refill from storage like Blood Vials and Quicksilver Bullets: at lamps, on death and on travel to the Hunter's Dream. For [b]bbport[/b] and [b]shadPS4[/b].
-[*][b][url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url][/b]: a guide to the game and a tracker for your hunt, where every achievement is a star to light, canvas after canvas. On Windows, the desktop app reads your playthrough on PC ([b]bbport[/b] or [b]shadPS4[/b]), lights your stars while you play and keeps the area's loot on screen. Also on the web and Android (closed beta): [url=https://bloodborne-legendary-run.com/en]bloodborne-legendary-run.com[/url].
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url][/b]: a guide to the game and a tracker for your hunt, where every achievement is a star to light, canvas after canvas. On Windows, the desktop app reads your playthrough on PC ([b]bbport[/b] or [b]shadPS4[/b]), lights your stars while you play and keeps the area's loot on screen. Its Modding page installs and updates this mod and Auto-refill from Storage for you. Also on the web and Android (closed beta): [url=https://bloodborne-legendary-run.com/en]bloodborne-legendary-run.com[/url].
 [/list]
