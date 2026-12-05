@@ -46,8 +46,8 @@ SETTINGS
     bulletCost  Quicksilver Bullets per use: 4, 5 or 6 (default 6).
     repair      Weapons one use repairs: "held", the right-hand weapon in your hand (default), or "both", both
                 right-hand weapons.
-    icon        PNG image for the item, path relative to that file. Shipped: config\repair-powder.png, Dark Souls III's
-                Repair Powder. Replace that file or point icon to your own PNG; null gives the Empty Phantasm Shell's
+    icon        PNG image for the item, path relative to that file. Shipped: config\repair-powder.png, the Repair
+                Powder's icon made for this mod. Replace that file or point icon to your own PNG; null gives the Empty Phantasm Shell's
                 icon. If the file icon names is missing, the tool warns and keeps the shell's icon.
 
 NOTES
@@ -57,8 +57,7 @@ NOTES
   - Only local game files change and the executable is not patched; online play is kept under bbport. Nothing is
     claimed for shadPS4.
   - The files the tool generates (*.dcx) contain FromSoftware data: do not share them.
-  - Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki
-    (Fandom); not covered by the MIT license.
+  - The Repair Powder icon is an original image made for this mod with generative AI.
 
 Full documentation, troubleshooting and source code: see the GitHub page above.
 
@@ -112,8 +111,8 @@ RÉGLAGES
     bulletCost  Balles de vif-argent par usage : 4, 5 ou 6 (6 par défaut).
     repair      Armes réparées par usage : "held", l'arme de main droite tenue en main (par défaut), ou "both", les
                 deux armes de main droite.
-    icon        Image PNG de l'objet, chemin relatif à ce fichier. Livrée : config\repair-powder.png, la Poudre de
-                réparation de Dark Souls III. Remplace ce fichier ou pointe icon vers ton PNG ; null donne l'icône de
+    icon        Image PNG de l'objet, chemin relatif à ce fichier. Livrée : config\repair-powder.png, l'icône de la
+                Poudre de réparation faite pour ce mod. Remplace ce fichier ou pointe icon vers ton PNG ; null donne l'icône de
                 la Carapace de fantasme vide. Si le fichier que nomme icon est absent, l'outil prévient et garde
                 l'icône de la Carapace.
 
@@ -124,7 +123,6 @@ RÉGLAGES
   - Seuls des fichiers de jeu locaux changent, et l'exécutable n'est pas patché ; le jeu en ligne reste possible sous
     bbport. Rien n'est affirmé pour shadPS4.
   - Les fichiers générés (*.dcx) contiennent des données de FromSoftware : ne les partage pas.
-  - Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark
-    Souls Wiki (Fandom) ; elle ne relève pas de la licence MIT.
+  - L'icône de la Poudre de réparation est une image originale, faite pour ce mod avec une IA générative.
 
 Documentation complète, dépannage et code source : page GitHub ci-dessus.

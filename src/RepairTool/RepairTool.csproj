@@ -12,7 +12,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\config\repair-tool.json" Link="config\repair-tool.json" CopyToOutputDirectory="PreserveNewest" />
-    <!-- The item's icon, named by the shipped settings: Dark Souls III's Repair Powder (docs/images/CREDITS.md). -->
+    <!-- The item's icon, named by the shipped settings: made for this mod (docs/images/CREDITS.md). -->
     <None Include="..\..\assets\repair-powder.png" Link="config\repair-powder.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>

@@ -14,7 +14,7 @@
 | **Fichiers remplacés** | `param/gameparam/gameparam.parambnd.dcx`, `event/common.emevd.dcx`, `msg/<langue>/item.msgbnd.dcx` pour chaque langue (22 dans la version 1.09) ; avec une icône (par défaut), aussi `menu/menu_knowledge_00184.tpf.dcx` et `menu/common.tpf.dcx` : 26 fichiers, 24 avec `icon: null` |
 | **Outil** | `bb-repair-tool`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
 | **Téléchargements** | chaque release GitHub : l'outil et deux fichiers prêts à l'emploi pour la version 1.09 (l'arme tenue en main, ou les deux armes de main droite) ; [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/858) : les fichiers prêts à l'emploi seuls (le principal, et la variante comme fichier facultatif) |
-| **Fichiers du jeu distribués** | aucun dans le dépôt ni dans l'archive de l'outil (qui livre une image d'icône de Dark Souls III, `config/repair-powder.png`) ; seuls les fichiers prêts à l'emploi (releases GitHub, Nexus Mods) portent des fichiers modifiés, et aucun exécutable |
+| **Fichiers du jeu distribués** | aucun dans le dépôt ni dans l'archive de l'outil (qui livre une image d'icône faite pour ce mod, `config/repair-powder.png`) ; seuls les fichiers prêts à l'emploi (releases GitHub, Nexus Mods) portent des fichiers modifiés, et aucun exécutable |
 
 **Sommaire** — [Principe](#principe) · [Prérequis](#prérequis) · [Installation](#installation) ·
 [Ligne de commande](#ligne-de-commande) · [Configuration](#configuration) · [Compatibilité](#compatibilité) ·
@@ -47,7 +47,7 @@ sans ligne propre : cette construction est identique à l'octet près au fichier
 l'objet compris. Le patcher refuse un `common.emevd` dont l'évènement 0 peut se terminer avant la ligne ajoutée, ou qui
 contient déjà l'évènement.
 
-**L'icône.** Le fichier de réglages livré nomme `repair-powder.png`, l'icône de la Poudre de réparation de Dark Souls III :
+**L'icône.** Le fichier de réglages livré nomme `repair-powder.png`, l'icône de la Poudre de réparation faite pour ce mod :
 c'est le défaut. Avec `icon: null`, l'objet garde celle de la Carapace de fantasme vide, son modèle. Avec un PNG (`icon`),
 l'outil le dessine,
 en BC7 avec le tiling PS4, à deux endroits : l'image utilisée par le détail de l'objet et l'emplacement d'objet rapide
@@ -232,7 +232,7 @@ s'applique.
   deux armes de main droite, comme en 1.0.1. Les textes de l'objet le disent. Relancer l'installation
   (`install-bbport.cmd` / `install-shadps4.cmd`) après l'avoir changé.
 - **`icon`** : une image PNG, chemin relatif au fichier de réglages ; `null` ou absent garde l'icône de la Carapace de
-  fantasme vide. La release livre `config/repair-powder.png` (la Poudre de réparation de Dark Souls III) et le fichier
+  fantasme vide. La release livre `config/repair-powder.png` (l'icône de la Poudre de réparation) et le fichier
   livré la nomme : remplace ce fichier ou pointe `icon` vers un autre PNG. Si le fichier que nomme `icon` est absent,
   l'outil prévient et garde l'icône de la Carapace. L'image est cadrée et
   ajustée aux tailles d'icônes du jeu.
@@ -322,14 +322,14 @@ Merci à la communauté du modding FromSoftware, dont les outils et la documenta
 Paramdex) cartographient ces formats. L'outil lit les définitions de params livrées avec le jeu lui-même (PARAMDEF) et
 ne dépend d'aucune bibliothèque de modding tierce.
 
-Icône de la Poudre de réparation tirée de Dark Souls III © FromSoftware / Bandai Namco Entertainment, via le Dark Souls Wiki (Fandom) ; elle ne relève pas de la licence MIT. Source : <https://static.wikia.nocookie.net/darksouls/images/0/0e/Repair_Powder_%28DSIII%29.png>.
+L'icône de la Poudre de réparation, une pierre à aiguiser dans son étui de cuir à côté d'un sachet de poudre, est une
+image originale, faite pour ce mod avec une IA générative ([crédits des images](images/CREDITS.md#repair-powder-icon)).
 
 ## Mentions légales
 
 Projet de fan non officiel, sans lien avec FromSoftware ni Sony Interactive Entertainment, ni approuvé par eux.
 Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et l'archive de l'outil ne contiennent **aucun
-fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu ; ils contiennent en revanche une
-image d'un autre jeu de FromSoftware, l'icône de la Poudre de réparation (voir Remerciements). Les fichiers prêts à
+fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu. Les fichiers prêts à
 l'emploi, dans les releases GitHub et sur Nexus Mods, sont le mod déjà construit pour la version 1.09 : des fichiers de
 FromSoftware modifiés. Les fichiers que tu génères (`out/`, `*.dcx`) contiennent des données de FromSoftware : ne pas
 les redistribuer.

@@ -49,8 +49,9 @@ game yet.** Didn't work for you?
   in 1.0.1, set `repair` to `"both"` in the same file, or take the alternative ready-to-use file (see Install).
 - **Any weapon**, elemental gems included: the papers' use limits are removed. Firearms do not wear out.
 - **Replaces the effect of an active paper** on the weapon, like another paper would.
-- **Icon**: Dark Souls III's Repair Powder, shipped with the tool (`config/repair-powder.png`). Use your own PNG image
-  (`icon` in the same file), or `null` for the Empty Phantasm Shell's.
+- **Icon**: a whetstone in its leather sheath beside a pouch of powder, made for this mod and shipped with the tool
+  (`config/repair-powder.png`). Use your own PNG image (`icon` in the same file), or `null` for the Empty Phantasm
+  Shell's.
 
 ## Install
 
@@ -151,7 +152,7 @@ shadPS4 is active in bbport too: only `uninstall-shadps4.cmd` removes it.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Game files</b><br>None in this repository nor in the tool (only an icon image from Dark Souls III): the tool builds the
+    <td width="50%" valign="top"><b>Game files</b><br>None in this repository nor in the tool: the tool builds the
     mod from your own game files. The ready-to-use file (GitHub releases, Nexus Mods) carries the modified ones, built
     the same way from patch 1.09, and no executable.</td>
     <td width="50%" valign="top"><b>Online</b><br>Only local game files change, nothing is sent to the server. No
@@ -184,4 +185,4 @@ How it works inside, command line, configuration, compatibility, in-game test an
 Bloodborne is a trademark of Sony Interactive Entertainment. Code under the [MIT license](LICENSE). The illustrations
 show game imagery © FromSoftware / Sony Interactive Entertainment, via bloodborne-wiki.com, and the Bloodborne
 Legendary Run logo belongs to its project: neither is covered by the MIT license
-([credits](docs/images/CREDITS.md)). Repair Powder icon from Dark Souls III © FromSoftware / Bandai Namco Entertainment, via the Dark Souls Wiki (Fandom); not covered by the MIT license.</sub>
+([credits](docs/images/CREDITS.md)). The Repair Powder icon is an original image made for this mod with generative AI.</sub>

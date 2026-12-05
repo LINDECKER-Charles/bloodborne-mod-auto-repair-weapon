@@ -3,6 +3,15 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-05
+
+### Changed
+
+- New icon for the Repair Powder: a whetstone in its leather sheath beside a pouch of powder, an original image made
+  for this mod with generative AI. It replaces Dark Souls III's Repair Powder, so the tool, the ready-to-use files
+  and the illustrations no longer carry an image from another game. Confirmed in game on bbport. A custom `icon` in
+  `config/repair-tool.json` still takes its place.
+
 ## [1.1.0] - 2026-12-04
 
 ### Changed
