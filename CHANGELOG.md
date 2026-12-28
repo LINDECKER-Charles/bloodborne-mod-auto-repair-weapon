@@ -3,6 +3,13 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-28
+
+### Changed
+
+- Restored the Dark Souls III Repair Powder icon from version 1.1.0 in the tool and both ready-to-use downloads.
+  The item details, quick slot, inventory and shop all use the original icon again. Repair costs and behavior are unchanged.
+
 ## [1.2.0] - 2026-12-05
 
 ### Changed
